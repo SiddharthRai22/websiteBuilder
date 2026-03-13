@@ -8,7 +8,7 @@ import cors from "cors";
 import userRouter from "./routes/user.routes.js";
 import websiteRouter from "./routes/website.routes.js";
 import billingRouter from "./routes/billing.routes.js";
-import { stripeWebhook } from "./controllers/stripeWebHook.controller.js";
+import { stripeWebhook } from "./controllers/stripeWebhook.controller.js";
 
 const app = express();
 app.post("/api/stripe/webhook", express.raw({type:"application/json"}), stripeWebhook)
