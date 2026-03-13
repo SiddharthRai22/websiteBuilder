@@ -79,7 +79,7 @@ const dispatch = useDispatch()
                 >
                   <div className="relative flex items-center justify-center gap-3">
                     <img
-                      src="public\images\Google_logo.svg.png"
+                      src="\images\Google_logo.svg.png"
                       alt="google image"
                       className="h-5 w-5"
                     />
