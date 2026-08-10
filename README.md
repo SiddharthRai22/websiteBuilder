@@ -1,4 +1,4 @@
-# 🚀 WebCraft AI – Prompt-to-Website SaaS Platform
+# 🚀 AI Website Builder – Prompt-to-Website SaaS Platform
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-v18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
