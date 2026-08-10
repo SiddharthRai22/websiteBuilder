@@ -241,5 +241,5 @@ Distributed under the **ISC License**. See `LICENSE` for more information.
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/SiddharthRai22">Siddharth Rai</a></sub>
+  <sub>Built with ❤️ by <a href="https://github.com/SiddharthRai22">Siddharth Kumar Rai</a></sub>
 </div>
