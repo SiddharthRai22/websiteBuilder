@@ -110,7 +110,7 @@ const WebsiteEditor = () => {
 
   if (error) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#09090B] text-[#F6894A] text-sm px-6 text-center">
+      <div className="h-screen flex items-center justify-center bg-[#111111] text-[#D1FF00] text-xs uppercase tracking-[0.05em] px-6 text-center">
         {error}
       </div>
     );
@@ -118,8 +118,8 @@ const WebsiteEditor = () => {
 
   if (!website) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-[#09090B] text-[#A1A1AA] text-sm">
-        <div className="w-5 h-5 rounded-full border-2 border-[#27272A] border-t-[#F6894A] animate-spin" />
+      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-[#111111] text-[#A1A1AA] text-xs uppercase tracking-[0.05em]">
+        <div className="w-5 h-5 rounded-full border-2 border-[#333333] border-t-[#D1FF00] animate-spin" />
         <span>Loading studio...</span>
       </div>
     );
@@ -136,10 +136,10 @@ const WebsiteEditor = () => {
             }`}
           >
             <div
-              className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
+              className={`px-4 py-2.5 rounded-2xl text-sm font-light leading-[1.5] ${
                 m.role === "user"
-                  ? "bg-[#232323] border border-[#3f3f46] text-[#FAFAFA]"
-                  : "bg-[#171717] border border-[#27272A] text-[#D4D4D4]"
+                  ? "bg-[#D1FF00] text-[#111111] font-normal"
+                  : "bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0]"
               }`}
             >
               {m.content}
@@ -149,35 +149,35 @@ const WebsiteEditor = () => {
 
         {updateLoading && (
           <div className="max-w-[88%] mr-auto">
-            <div className="px-4 py-2.5 rounded-2xl text-xs bg-[#171717] border border-[#27272A] text-[#A1A1AA] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F6894A] animate-pulse" />
+            <div className="px-4 py-2.5 rounded-2xl text-xs uppercase tracking-[0.05em] bg-[#1A1A1A] border border-[#333333] text-[#D1FF00] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D1FF00] animate-pulse" />
               <span>{thinkingSteps[thinkingIndex]}</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="p-3 border-t border-[#27272A] bg-[#09090B]">
+      <div className="p-3 border-t border-[#333333] bg-[#111111]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleUpdate();
           }}
-          className="flex items-center gap-2 rounded-xl bg-[#171717] border border-[#27272A] p-1.5 focus-within:border-[#F6894A]/60 transition-colors"
+          className="flex items-center gap-2 rounded-xl bg-[#1A1A1A] border border-[#333333] p-1.5 focus-within:border-[#D1FF00] transition-colors"
         >
           <input
             placeholder="Describe a change to your site..."
-            className="flex-1 bg-transparent px-3 py-2 text-sm text-[#FAFAFA] placeholder-[#A1A1AA] outline-none"
+            className="flex-1 bg-transparent px-3 py-2 text-sm font-light text-[#F5F5F0] placeholder-[#555555] outline-none"
             onChange={(e) => setPrompt(e.target.value)}
             value={prompt}
           />
           <button
             type="submit"
-            className="p-2.5 rounded-lg bg-[#F6894A] hover:bg-[#FE4019] text-[#09090B] transition-colors disabled:opacity-50 cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] transition-colors disabled:opacity-50 cursor-pointer"
             disabled={updateLoading || !prompt.trim()}
             aria-label="Send prompt"
           >
-            <Send size={15} />
+            <Send size={14} />
           </button>
         </form>
       </div>
@@ -185,28 +185,28 @@ const WebsiteEditor = () => {
   );
 
   return (
-    <div className="h-screen w-screen flex bg-[#09090B] text-[#FAFAFA] overflow-hidden">
+    <div className="h-screen w-screen flex bg-[#111111] text-[#F5F5F0] overflow-hidden">
       {/* Desktop Chat Sidebar */}
-      <aside className="hidden lg:flex w-[380px] flex-col border-r border-[#27272A] bg-[#09090B]">
+      <aside className="hidden lg:flex w-[380px] flex-col border-r border-[#333333] bg-[#111111]">
         <Header />
         {chatBody}
       </aside>
 
       {/* Preview Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <div className="flex h-14 px-4 justify-between items-center border-b border-[#27272A] bg-[#09090B]">
+        <div className="flex h-14 px-4 justify-between items-center border-b border-[#333333] bg-[#111111]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => navigate("/dashboard")}
-              className="lg:hidden p-1.5 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#171717] transition-colors cursor-pointer"
+              className="lg:hidden p-1.5 rounded-xl text-[#A1A1AA] hover:text-[#F5F5F0] hover:bg-[#1A1A1A] transition-colors cursor-pointer"
               aria-label="Back to dashboard"
             >
               <ArrowLeft size={16} />
             </button>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#00C950]" />
-              <span className="text-xs font-medium text-[#A1A1AA]">
+              <span className="w-2 h-2 rounded-full bg-[#D1FF00]" />
+              <span className="text-xs uppercase tracking-[0.05em] text-[#A1A1AA]">
                 Live Preview
               </span>
             </div>
@@ -216,7 +216,7 @@ const WebsiteEditor = () => {
             {!website.deployed && (
               <button
                 type="button"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F6894A] hover:bg-[#FE4019] text-[#09090B] text-xs font-medium transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer"
                 onClick={handleDeploy}
               >
                 <Rocket size={13} />
@@ -226,28 +226,28 @@ const WebsiteEditor = () => {
 
             <button
               type="button"
-              className="p-2 rounded-lg bg-[#171717] border border-[#27272A] text-[#D4D4D4] hover:text-[#FAFAFA] hover:bg-[#1C1C1C] transition-colors lg:hidden cursor-pointer"
+              className="p-2 rounded-xl bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0] hover:border-[#D1FF00] transition-colors lg:hidden cursor-pointer"
               onClick={() => setShowChat(true)}
               aria-label="Open AI chat"
             >
-              <MessageSquare size={16} />
+              <MessageSquare size={15} />
             </button>
 
             <button
               type="button"
-              className="p-2 rounded-lg bg-[#171717] border border-[#27272A] text-[#D4D4D4] hover:text-[#FAFAFA] hover:bg-[#1C1C1C] transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0] hover:border-[#D1FF00] transition-colors cursor-pointer"
               onClick={() => setShowCode(true)}
               aria-label="View HTML code"
             >
-              <Code2 size={16} />
+              <Code2 size={15} />
             </button>
             <button
               type="button"
-              className="p-2 rounded-lg bg-[#171717] border border-[#27272A] text-[#D4D4D4] hover:text-[#FAFAFA] hover:bg-[#1C1C1C] transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0] hover:border-[#D1FF00] transition-colors cursor-pointer"
               onClick={() => setShowFullPreview(true)}
               aria-label="Fullscreen preview"
             >
-              <Monitor size={16} />
+              <Monitor size={15} />
             </button>
           </div>
         </div>
@@ -266,8 +266,8 @@ const WebsiteEditor = () => {
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9999] bg-[#09090B] flex flex-col overflow-hidden"
+            transition={{ duration: 0.28, ease: "easeInOut" }}
+            className="fixed inset-0 z-[9999] bg-[#111111] flex flex-col overflow-hidden"
           >
             <Header onclose={() => setShowChat(false)} />
             {chatBody}
@@ -282,18 +282,18 @@ const WebsiteEditor = () => {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-y-0 right-0 w-full lg:w-[46%] z-[9999] bg-[#09090B] border-l border-[#27272A] flex flex-col shadow-2xl"
+            transition={{ duration: 0.28, ease: "easeInOut" }}
+            className="fixed inset-y-0 right-0 w-full lg:w-[46%] z-[9999] bg-[#111111] border-l border-[#333333] flex flex-col"
           >
-            <div className="h-14 px-4 flex justify-between items-center border-b border-[#27272A] bg-[#09090B]">
-              <span className="text-xs font-medium text-[#D4D4D4] font-mono">
+            <div className="h-14 px-4 flex justify-between items-center border-b border-[#333333] bg-[#1A1A1A]">
+              <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] font-mono">
                 index.html
               </span>
 
               <button
                 type="button"
                 onClick={() => setShowCode(false)}
-                className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#171717] transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-[#A1A1AA] hover:text-[#111111] hover:bg-[#D1FF00] transition-colors cursor-pointer"
                 aria-label="Close code editor"
               >
                 <X size={16} />
@@ -316,12 +316,12 @@ const WebsiteEditor = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-[#09090B] flex flex-col"
+            className="fixed inset-0 z-[9999] bg-[#111111] flex flex-col"
           >
-            <div className="h-14 px-4 flex items-center justify-between border-b border-[#27272A] bg-[#09090B]">
+            <div className="h-14 px-4 flex items-center justify-between border-b border-[#333333] bg-[#1A1A1A]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00C950]" />
-                <span className="text-xs font-medium text-[#D4D4D4]">
+                <span className="w-2 h-2 rounded-full bg-[#D1FF00]" />
+                <span className="text-xs uppercase tracking-[0.05em] text-[#F5F5F0]">
                   Fullscreen Preview
                 </span>
               </div>
@@ -329,10 +329,10 @@ const WebsiteEditor = () => {
               <button
                 type="button"
                 onClick={() => setShowFullPreview(false)}
-                className="p-2 rounded-lg bg-[#171717] border border-[#27272A] text-[#D4D4D4] hover:text-[#FAFAFA] hover:bg-[#1C1C1C] transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-[#111111] border border-[#333333] text-[#F5F5F0] hover:border-[#D1FF00] transition-colors cursor-pointer"
                 aria-label="Exit fullscreen preview"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
 
@@ -350,19 +350,19 @@ const WebsiteEditor = () => {
 
   function Header({ onclose }) {
     return (
-      <div className="h-14 px-4 flex items-center justify-between gap-3 border-b border-[#27272A] bg-[#09090B]">
+      <div className="h-14 px-4 flex items-center justify-between gap-3 border-b border-[#333333] bg-[#111111]">
         <div className="flex items-center gap-2.5 min-w-0">
           {!onclose && (
             <button
               type="button"
               onClick={() => navigate("/dashboard")}
-              className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#171717] transition-colors cursor-pointer shrink-0"
+              className="p-1.5 rounded-xl text-[#A1A1AA] hover:text-[#111111] hover:bg-[#D1FF00] transition-colors cursor-pointer shrink-0"
               aria-label="Back to dashboard"
             >
               <ArrowLeft size={15} />
             </button>
           )}
-          <span className="text-sm font-medium text-[#FAFAFA] truncate">
+          <span className="text-sm font-normal text-[#F5F5F0] truncate">
             {website.title}
           </span>
         </div>
@@ -370,7 +370,7 @@ const WebsiteEditor = () => {
           <button
             type="button"
             onClick={onclose}
-            className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#171717] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-[#A1A1AA] hover:text-[#111111] hover:bg-[#D1FF00] transition-colors cursor-pointer"
             aria-label="Close chat"
           >
             <X size={16} />

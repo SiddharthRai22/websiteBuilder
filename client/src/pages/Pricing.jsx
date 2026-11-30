@@ -1,4 +1,4 @@
-import { ArrowLeft, Coins, Check, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Coins, Check, ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -100,136 +100,154 @@ const Pricing = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] px-5 sm:px-6 py-12 sm:py-16">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#F5F5F0] text-[#111111] px-5 sm:px-8 py-12 sm:py-16">
+      <div className="max-w-7xl mx-auto">
         <button
           type="button"
-          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
+          className="mb-10 inline-flex items-center gap-2 text-xs uppercase tracking-[0.05em] text-[#555555] hover:text-[#111111] transition-colors cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
           <span>Back to Home</span>
         </button>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="max-w-2xl mx-auto text-center mb-14"
-        >
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA] mb-3">
-            Pricing
-          </p>
-          <h1 className="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.04em] text-[#FAFAFA] mb-4">
-            Simple, transparent pricing
-          </h1>
-          <p className="text-[#A1A1AA] text-base sm:text-lg leading-relaxed">
-            Buy credits once, build websites anytime with AI.
-          </p>
-        </motion.div>
+        {/* Asymmetric Editorial Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 pb-10 border-b border-[#111111]/15">
+          <div className="lg:col-span-8">
+            <span className="text-xs uppercase tracking-[0.05em] text-[#555555] block mb-3">
+              01 / Credit Packs
+            </span>
+            <h1 className="font-[var(--font-display)] font-bold text-5xl sm:text-[4rem] leading-[0.95] tracking-[-0.02em] text-[#111111]">
+              Simple, transparent pricing.
+            </h1>
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-base font-light text-[#555555] leading-[1.5]">
+              Buy credits once, build websites anytime with AI. No recurring
+              subscriptions.
+            </p>
+          </div>
+        </div>
 
         {/* Plan Comparison Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {plans.map((p, i) => (
-            <motion.div
+          {plans.map((p) => (
+            <div
               key={p.key}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.08, duration: 0.4 }}
-              className={`relative rounded-2xl p-7 sm:p-8 border flex flex-col transition-colors ${
+              className={`relative rounded-2xl p-7 sm:p-8 flex flex-col transition-colors ${
                 p.popular
-                  ? "bg-[#1C1C1C] border-[#F6894A]/50"
-                  : "bg-[#171717] border-[#27272A] hover:border-[#3f3f46]"
+                  ? "bg-[#111111] text-[#F5F5F0] border-2 border-[#D1FF00]"
+                  : "bg-[#F5F5F0] text-[#111111] border border-[#111111]/20"
               }`}
             >
               {p.popular && (
-                <span className="absolute top-6 right-6 px-3 py-1 text-[11px] font-medium rounded-full bg-[#FAFAFA] text-[#09090B]">
+                <span className="absolute top-6 right-6 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.05em] rounded-xl bg-[#D1FF00] text-[#111111]">
                   Most Popular
                 </span>
               )}
 
-              <h2 className="text-xl font-semibold text-[#FAFAFA] mb-2">
+              <h2 className="font-[var(--font-display)] font-bold text-2xl tracking-[-0.02em] mb-2">
                 {p.name}
               </h2>
-              <p className="text-[#A1A1AA] text-sm leading-relaxed mb-6 min-h-[42px]">
+              <p
+                className={`text-sm font-light leading-[1.5] mb-6 min-h-[42px] ${
+                  p.popular ? "text-[#A1A1AA]" : "text-[#555555]"
+                }`}
+              >
                 {p.description}
               </p>
 
-              <div className="flex items-baseline gap-1.5 mb-3">
-                <span className="font-serif font-normal text-4xl tracking-[-0.04em] text-[#FAFAFA]">
+              <div className="flex items-baseline gap-2 mb-4">
+                <span className="font-[var(--font-display)] font-bold text-5xl tracking-[-0.03em]">
                   {p.price}
                 </span>
-                <span className="text-xs text-[#A1A1AA]">/one-time</span>
+                <span
+                  className={`text-xs uppercase tracking-[0.05em] ${
+                    p.popular ? "text-[#A1A1AA]" : "text-[#555555]"
+                  }`}
+                >
+                  / one-time
+                </span>
               </div>
 
-              <div className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-lg bg-[#232323] border border-[#27272A] w-fit">
-                <Coins size={15} className="text-[#F6894A]" />
-                <span className="text-xs font-medium text-[#FAFAFA]">
-                  {p.credits} Credits
-                </span>
+              <div
+                className={`inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-xl w-fit text-xs uppercase tracking-[0.05em] ${
+                  p.popular
+                    ? "bg-[#1A1A1A] border border-[#333333] text-[#D1FF00]"
+                    : "bg-[#111111] text-[#D1FF00]"
+                }`}
+              >
+                <Coins size={13} />
+                <span>{p.credits} Credits</span>
               </div>
 
               <ul className="space-y-3 mb-9 flex-1">
                 {p.features.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-start gap-2.5 text-sm text-[#D4D4D4]"
-                  >
+                  <li key={f} className="flex items-start gap-2.5 text-sm font-light">
                     <Check
-                      size={16}
-                      className="text-[#00C950] mt-0.5 shrink-0"
+                      size={15}
+                      className={`mt-0.5 shrink-0 ${
+                        p.popular ? "text-[#D1FF00]" : "text-[#111111]"
+                      }`}
                     />
-                    <span>{f}</span>
+                    <span
+                      className={
+                        p.popular ? "text-[#F5F5F0]" : "text-[#111111]"
+                      }
+                    >
+                      {f}
+                    </span>
                   </li>
                 ))}
               </ul>
 
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.98 }}
                 disabled={loading}
                 onClick={() => handleBuy(p.key)}
-                className={`w-full py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`w-full py-3.5 px-5 rounded-xl text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
                   p.popular
-                    ? "bg-[#F6894A] hover:bg-[#FE4019] text-[#09090B]"
-                    : "bg-[#232323] hover:bg-[#2c2c30] text-[#FAFAFA] border border-[#27272A]"
+                    ? "bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111]"
+                    : "bg-[#111111] hover:bg-[#1A1A1A] text-[#F5F5F0]"
                 }`}
               >
-                {loading === p.key ? "Redirecting..." : p.button}
-              </motion.button>
-            </motion.div>
+                <span>{loading === p.key ? "Redirecting..." : p.button}</span>
+                <ArrowUpRight size={14} />
+              </button>
+            </div>
           ))}
         </div>
 
-        {/* Wide One-Time Purchase Add-on Strip */}
-        <div className="mt-8 rounded-2xl bg-[#171717] border border-[#27272A] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        {/* Wide Dark Add-on Strip */}
+        <div className="mt-8 rounded-2xl bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">
+            <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] block mb-1.5">
               Pay as you build
-            </p>
-            <h3 className="text-lg font-semibold text-[#FAFAFA]">
-              No subscriptions, no expiring credits.
+            </span>
+            <h3 className="font-[var(--font-display)] font-bold text-2xl sm:text-3xl tracking-[-0.02em]">
+              Credits never expire.
             </h3>
-            <p className="text-sm text-[#A1A1AA] mt-1">
-              Every credit pack stays in your account until you use it to
-              generate or refine a site.
+            <p className="text-sm font-light text-[#A1A1AA] mt-1">
+              Top up once and keep your balance ready for future launches and
+              edits.
             </p>
           </div>
           <button
             type="button"
             onClick={() => navigate(userData ? "/dashboard" : "/")}
-            className="px-5 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#D4D4D4] text-[#09090B] text-sm font-medium transition-colors cursor-pointer shrink-0 self-start sm:self-center"
+            className="px-6 py-3.5 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer shrink-0 self-start sm:self-center inline-flex items-center gap-2"
           >
-            {userData ? "Open Dashboard" : "Start Building"}
+            <span>{userData ? "Open Dashboard" : "Start Building"}</span>
+            <ArrowUpRight size={14} />
           </button>
         </div>
 
-        {/* Supporting FAQ Block */}
-        <div className="mt-12 rounded-2xl bg-[#171717] border border-[#27272A] p-6 sm:p-8">
-          <h3 className="font-serif font-normal text-2xl tracking-[-0.03em] text-[#FAFAFA] mb-6">
+        {/* FAQ Block */}
+        <div className="mt-12 rounded-2xl border border-[#111111]/20 p-7 sm:p-9">
+          <h3 className="font-[var(--font-display)] font-bold text-3xl tracking-[-0.02em] text-[#111111] mb-6">
             Frequently asked questions
           </h3>
-          <div className="divide-y divide-[#27272A]">
+          <div className="divide-y divide-[#111111]/15">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -237,12 +255,12 @@ const Pricing = () => {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left text-sm font-medium text-[#FAFAFA] hover:text-[#D4D4D4] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-4 text-left text-base font-normal text-[#111111] cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
                       size={16}
-                      className={`text-[#A1A1AA] transition-transform duration-200 shrink-0 ${
+                      className={`text-[#555555] transition-transform duration-200 shrink-0 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -256,7 +274,7 @@ const Pricing = () => {
                         transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                       >
-                        <p className="pt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
+                        <p className="pt-2.5 text-sm font-light text-[#555555] leading-[1.5]">
                           {item.a}
                         </p>
                       </motion.div>
