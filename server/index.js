@@ -1,7 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
 dotenv.config();
+import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import connectDb from "./config/db.js";
 import authRouter from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser";
@@ -11,6 +13,9 @@ import websiteRouter from "./routes/website.routes.js";
 import billingRouter from "./routes/billing.routes.js";
 import { stripeWebhook } from "./controllers/stripeWebhook.controller.js";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 app.set("trust proxy", 1);
 app.post(
@@ -18,7 +23,8 @@ app.post(
   express.raw({ type: "application/json" }),
   stripeWebhook
 );
-const port = 3000;
+
+const port = process.env.RENDER ? Number(process.env.PORT) || 3000 : 3000;
 
 app.use(express.json());
 app.use(cookieParser());
@@ -33,12 +39,22 @@ app.use("/api/user", userRouter);
 app.use("/api/website", websiteRouter);
 app.use("/api/billing", billingRouter);
 
-const clientDistPath = path.resolve(process.cwd(), "client", "dist");
-app.use(express.static(clientDistPath));
+const clientDistPath = path.resolve(__dirname, "..", "client", "dist");
+const clientIndexHtml = path.join(clientDistPath, "index.html");
 
-app.get("/{*splat}", (req, res) => {
-  res.sendFile(path.join(clientDistPath, "index.html"));
-});
+if (fs.existsSync(clientIndexHtml)) {
+  app.use(express.static(clientDistPath));
+  app.get("/{*splat}", (req, res) => {
+    if (req.path.startsWith("/api")) {
+      return res.status(404).json({ message: "API route not found" });
+    }
+    res.sendFile(clientIndexHtml);
+  });
+} else {
+  app.get("/", (req, res) => {
+    res.status(200).json({ status: "ok", service: "WebGen.ai API" });
+  });
+}
 
 app.use((err, req, res, next) => {
   if (
