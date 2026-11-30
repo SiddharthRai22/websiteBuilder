@@ -1,8 +1,7 @@
-import { ArrowLeft } from "lucide-react";
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { useState } from "react";
 import axios from "axios";
 import { serverUrl } from "../App";
 
@@ -17,7 +16,8 @@ const PHASES = [
 
 const Generate = () => {
   const navigate = useNavigate();
-  const [prompt, setPrompt] = useState("");
+  const location = useLocation();
+  const [prompt, setPrompt] = useState(location.state?.initialPrompt || "");
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [phaseIndex, setPhaseIndex] = useState(0);
@@ -25,19 +25,19 @@ const Generate = () => {
 
   const handleGenerateWebsite = async () => {
     setLoading(true);
+    setError("");
     try {
       const result = await axios.post(
         `${serverUrl}/api/website/generate`,
         { prompt },
         { withCredentials: true },
       );
-      console.log(result);
       setProgress(100);
       setLoading(false);
       navigate(`/editor/${result.data.websiteId}`);
     } catch (error) {
       setLoading(false);
-      setError(error.response.data.message || "something went wrong");
+      setError(error.response?.data?.message || "Something went wrong");
       console.log(error);
     }
   };
@@ -75,98 +75,132 @@ const Generate = () => {
   }, [loading]);
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#020617] via-[#0b1120] to-[#020617] text-white">
-      <div className="sticky top-0 z-40 backdrop-blur-xl bg-[#020617]/80 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+    <div className="relative min-h-screen bg-[#09090B] text-[#FAFAFA] overflow-hidden">
+      {/* Subtle warm atmospheric wash behind hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full bg-radial from-[#FE4019]/16 via-[#F6894A]/8 to-transparent blur-3xl" />
+      </div>
+
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#09090B]/85 border-b border-[#27272A]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
             <button
-              className="p-2 rounded-lg hover:bg-white/10 transition"
+              type="button"
+              aria-label="Back to home"
+              className="p-2 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#171717] transition-colors cursor-pointer"
               onClick={() => navigate("/")}
             >
               <ArrowLeft size={16} />
             </button>
-            <h1 className="text-lg font-semibold">
-              WebGen<span className="text-indigo-400">.ai</span>
-            </h1>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-tight">
-            Build Websites with
-            <span className="block bg-linear-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-              Real AI Power
+            <span className="text-base font-semibold tracking-tight text-[#FAFAFA]">
+              WebGen<span className="text-[#F6894A]">.ai</span>
             </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard")}
+            className="text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
+          >
+            Dashboard
+          </button>
+        </div>
+      </header>
+
+      <main className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 py-14 sm:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="text-center mb-12"
+        >
+          <p className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA] mb-3">
+            Website Generator
+          </p>
+          <h1 className="font-serif font-normal text-4xl sm:text-5xl leading-[1.03] tracking-[-0.04em] text-[#FAFAFA] mb-4">
+            Describe your website,
+            <br />
+            watch it take shape.
           </h1>
-          <p className="text-zinc-400 text-lg mx-auto leading-relaxed">
-            We're generating your website using AI. Great things take a moment —
-            quality is our priority.
+          <p className="text-[#A1A1AA] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            Share the purpose, sections, and tone you want. AI will generate a
+            complete, responsive site ready to edit and deploy.
           </p>
         </motion.div>
 
-        <div className="mb-14">
-          <h1 className="text-xl font-semibold mb-2">Describe your website</h1>
-
-          <div className="relative">
-            <textarea
-              onChange={(e) => setPrompt(e.target.value)}
-              value={prompt}
-              placeholder="Describe your website in detail..."
-              className="w-full h-56 p-6 rounded-3xl bg-white/5 border border-white/10 text-white placeholder-zinc-500 outline-none resize-none text-sm leading-relaxed backdrop-blur-sm focus:ring-2 focus:ring-indigo-400/40 focus:border-indigo-400/40"
-            ></textarea>
-          </div>
-
-          {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
-        </div>
-
-        <div className="flex justify-center">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={handleGenerateWebsite}
-            disabled={!prompt.trim() && loading}
-            className={`px-14 py-4 rounded-2xl font-semibold text-lg transition-all duration-200 ${
-              prompt.trim() && !loading
-                ? "bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105"
-                : "bg-white/10 text-zinc-500 cursor-not-allowed"
-            }`}
+        <div className="rounded-2xl bg-[#171717] border border-[#27272A] p-4 sm:p-5 focus-within:border-[#F6894A]/60 transition-colors">
+          <label
+            htmlFor="website-prompt"
+            className="block text-xs font-medium text-[#A1A1AA] mb-2.5 px-1"
           >
-            ganerate Website
-          </motion.button>
+            Your prompt
+          </label>
+          <textarea
+            id="website-prompt"
+            onChange={(e) => setPrompt(e.target.value)}
+            value={prompt}
+            disabled={loading}
+            placeholder="e.g. A minimalist dark-themed portfolio for an architectural photographer with a hero section, selected works grid, about bio, and contact form..."
+            className="w-full h-48 p-4 rounded-xl bg-[#09090B] border border-[#27272A] text-[#FAFAFA] placeholder-[#A1A1AA]/70 outline-none resize-none text-sm leading-relaxed focus:border-[#3f3f46] disabled:opacity-60"
+          />
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-4 pt-4 border-t border-[#27272A]">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+              <Sparkles size={13} className="text-[#F6894A]" />
+              Be specific about sections, style, and target audience
+            </span>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={handleGenerateWebsite}
+              disabled={!prompt.trim() || loading}
+              className={`px-7 py-3 rounded-xl font-medium text-sm transition-colors cursor-pointer shrink-0 ${
+                prompt.trim() && !loading
+                  ? "bg-[#F6894A] hover:bg-[#FE4019] text-[#09090B]"
+                  : "bg-[#232323] text-[#A1A1AA] border border-[#27272A] cursor-not-allowed"
+              }`}
+            >
+              {loading ? "Generating..." : "Generate Website"}
+            </motion.button>
+          </div>
         </div>
+
+        {error && (
+          <p className="mt-4 text-sm text-[#F6894A] text-center">{error}</p>
+        )}
 
         {loading && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="max-w-xl mx-auto mt-12"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-8 rounded-2xl bg-[#171717] border border-[#27272A] p-6"
           >
-            <div className="flex justify-between mb-2 text-xs text-zinc-400">
-              <span>{PHASES[phaseIndex]}</span>
-              <span>{progress}%</span>
+            <div className="flex justify-between mb-2.5 text-xs">
+              <span className="text-[#D4D4D4] font-medium">
+                {PHASES[phaseIndex]}
+              </span>
+              <span className="text-[#A1A1AA] font-mono">{progress}%</span>
             </div>
 
-            <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+            <div className="h-1.5 w-full bg-[#232323] rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-linear-to-r from-indigo-500 via-purple-500 to-cyan-500"
+                className="h-full bg-gradient-to-r from-[#F6894A] to-[#FE4019]"
                 animate={{ width: `${progress}%` }}
                 transition={{ ease: "easeOut", duration: 0.8 }}
               />
             </div>
 
-            <div className="text-center text-xs text-zinc-400 mt-4">
+            <div className="text-center text-xs text-[#A1A1AA] mt-4">
               Estimated time remaining:{" "}
-              <span className="text-white font-medium">~20–40 seconds</span>
+              <span className="text-[#FAFAFA] font-medium">~20–40 seconds</span>
             </div>
           </motion.div>
         )}
-      </div>
+      </main>
     </div>
   );
 };

@@ -1,7 +1,7 @@
-import { ArrowLeft, Coins, Check } from "lucide-react";
+import { ArrowLeft, Coins, Check, ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
@@ -55,121 +55,218 @@ const plans = [
   },
 ];
 
+const FAQS = [
+  {
+    q: "How do credits work?",
+    a: "Each website generation or major AI update uses credits from your balance. Credits are purchased once and never expire.",
+  },
+  {
+    q: "Can I edit and deploy websites built on the Free plan?",
+    a: "Yes. Every generated website can be previewed, edited in the code & chat studio, and deployed with a shareable live link.",
+  },
+  {
+    q: "Is this a recurring subscription?",
+    a: "No. All credit packs are one-time purchases—top up only when you need more credits.",
+  },
+];
+
 const Pricing = () => {
   const navigate = useNavigate();
   const { userData } = useSelector((state) => state.user);
-  const [loading, setLoading] = useState(null)
+  const [loading, setLoading] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+
   const handleBuy = async (plankey) => {
     if (!userData) {
       navigate("/");
       return;
     }
-    if(plankey=="free") {
-        navigate("/dashboard")
-        return
+    if (plankey == "free") {
+      navigate("/dashboard");
+      return;
     }
-    setLoading(plankey)
+    setLoading(plankey);
     try {
-        const result = await axios.post(`${serverUrl}/api/billing`, {planType:plankey}, {withCredentials:true})
-        window.location.href=result.data.sessionUrl
+      const result = await axios.post(
+        `${serverUrl}/api/billing`,
+        { planType: plankey },
+        { withCredentials: true },
+      );
+      window.location.href = result.data.sessionUrl;
     } catch (error) {
-        console.log(error)
-        setLoading(null)
+      console.log(error);
+      setLoading(null);
     }
-
-
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#020617] text-white px-6 pt-16">
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Indigo glow */}
-        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[120px]" />
+    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] px-5 sm:px-6 py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto">
+        <button
+          type="button"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
+          onClick={() => navigate("/")}
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Home</span>
+        </button>
 
-        {/* Purple glow */}
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[120px]" />
-      </div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="max-w-2xl mx-auto text-center mb-14"
+        >
+          <p className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA] mb-3">
+            Pricing
+          </p>
+          <h1 className="font-serif font-normal text-4xl sm:text-5xl leading-[1.02] tracking-[-0.04em] text-[#FAFAFA] mb-4">
+            Simple, transparent pricing
+          </h1>
+          <p className="text-[#A1A1AA] text-base sm:text-lg leading-relaxed">
+            Buy credits once, build websites anytime with AI.
+          </p>
+        </motion.div>
 
-      <button
-        className="relative z-10 mb-8 flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
-        onClick={() => navigate("/")}
-      >
-        <ArrowLeft size={16} />
-        Back
-      </button>
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 max-w-4xl mx-auto text-center mb-14"
-      >
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-          Simple, transparent pricing
-        </h1>
-
-        <p className="text-zinc-400 text-lg">
-          Buy credits once, build websites anytime with AI.
-        </p>
-      </motion.div>
-
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        {plans.map((p, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.12 }}
-            whileHover={{ y: -14, scale: 1.03 }}
-            className={`relative rounded-3xl p-8 border backdrop-blur-xl transition-all ${
-              p.popular
-                ? "border-indigo-500 bg-gradient-to-b from-indigo-500/20 to-transparent shadow-2xl shadow-indigo-500/30"
-                : "border-white/10 bg-white/5 hover:border-indigo-400 hover:bg-white/10"
-            }`}
-          >
-            {p.popular && (
-              <span className="absolute top-5 right-5 px-3 py-1 text-xs rounded-full bg-indigo-500">
-                Most Popular
-              </span>
-            )}
-            <h1 className="text-xl font-semibold mb-2">{p.name}</h1>
-            <p className="text-zinc-400 text-sm mb-6">{p.description}</p>
-
-            <div className="flex items-end gap-1 mb-4">
-              <span className="text-4xl font-bold">{p.price}</span>
-              <span className="text-sm text-zinc-400 mb-1">/one-time</span>
-            </div>
-
-            <div className="flex items-center gap-2 mb-8">
-              <Coins size={18} className="text-yellow-400" />
-              <span className="font-semibold">{p.credits} Credits</span>
-            </div>
-
-            <ul className="space-y-3 mb-10">
-              {p.features.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-center gap-2 text-sm text-zinc-300"
-                >
-                  <Check size={16} className="text-green-400" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              disabled={loading}
-              onClick={()=>handleBuy(p.key)}
-              className={`w-full py-3 rounded-xl font-semibold transition ${
+        {/* Plan Comparison Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {plans.map((p, i) => (
+            <motion.div
+              key={p.key}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className={`relative rounded-2xl p-7 sm:p-8 border flex flex-col transition-colors ${
                 p.popular
-                  ? "bg-indigo-500 hover:bg-indigo-600"
-                  : "bg-white/10 hover:bg-white/20"
-              } disabled:opacity-60`}
+                  ? "bg-[#1C1C1C] border-[#F6894A]/50"
+                  : "bg-[#171717] border-[#27272A] hover:border-[#3f3f46]"
+              }`}
             >
-                {loading===p.key?"Redirecting...":p.button}
-            </motion.button>
-          </motion.div>
-        ))}
+              {p.popular && (
+                <span className="absolute top-6 right-6 px-3 py-1 text-[11px] font-medium rounded-full bg-[#FAFAFA] text-[#09090B]">
+                  Most Popular
+                </span>
+              )}
+
+              <h2 className="text-xl font-semibold text-[#FAFAFA] mb-2">
+                {p.name}
+              </h2>
+              <p className="text-[#A1A1AA] text-sm leading-relaxed mb-6 min-h-[42px]">
+                {p.description}
+              </p>
+
+              <div className="flex items-baseline gap-1.5 mb-3">
+                <span className="font-serif font-normal text-4xl tracking-[-0.04em] text-[#FAFAFA]">
+                  {p.price}
+                </span>
+                <span className="text-xs text-[#A1A1AA]">/one-time</span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-lg bg-[#232323] border border-[#27272A] w-fit">
+                <Coins size={15} className="text-[#F6894A]" />
+                <span className="text-xs font-medium text-[#FAFAFA]">
+                  {p.credits} Credits
+                </span>
+              </div>
+
+              <ul className="space-y-3 mb-9 flex-1">
+                {p.features.map((f) => (
+                  <li
+                    key={f}
+                    className="flex items-start gap-2.5 text-sm text-[#D4D4D4]"
+                  >
+                    <Check
+                      size={16}
+                      className="text-[#00C950] mt-0.5 shrink-0"
+                    />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.98 }}
+                disabled={loading}
+                onClick={() => handleBuy(p.key)}
+                className={`w-full py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                  p.popular
+                    ? "bg-[#F6894A] hover:bg-[#FE4019] text-[#09090B]"
+                    : "bg-[#232323] hover:bg-[#2c2c30] text-[#FAFAFA] border border-[#27272A]"
+                }`}
+              >
+                {loading === p.key ? "Redirecting..." : p.button}
+              </motion.button>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Wide One-Time Purchase Add-on Strip */}
+        <div className="mt-8 rounded-2xl bg-[#171717] border border-[#27272A] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">
+              Pay as you build
+            </p>
+            <h3 className="text-lg font-semibold text-[#FAFAFA]">
+              No subscriptions, no expiring credits.
+            </h3>
+            <p className="text-sm text-[#A1A1AA] mt-1">
+              Every credit pack stays in your account until you use it to
+              generate or refine a site.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate(userData ? "/dashboard" : "/")}
+            className="px-5 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#D4D4D4] text-[#09090B] text-sm font-medium transition-colors cursor-pointer shrink-0 self-start sm:self-center"
+          >
+            {userData ? "Open Dashboard" : "Start Building"}
+          </button>
+        </div>
+
+        {/* Supporting FAQ Block */}
+        <div className="mt-12 rounded-2xl bg-[#171717] border border-[#27272A] p-6 sm:p-8">
+          <h3 className="font-serif font-normal text-2xl tracking-[-0.03em] text-[#FAFAFA] mb-6">
+            Frequently asked questions
+          </h3>
+          <div className="divide-y divide-[#27272A]">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="py-4 first:pt-0 last:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 text-left text-sm font-medium text-[#FAFAFA] hover:text-[#D4D4D4] transition-colors cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      size={16}
+                      className={`text-[#A1A1AA] transition-transform duration-200 shrink-0 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );
