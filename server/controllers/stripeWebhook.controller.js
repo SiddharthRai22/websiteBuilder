@@ -1,32 +1,47 @@
 import stripe from "../config/stripe.js";
 import User from "../models/user.model.js";
+import { isDbConnected } from "../config/db.js";
+import { mockStore } from "../utils/mockStore.js";
 
 export const stripeWebhook = async (req, res) => {
-    const sig = req.headers["stripe-signature"]
-    let event;
-    try {
-        event = stripe.webhooks.constructEvent(
-            req.body,
-            sig,
-            process.env.STRIPE_WEBHOOK_SECRET
-        )
-    } catch (error) {
-        console.log(error)
-        return res.status(500).json({message:"webhook error"})
+  if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) {
+    return res.status(503).json({ message: "Stripe webhook not configured" });
+  }
+
+  const sig = req.headers["stripe-signature"];
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body,
+      sig,
+      process.env.STRIPE_WEBHOOK_SECRET
+    );
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "webhook error" });
+  }
+
+  if (event.type == "checkout.session.completed") {
+    const session = event.data.object;
+    const userId = session.metadata.userId;
+    const credits = Number(session.metadata.credits);
+    const plan = session.metadata.plan;
+
+    if (isDbConnected()) {
+      await User.findByIdAndUpdate(userId, {
+        $inc: { credits },
+        plan,
+      });
+    } else {
+      const user = mockStore.findUserById(userId);
+      if (user) {
+        mockStore.updateUser(userId, {
+          credits: (user.credits || 0) + credits,
+          plan,
+        });
+      }
     }
+  }
 
-    if(event.type=="checkout.session.completed"){
-        const session = event.data.object
-        const userId = session.metadata.userId
-        const credits = Number(session.metadata.credits)
-        const plan = session.metadata.plan
-
-        await User.findByIdAndUpdate(userId,{
-            $inc:{credits},
-            plan
-        })
-    }
-
-    return res.json({received:true})
-
-}
+  return res.json({ received: true });
+};

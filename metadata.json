@@ -1,0 +1,5 @@
+{
+  "name": "WebGen.ai",
+  "description": "AI-powered prompt-to-website builder with live Monaco code editor, real-time preview, and one-click deployment.",
+  "requestFramePermissions": []
+}

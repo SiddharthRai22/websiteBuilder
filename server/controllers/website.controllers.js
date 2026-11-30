@@ -2,6 +2,8 @@ import { generateResponse } from "../config/openRouter.js";
 import User from "../models/user.model.js";
 import Website from "../models/website.model.js";
 import extractJson from "../utils/extractJson.js";
+import { isDbConnected } from "../config/db.js";
+import { mockStore } from "../utils/mockStore.js";
 
 const masterPrompt = `
 YOU ARE A PRINCIPAL FRONTEND ARCHITECT
@@ -157,27 +159,31 @@ export const generateWebsite = async (req, res) => {
     if (!prompt) {
       return res.status(400).json({ message: "prompt is required" });
     }
-    const user = await User.findById(req.user._id);
+
+    const dbOnline = isDbConnected();
+    const user = dbOnline
+      ? await User.findById(req.user._id)
+      : mockStore.findUserById(req.user._id);
+
     if (!user) {
-      return res.status(400).json({ message: "prompt is required" });
+      return res.status(400).json({ message: "user not found" });
     }
     if (user.credits < 50) {
       return res
         .status(400)
-        .json({ message: "You have not enaugh credits to generate a website" });
+        .json({ message: "You have not enough credits to generate a website" });
     }
 
-    const finalPrompt = masterPrompt.replace("USER_PROMPT", prompt);
+    const finalPrompt = masterPrompt.replace("{USER_PROMPT}", prompt);
     let raw = "";
     let parsed = null;
     for (let i = 0; i < 2 && !parsed; i++) {
       raw = await generateResponse(finalPrompt);
-      console.log("RAW AI RESPONSE:", raw);
-      parsed = await extractJson(raw);
+      parsed = extractJson(raw);
 
       if (!parsed) {
         raw = await generateResponse(finalPrompt + "\n\nRETURN ONLY RAW JSON.");
-        parsed = await extractJson(raw);
+        parsed = extractJson(raw);
       }
     }
 
@@ -186,11 +192,11 @@ export const generateWebsite = async (req, res) => {
       return res.status(400).json({ message: "AI return invalid response" });
     }
 
-    const website = await Website.create({
+    const websitePayload = {
       user: user._id,
       title: prompt.slice(0, 60),
       latestCode: parsed.code,
-      slug: Date.now().toString(), // add this
+      slug: Date.now().toString(),
       conversation: [
         {
           role: "user",
@@ -201,10 +207,17 @@ export const generateWebsite = async (req, res) => {
           content: parsed.message,
         },
       ],
-    });
+    };
 
-    user.credits = user.credits - 50;
-    await user.save();
+    let website;
+    if (dbOnline) {
+      website = await Website.create(websitePayload);
+      user.credits = user.credits - 50;
+      await user.save();
+    } else {
+      website = mockStore.createWebsite(websitePayload);
+      mockStore.updateUser(user._id, { credits: user.credits - 50 });
+    }
 
     return res.status(201).json({
       websiteId: website._id,
@@ -219,10 +232,12 @@ export const generateWebsite = async (req, res) => {
 
 export const getWebsiteById = async (req, res) => {
   try {
-    const website = await Website.findOne({
-      _id: req.params.id,
-      user: req.user._id,
-    });
+    const website = isDbConnected()
+      ? await Website.findOne({
+          _id: req.params.id,
+          user: req.user._id,
+        })
+      : mockStore.findWebsiteByIdAndUser(req.params.id, req.user._id);
 
     if (!website) {
       return res.status(400).json({ message: "website not found" });
@@ -242,21 +257,30 @@ export const changes = async (req, res) => {
     if (!prompt) {
       return res.status(400).json({ message: "prompt is required" });
     }
-    const website = await Website.findOne({
-      _id: req.params.id,
-      user: req.user._id,
-    });
+
+    const dbOnline = isDbConnected();
+    const website = dbOnline
+      ? await Website.findOne({
+          _id: req.params.id,
+          user: req.user._id,
+        })
+      : mockStore.findWebsiteByIdAndUser(req.params.id, req.user._id);
+
     if (!website) {
       return res.status(400).json({ message: "website not found" });
     }
-    const user = await User.findById(req.user._id);
+
+    const user = dbOnline
+      ? await User.findById(req.user._id)
+      : mockStore.findUserById(req.user._id);
+
     if (!user) {
-      return res.status(400).json({ message: "prompt is required" });
+      return res.status(400).json({ message: "user not found" });
     }
     if (user.credits < 25) {
       return res
         .status(400)
-        .json({ message: "You have not enaugh credits to generate a website" });
+        .json({ message: "You have not enough credits to update a website" });
     }
 
     const updatePrompt = `
@@ -275,42 +299,22 @@ export const changes = async (req, res) => {
 }
     `;
 
-    // let raw = "";
-    // let parsed = null;
-    // for (let i = 0; i < 2 && !parsed; i++) {
-    //   raw = await generateResponse(updatePrompt);
-    //   parsed = await extractJson(raw);
-
-    //   if (!parsed) {
-    //     raw = await generateResponse(
-    //       updatePrompt + "\n\nRETURN ONLY RAW JSON.",
-    //     );
-    //     parsed = await extractJson(raw);
-    //   }
-    // }
-
-    // if (!parsed.code) {
-    //   console.log("AI return invalid response", raw);
-    //   return res.status(400).json({ message: "AI return invalid response" });
-    // }
-
     let raw = "";
     let parsed = null;
 
     for (let i = 0; i < 3 && !parsed?.code; i++) {
       raw = await generateResponse(updatePrompt);
-      parsed = await extractJson(raw);
+      parsed = extractJson(raw);
 
       if (!parsed?.code) {
         console.log("Retrying AI response, attempt", i + 1);
         raw = await generateResponse(
           updatePrompt + "\n\nRETURN ONLY RAW JSON.",
         );
-        parsed = await extractJson(raw);
+        parsed = extractJson(raw);
       }
     }
 
-    // Safety check
     if (!parsed || !parsed.code) {
       console.log("BROKEN AI RESPONSE:", raw);
       return res.status(400).json({ message: "AI returned invalid response" });
@@ -323,15 +327,24 @@ export const changes = async (req, res) => {
 
     website.latestCode = parsed.code;
 
-    await website.save();
-
-    user.credits = user.credits - 25;
-    await user.save();
+    let remainingCredits;
+    if (dbOnline) {
+      await website.save();
+      user.credits = user.credits - 25;
+      await user.save();
+      remainingCredits = user.credits;
+    } else {
+      mockStore.saveWebsite(website);
+      const updatedUser = mockStore.updateUser(user._id, {
+        credits: user.credits - 25,
+      });
+      remainingCredits = updatedUser.credits;
+    }
 
     return res.status(200).json({
       message: parsed.message,
       code: parsed.code,
-      remainingCredits: user.credits,
+      remainingCredits,
     });
   } catch (error) {
     console.log(error);
@@ -341,7 +354,9 @@ export const changes = async (req, res) => {
 
 export const getAll = async (req, res) => {
   try {
-    const websites = await Website.find({ user: req.user._id });
+    const websites = isDbConnected()
+      ? await Website.find({ user: req.user._id })
+      : mockStore.findWebsitesByUser(req.user._id);
     return res.status(200).json(websites);
   } catch (error) {
     return res.status(500).json({ message: `get all websites error ${error}` });
@@ -350,10 +365,13 @@ export const getAll = async (req, res) => {
 
 export const deploy = async (req, res) => {
   try {
-    const website = await Website.findOne({
-      _id: req.params.id,
-      user: req.user._id,
-    });
+    const dbOnline = isDbConnected();
+    const website = dbOnline
+      ? await Website.findOne({
+          _id: req.params.id,
+          user: req.user._id,
+        })
+      : mockStore.findWebsiteByIdAndUser(req.params.id, req.user._id);
 
     if (!website) {
       return res.status(400).json({ message: "website not found" });
@@ -363,19 +381,25 @@ export const deploy = async (req, res) => {
       website.slug =
         website.title
           .toLowerCase()
-          .replace(/[^a-z)-9]/g, "")
-          .slice(o, 60) + website._id.toString().slice(-5);
+          .replace(/[^a-z0-9]/g, "")
+          .slice(0, 60) + website._id.toString().slice(-5);
     }
 
-    website.deployed = true
-    website.deployUrl = `${process.env.FRONTEND_URL}/site/${website.slug}`
-    await website.save()
+    const frontendUrl =
+      process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`;
+
+    website.deployed = true;
+    website.deployUrl = `${frontendUrl}/site/${website.slug}`;
+
+    if (dbOnline) {
+      await website.save();
+    } else {
+      mockStore.saveWebsite(website);
+    }
 
     return res.status(200).json({
-      url:website.deployUrl
-    })
-
-
+      url: website.deployUrl,
+    });
   } catch (error) {
     return res.status(500).json({ message: `deploy website error ${error}` });
   }
@@ -383,17 +407,21 @@ export const deploy = async (req, res) => {
 
 export const getBySlug = async (req, res) => {
   try {
-    const website = await Website.findOne({
-      slug: req.params.slug
-    });
+    const website = isDbConnected()
+      ? await Website.findOne({
+          slug: req.params.slug,
+        })
+      : mockStore.findWebsiteBySlug(req.params.slug);
 
     if (!website) {
       return res.status(400).json({ message: "website not found" });
     }
 
-    return res.status(200).json(website)
+    return res.status(200).json(website);
   } catch (error) {
-    console.log(error)
-    return res.status(500).json({ message: `get by slug website error ${error}` });
+    console.log(error);
+    return res
+      .status(500)
+      .json({ message: `get by slug website error ${error}` });
   }
-}
+};

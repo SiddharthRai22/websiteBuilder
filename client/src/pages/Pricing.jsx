@@ -1,23 +1,24 @@
-import { ArrowLeft, Coins, Check } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion as Motion } from "motion/react";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import { serverUrl } from "../App";
+import { serverUrl } from "../config";
 
 const plans = [
   {
     key: "free",
     name: "Free",
+    audience: "For exploring WebGen.ai",
     price: "₹0",
     credits: 100,
     description:
-      "Perfect for exploring WebGen.ai and building your first AI websites.",
+      "Build your first AI-generated websites with full preview and code access.",
     features: [
-      "Generate AI-powered websites",
-      "Responsive HTML & CSS output",
-      "Basic animations and interactions",
+      "100 starter generation credits",
+      "Responsive HTML5 & CSS3 output",
+      "Built-in Monaco code editor",
     ],
     popular: false,
     button: "Get Started",
@@ -25,14 +26,15 @@ const plans = [
   {
     key: "pro",
     name: "Pro",
+    audience: "For creators & freelancers",
     price: "₹499",
     credits: 500,
     description:
-      "Best for creators and freelancers who build websites regularly.",
+      "Designed for builders shipping multiple client and personal sites.",
     features: [
-      "Everything in Free",
-      "Faster AI website generation",
-      "Edit and regenerate websites",
+      "500 one-time generation credits",
+      "Iterative AI chat refinements",
+      "Instant public slug deployment",
     ],
     popular: true,
     button: "Upgrade to Pro",
@@ -40,137 +42,177 @@ const plans = [
   {
     key: "enterprise",
     name: "Enterprise",
+    audience: "For teams & agencies",
     price: "₹1499",
     credits: 1000,
-    description: "Advanced features for teams, agencies, and power users.",
+    description:
+      "High-volume credit pack for studios producing client sites at scale.",
     features: [
-      "Unlimited website iterations",
-      "Highest priority generation",
-      "Team collaboration tools",
+      "1,000 one-time generation credits",
+      "Priority AI generation queue",
+      "Unlimited manual Monaco edits",
       "Dedicated customer support",
-      "Early access to new AI features",
+      "Early access to new capabilities",
     ],
     popular: false,
-    button: "Contact Sales",
+    button: "Upgrade to Enterprise",
   },
 ];
 
 const Pricing = () => {
   const navigate = useNavigate();
   const { userData } = useSelector((state) => state.user);
-  const [loading, setLoading] = useState(null)
+  const [loading, setLoading] = useState(null);
+  const [billingError, setBillingError] = useState("");
+
   const handleBuy = async (plankey) => {
+    setBillingError("");
     if (!userData) {
       navigate("/");
       return;
     }
-    if(plankey=="free") {
-        navigate("/dashboard")
-        return
+    if (plankey === "free") {
+      navigate("/dashboard");
+      return;
     }
-    setLoading(plankey)
+    setLoading(plankey);
     try {
-        const result = await axios.post(`${serverUrl}/api/billing`, {planType:plankey}, {withCredentials:true})
-        window.location.href=result.data.sessionUrl
+      const result = await axios.post(
+        `${serverUrl}/api/billing`,
+        { planType: plankey },
+        { withCredentials: true }
+      );
+      window.location.assign(result.data.sessionUrl);
     } catch (error) {
-        console.log(error)
-        setLoading(null)
+      console.log(error);
+      setBillingError(
+        error.response?.data?.message ||
+          "Checkout is unavailable in this environment."
+      );
+      setLoading(null);
     }
-
-
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#020617] text-white px-6 pt-16">
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Indigo glow */}
-        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[120px]" />
-
-        {/* Purple glow */}
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[120px]" />
-      </div>
-
-      <button
-        className="relative z-10 mb-8 flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
-        onClick={() => navigate("/")}
-      >
-        <ArrowLeft size={16} />
-        Back
-      </button>
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 max-w-4xl mx-auto text-center mb-14"
-      >
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-          Simple, transparent pricing
-        </h1>
-
-        <p className="text-zinc-400 text-lg">
-          Buy credits once, build websites anytime with AI.
-        </p>
-      </motion.div>
-
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        {plans.map((p, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.12 }}
-            whileHover={{ y: -14, scale: 1.03 }}
-            className={`relative rounded-3xl p-8 border backdrop-blur-xl transition-all ${
-              p.popular
-                ? "border-indigo-500 bg-gradient-to-b from-indigo-500/20 to-transparent shadow-2xl shadow-indigo-500/30"
-                : "border-white/10 bg-white/5 hover:border-indigo-400 hover:bg-white/10"
-            }`}
+    <div className="min-h-screen bg-[#f7f4ed] text-[#1c1c1c]">
+      <header className="sticky top-0 z-40 bg-[#f7f4ed]/90 backdrop-blur-md border-b border-[#eceae4]">
+        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 text-sm text-[#5f5f5d] hover:text-[#1c1c1c] transition"
+            onClick={() => navigate("/")}
           >
-            {p.popular && (
-              <span className="absolute top-5 right-5 px-3 py-1 text-xs rounded-full bg-indigo-500">
-                Most Popular
-              </span>
-            )}
-            <h1 className="text-xl font-semibold mb-2">{p.name}</h1>
-            <p className="text-zinc-400 text-sm mb-6">{p.description}</p>
+            <ArrowLeft size={16} />
+            <span>Back</span>
+          </button>
 
-            <div className="flex items-end gap-1 mb-4">
-              <span className="text-4xl font-bold">{p.price}</span>
-              <span className="text-sm text-zinc-400 mb-1">/one-time</span>
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="text-lg font-semibold tracking-[-0.02em] text-[#1c1c1c]"
+          >
+            WebGen.ai
+          </button>
+        </div>
+      </header>
+
+      <main className="hero-warm-wash pb-24">
+        <div className="max-w-[1200px] mx-auto px-6 pt-16 md:pt-20">
+          <Motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl mx-auto text-center mb-14"
+          >
+            <h1 className="text-[36px] md:text-[48px] font-semibold leading-[1.06] tracking-[-1.2px] text-[#1c1c1c] text-balance">
+              Simple, transparent pricing
+            </h1>
+            <p className="mt-4 text-[18px] leading-[1.38] text-[#5f5f5d]">
+              Buy credits once, build websites anytime. No recurring subscription lock-in.
+            </p>
+          </Motion.div>
+
+          {billingError && (
+            <div className="max-w-2xl mx-auto mb-8 rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 text-center">
+              {billingError}
             </div>
+          )}
 
-            <div className="flex items-center gap-2 mb-8">
-              <Coins size={18} className="text-yellow-400" />
-              <span className="font-semibold">{p.credits} Credits</span>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {plans.map((p, i) => (
+              <Motion.div
+                key={p.key}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  delay: i * 0.06,
+                  duration: 0.3,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`rounded-[12px] bg-[#f7f4ed] p-8 flex flex-col border transition ${
+                  p.popular
+                    ? "border-[#1c1c1c]"
+                    : "border-[#eceae4] hover:border-[#1c1c1c]/40"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <h2 className="text-[20px] font-semibold text-[#1c1c1c]">
+                    {p.name}
+                  </h2>
+                  {p.popular && (
+                    <span className="text-xs font-normal text-[#1c1c1c]">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
 
-            <ul className="space-y-3 mb-10">
-              {p.features.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-center gap-2 text-sm text-zinc-300"
+                <p className="text-xs text-[#5f5f5d] mb-3">{p.audience}</p>
+                <p className="text-sm leading-[1.5] text-[#5f5f5d] mb-6">
+                  {p.description}
+                </p>
+
+                <div className="flex items-baseline gap-1.5 mb-2">
+                  <span className="text-[40px] font-semibold tracking-[-1px] text-[#1c1c1c] tabular-nums">
+                    {p.price}
+                  </span>
+                  <span className="text-sm text-[#5f5f5d]">/ one-time</span>
+                </div>
+
+                <p className="text-sm text-[#1c1c1c] pb-6 mb-6 border-b border-[#eceae4] tabular-nums">
+                  <span className="font-semibold">{p.credits}</span> generation
+                  credits
+                </p>
+
+                <ul className="space-y-3 mb-8 flex-1">
+                  {p.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-2.5 text-sm text-[#1c1c1c]/85"
+                    >
+                      <Check
+                        size={16}
+                        className="text-[#1c1c1c] mt-0.5 shrink-0"
+                      />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  disabled={Boolean(loading)}
+                  onClick={() => handleBuy(p.key)}
+                  className={`w-full py-2.5 text-sm font-normal whitespace-nowrap disabled:opacity-60 ${
+                    p.popular ? "btn-dark" : "btn-ghost"
+                  }`}
                 >
-                  <Check size={16} className="text-green-400" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              disabled={loading}
-              onClick={()=>handleBuy(p.key)}
-              className={`w-full py-3 rounded-xl font-semibold transition ${
-                p.popular
-                  ? "bg-indigo-500 hover:bg-indigo-600"
-                  : "bg-white/10 hover:bg-white/20"
-              } disabled:opacity-60`}
-            >
-                {loading===p.key?"Redirecting...":p.button}
-            </motion.button>
-          </motion.div>
-        ))}
-      </div>
+                  {loading === p.key ? "Redirecting..." : p.button}
+                </button>
+              </Motion.div>
+            ))}
+          </div>
+        </div>
+      </main>
     </div>
   );
 };

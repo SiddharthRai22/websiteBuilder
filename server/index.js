@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 dotenv.config();
+import path from "path";
 import connectDb from "./config/db.js";
 import authRouter from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser";
@@ -11,23 +12,52 @@ import billingRouter from "./routes/billing.routes.js";
 import { stripeWebhook } from "./controllers/stripeWebhook.controller.js";
 
 const app = express();
-app.post("/api/stripe/webhook", express.raw({type:"application/json"}), stripeWebhook)
-const port = process.env.PORT || 5000;
+app.set("trust proxy", 1);
+app.post(
+  "/api/stripe/webhook",
+  express.raw({ type: "application/json" }),
+  stripeWebhook
+);
+const port = 3000;
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "https://websitebuilder-6.onrender.com",
+    origin: true,
     credentials: true,
-  }),
+  })
 );
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
 app.use("/api/website", websiteRouter);
 app.use("/api/billing", billingRouter);
 
-app.listen(port, () => {
-  console.log("server started");
+const clientDistPath = path.resolve(process.cwd(), "client", "dist");
+app.use(express.static(clientDistPath));
+
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(clientDistPath, "index.html"));
+});
+
+app.use((err, req, res, next) => {
+  if (
+    err.name === "MongooseError" ||
+    err.name === "MongoNetworkError" ||
+    err.message?.includes("buffering timed out")
+  ) {
+    console.warn("[AI Studio] Database offline — returning mock empty response");
+    if (req.method === "GET") {
+      return res.json(req.path.endsWith("s") || req.path.endsWith("s/") ? [] : {});
+    }
+    return res
+      .status(503)
+      .json({ error: "Service temporarily unavailable (database offline)" });
+  }
+  next(err);
+});
+
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Server started on http://0.0.0.0:${port}`);
   connectDb();
 });
