@@ -1,300 +1,156 @@
 <!-- MIT licensed. Copyright and license: https://opendesignmd.com/licenses/ -->
 
-# How lovable.dev is designed
+# How capacity.so is designed
 
-## 1. Visual Theme & Atmosphere
+## Overview
 
-Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (`#f7f4ed`) that immediately separates it from the cold-white conventions of most developer tool sites. This isn't minimalism for minimalism's sake — it's a deliberate choice to feel approachable, almost analog, like a well-crafted notebook. The near-black text (`#1c1c1c`) against this warm cream creates a contrast ratio that's easy on the eyes while maintaining sharp readability.
+Capacity reads as a dark, centered product-site system for AI website building. The pages lean on one calm formula: a near-black canvas, white or zinc text, rounded cards with thin borders, and a warm action color that appears only where the interface needs a decision. Large serif headlines do the selling. Smaller sans text does the explaining. The result feels technical without turning into a dashboard, and cinematic without becoming decorative.
 
-The custom Camera Plain Variable typeface is the system's secret weapon. Unlike geometric sans-serifs that signal "tech company," Camera Plain has a humanist warmth — slightly rounded terminals, organic curves, and a comfortable reading rhythm. At display sizes (48px–60px), weight 600 with aggressive negative letter-spacing (-0.9px to -1.5px) compresses headlines into confident, editorial statements. The font uses `ui-sans-serif, system-ui` as fallbacks, acknowledging that the custom typeface carries the brand personality.
+The visual rhythm comes from contrast between surfaces. The hero pages sit over textured scenic gradients and blurred color fields, while the gallery and pricing views sit on flat charcoal backgrounds with dense card grids. Black prompt boxes, translucent panels, and white selected pills keep the interface legible against those atmospheric backdrops. The whole system favors broad spacing, compact copy blocks, and a few strongly framed controls rather than many competing accents.
 
-What makes Lovable's visual system distinctive is its opacity-driven depth model. Rather than using a traditional gray scale, the system modulates `#1c1c1c` at varying opacities (0.03, 0.04, 0.4, 0.82–0.83) to create a unified tonal range. Every shade of gray on the page is technically the same hue — just more or less transparent. This creates a visual coherence that's nearly impossible to achieve with arbitrary hex values. The border system follows suit: `1px solid #eceae4` for light divisions and `1px solid rgba(28, 28, 28, 0.4)` for stronger interactive boundaries.
+## Colors
 
-**Key Characteristics:**
-- Warm parchment background (`#f7f4ed`) — not white, not beige, a deliberate cream that feels hand-selected
-- Camera Plain Variable typeface with humanist warmth and editorial letter-spacing at display sizes
-- Opacity-driven color system: all grays derived from `#1c1c1c` at varying transparency levels
-- Inset shadow technique on buttons: `rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset`
-- Warm neutral border palette: `#eceae4` for subtle, `rgba(28,28,28,0.4)` for interactive elements
-- Full-pill radius (`9999px`) used extensively for action buttons and icon containers
-- Focus state uses `rgba(0,0,0,0.1) 0px 4px 12px` shadow for soft, warm emphasis
-- shadcn/ui + Radix UI component primitives with Tailwind CSS utility styling
+Capacity uses a narrow dark palette and then adds warmth only where the page needs a focal point. The base surface is almost black; the card stack lifts one step above it; borders stay close to the surfaces so they shape panels without drawing attention. White text carries the main message. Zinc copy carries the quieter labels and helper text. Orange is the main action family, and green appears as a confirmation and checklist color, never as a general decoration.
 
-## 2. Color Palette & Roles
+| token | value | use |
+|---|---|---|
+| `canvas` | `#09090B` | Full-page background, hero base, and the deepest marketing surfaces |
+| `surface` | `#171717` | Primary cards, prompt wells, and dark panel fills |
+| `surface-raised` | `#1C1C1C` | Higher-emphasis cards, pricing tiles, and nested modules |
+| `surface-subtle` | `#232323` | Secondary card fills, utility strips, and quiet panel contrast |
+| `border` | `#27272A` | Card outlines, control edges, and grid separators |
+| `ink` | `#FAFAFA` | Main text, headings, white buttons, and high-contrast chip text |
+| `muted-ink` | `#A1A1AA` | Supporting copy, labels, metadata, and inactive controls |
+| `quiet-ink` | `#D4D4D4` | Softer helper text, short descriptions, and subdued notes |
+| `paper` | `#FAFAFA` | Filled light actions, selected chips, and high-emphasis pills |
+| `action` | `#F6894A` | Primary CTA fills, focus moments, and warm hero accents |
+| `action-strong` | `#FE4019` | Stronger warm emphasis in gradients and highlight moments |
+| `success` | `#00C950` | Check icons, positive status marks, and confirmation cues |
+| `success-strong` | `#00A63E` | Deeper green used when the mark needs more contrast |
 
-### Primary
-- **Cream** (`#f7f4ed`): Page background, card surfaces, button surfaces. The foundation — warm, paper-like, human.
-- **Charcoal** (`#1c1c1c`): Primary text, headings, dark button backgrounds. Not pure black — organic warmth.
-- **Off-White** (`#fcfbf8`): Button text on dark backgrounds, subtle highlight. Barely distinguishable from pure white.
+The relationship between light and dark modes is simple: dark is the default stage, light appears only as a decision surface, and photographic color sits behind the interface rather than replacing it. Orange is the only persistent warm accent. Green stays small and functional, so the page never becomes a multicolor app shell. Because the hero art is already saturated, the UI colors must remain restrained; otherwise the page loses its sense of control.
 
-### Neutral Scale (Opacity-Based)
-- **Charcoal 100%** (`#1c1c1c`): Primary text, headings, dark surfaces.
-- **Charcoal 83%** (`rgba(28,28,28,0.83)`): Strong secondary text.
-- **Charcoal 82%** (`rgba(28,28,28,0.82)`): Body copy.
-- **Muted Gray** (`#5f5f5d`): Secondary text, descriptions, captions.
-- **Charcoal 40%** (`rgba(28,28,28,0.4)`): Interactive borders, button outlines.
-- **Charcoal 4%** (`rgba(28,28,28,0.04)`): Subtle hover backgrounds, micro-tints.
-- **Charcoal 3%** (`rgba(28,28,28,0.03)`): Barely-visible overlays, background depth.
+## Typography
 
-### Surface & Border
-- **Light Cream** (`#eceae4`): Card borders, dividers, image outlines. The warm divider line.
-- **Cream Surface** (`#f7f4ed`): Card backgrounds, section fills — same as page background for seamless integration.
+Capacity splits the voice between a serif headline family and a neutral sans family. The serif carries the promise and the page titles; the sans handles navigation, buttons, cards, and all of the descriptive copy that must stay readable inside compact modules. The large headings are light in weight and tight in leading, which gives the page its calm editorial feeling. The smaller UI text is medium enough to hold up inside dark controls without shouting.
 
-### Interactive
-- **Ring Blue** (`#3b82f6` at 50% opacity): `--tw-ring-color`, Tailwind focus ring.
-- **Focus Shadow** (`rgba(0,0,0,0.1) 0px 4px 12px`): Focus and active state shadow — soft, warm, diffused.
+`System-Uiserif` supplies the large display lines. `System-Uisansserif` supplies the interface text, labels, and body copy. `Noto Sans` appears only in the tiniest badge-like treatment inside a few compact controls; it is credited to the Monotype Design Team and Monotype Imaging Inc. The system and serif faces are used as uncredited system families.
 
-### Inset Shadows
-- **Button Inset** (`rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`): The signature multi-layer inset shadow on dark buttons.
+| token | family | size | weight | leading | tracking | use |
+|---|---|---:|---:|---:|---:|---|
+| `hero-display` | System-Uiserif | 3.75rem | 400 | 1 | -0.05em | Main hero promise and page-opening statements |
+| `section-display` | System-Uiserif | 3rem | 400 | 1 | -0.04em | Pricing titles and major mid-page section headers |
+| `card-display` | System-Uiserif | 2.25rem | 400 | 1 | -0.04em | Large price figures and compact promotional statements |
+| `card-heading` | System-Uisansserif | 1.875rem | 600 | 1.2 | -0.01em | Card titles, panel headers, and feature labels |
+| `body` | System-Uisansserif | 1rem | 400 | 1.5 | 0em | Supporting copy, descriptions, and long helper text |
+| `body-medium` | System-Uisansserif | 1rem | 500 | 1.5 | 0em | Buttons, selected tab copy, and emphasized body lines |
+| `label` | System-Uisansserif | 0.875rem | 500 | 1.43 | 0em | Navigation links, chip labels, and small control text |
+| `helper` | System-Uisansserif | 0.75rem | 400 | 1.33 | 0em | Short notes, secondary pricing details, and muted metadata |
+| `micro-badge` | Noto Sans | 0.6875rem | 400 | 1 | 0em | Tiny badge glyphs and compact chip adornments |
 
-## 3. Typography Rules
+The hierarchy depends on scale and spacing more than on many type families. Hero copy sits close to the headline, with very little extra line height. Card titles open a little more so they can sit above dense bullet lists. Helper text stays short and quiet, usually one step below the body. The site does not need wide tracking or decorative caps to feel branded; the contrast between serif headlines and neutral interface text does the work.
 
-### Font Family
-- **Primary**: `Camera Plain Variable`, with fallbacks: `ui-sans-serif, system-ui`
-- **Weight range**: 400 (body/reading), 480 (special display), 600 (headings/emphasis)
-- **Feature**: Variable font with continuous weight axis — allows fine-tuned intermediary weights like 480.
+## Layout
 
-### Hierarchy
+The layout is built around centered content with broad side margins and large vertical breathing room. Most sections feel like stages rather than containers. The home hero opens with a centered statement and a black prompt module floating in the middle of the frame. Below that, the gallery page switches to a denser browsing pattern: a section title on the left, filter controls on the right, and a wide card grid beneath. The pricing page uses the same dark canvas but compresses into a tight four-column comparison, then widens again for a one-time purchase band and a supporting disclosure block.
 
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|------|------|------|--------|-------------|----------------|-------|
-| Display Hero | Camera Plain Variable | 60px (3.75rem) | 600 | 1.00–1.10 (tight) | -1.5px | Maximum impact, editorial |
-| Display Alt | Camera Plain Variable | 60px (3.75rem) | 480 | 1.00 (tight) | normal | Lighter hero variant |
-| Section Heading | Camera Plain Variable | 48px (3.00rem) | 600 | 1.00 (tight) | -1.2px | Feature section titles |
-| Sub-heading | Camera Plain Variable | 36px (2.25rem) | 600 | 1.10 (tight) | -0.9px | Sub-sections |
-| Card Title | Camera Plain Variable | 20px (1.25rem) | 400 | 1.25 (tight) | normal | Card headings |
-| Body Large | Camera Plain Variable | 18px (1.13rem) | 400 | 1.38 | normal | Introductions |
-| Body | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Standard reading text |
-| Button | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Button labels |
-| Button Small | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Compact buttons |
-| Link | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Underline decoration |
-| Link Small | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Footer links |
-| Caption | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Metadata, small text |
+The major structural pattern is contrast between full-width atmosphere and tightly bounded interface. The builder heroes use scenic gradients across the whole viewport, then place a prompt box and a few example chips in a restrained center column. The community gallery uses no scenic image at all; instead, it relies on dark card rows, thin borders, and measured gaps. That shift matters: the page is not one continuous style. It alternates between mood, inventory, and decision points, but each shift stays within the same dark grammar.
 
-### Principles
-- **Warm humanist voice**: Camera Plain Variable gives Lovable its approachable personality. The slightly rounded terminals and organic curves contrast with the sharp geometric sans-serifs used by most developer tools.
-- **Variable weight as design tool**: The font supports continuous weight values (e.g., 480), enabling nuanced hierarchy beyond standard weight stops. Weight 480 at 60px creates a display style that feels lighter than semibold but stronger than regular.
-- **Compression at scale**: Headlines use negative letter-spacing (-0.9px to -1.5px) for editorial impact. Body text stays at normal tracking for comfortable reading.
-- **Two weights, clear roles**: 400 (body/UI/links/buttons) and 600 (headings/emphasis). The narrow weight range creates hierarchy through size and spacing, not weight variation.
+Spacing is generous but disciplined. Large sections rely on 64–160px of vertical separation, while cards and controls cluster around 12–32px gaps. Padding grows quickly inside cards so the content feels spacious, but borders remain thin enough that the panels never become bulky. Rounded corners stay in the 8–24px range and soften the sharpness of the black background without making the UI look soft or playful. The system prefers simple horizontal alignment, centered headlines, and low visual noise.
 
-## 4. Component Stylings
+## Visual language
 
-### Buttons
+The visual language is cinematic, but not glossy. Atmosphere comes from textured gradients, blurred landscapes, and deep color washes that sit behind a black control surface. The hero art often leans warm: orange, rust, amber, and dusty rose. Other pages lean cooler or more violet, but the actual interface still holds to black, charcoal, white, and zinc. That separation keeps the product legible. The scenic background suggests possibility; the UI frame delivers the task.
 
-**Primary Dark (Inset Shadow)**
-- Background: `#1c1c1c`
-- Text: `#fcfbf8`
-- Padding: 8px 16px
-- Radius: 6px
-- Shadow: `rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`
-- Active: opacity 0.8
-- Focus: `rgba(0,0,0,0.1) 0px 4px 12px` shadow
-- Use: Primary CTA ("Start Building", "Get Started")
+Cards are flat or nearly flat. The few shadows are subtle and functional. Instead of heavy depth, the design uses thin borders, restrained fills, and selected-state inversions. A white pill means selected. A green check means confirmed. A warm orange button means act now. The page never needs a full rainbow because the architecture already provides hierarchy. The hero prompt boxes are the strongest example of this approach: one dark rectangle, one line of input, one or two compact controls, and just enough glow around the frame to keep it from sinking into the background.
 
-**Ghost / Outline**
-- Background: transparent
-- Text: `#1c1c1c`
-- Padding: 8px 16px
-- Radius: 6px
-- Border: `1px solid rgba(28,28,28,0.4)`
-- Active: opacity 0.8
-- Focus: `rgba(0,0,0,0.1) 0px 4px 12px` shadow
-- Use: Secondary actions ("Log In", "Documentation")
+The typographic contrast is just as important as the color contrast. Large serif promises give the site a serious tone. Sans labels and helper text keep the interface practical. That mix lets the product feel both ambitious and usable. The cards and chips follow the same logic: the surfaces stay quiet so the text can stay direct.
 
-**Cream Surface**
-- Background: `#f7f4ed`
-- Text: `#1c1c1c`
-- Padding: 8px 16px
-- Radius: 6px
-- No border
-- Active: opacity 0.8
-- Use: Tertiary actions, toolbar buttons
+## Components
 
-**Pill / Icon Button**
-- Background: `#f7f4ed`
-- Text: `#1c1c1c`
-- Radius: 9999px (full pill)
-- Shadow: same inset pattern as primary dark
-- Opacity: 0.5 (default), 0.8 (active)
-- Use: Additional actions, plan mode toggle, voice recording
+### Hero stage
 
-### Cards & Containers
-- Background: `#f7f4ed` (matches page)
-- Border: `1px solid #eceae4`
-- Radius: 12px (standard), 16px (featured), 8px (compact)
-- No box-shadow by default — borders define boundaries
-- Image cards: `1px solid #eceae4` with 12px radius
+- **Anatomy:** Top navigation, one centered serif headline, one short supporting sentence, a dark prompt module, and a few example chips or quick-start options.
+- **Surface:** Often placed over a scenic gradient or textured wash. The prompt module itself stays black or near-black so the input reads cleanly.
+- **Typography:** The headline uses the largest serif size with very tight leading. Supporting text and controls use the sans family in 14–16px ranges.
+- **Shape:** The prompt module and chips use soft 8–16px corners. The module is the visual anchor; the rest stays secondary.
+- **Composition:** The hierarchy is vertical and centered. The prompt sits below the claim, and the examples sit below the prompt as a light utility row.
 
-### Inputs & Forms
-- Background: `#f7f4ed`
-- Text: `#1c1c1c`
-- Border: `1px solid #eceae4`
-- Radius: 6px
-- Focus: ring blue (`rgba(59,130,246,0.5)`) outline
-- Placeholder: `#5f5f5d`
+### Feature callout
 
-### Navigation
-- Clean horizontal nav on cream background, fixed
-- Logo/wordmark left-aligned (128.75 x 22px)
-- Links: Camera Plain 14–16px weight 400, `#1c1c1c` text
-- CTA: dark button with inset shadow, 6px radius
-- Mobile: hamburger menu with 6px radius button
-- Subtle border or no border on scroll
+- **Anatomy:** Short title, bullet-style benefits, and a separate checklist or confirmation card.
+- **Surface:** One shared dark panel with a clear left/right split.
+- **Typography:** Strong heading, regular body bullets, and short checklist labels. The text is direct and compact.
+- **Visible states:** Green marks indicate completion or included value. The panel itself stays calm and flat.
+- **Composition:** Keep the text and the checklist balanced. The section works because it explains one idea quickly instead of building a complex layout.
 
-### Links
-- Color: `#1c1c1c`
-- Decoration: underline (default)
-- Hover: primary accent (via CSS variable `hsl(var(--primary))`)
-- No color change on hover — decoration carries the interactive signal
+### Community gallery
 
-### Image Treatment
-- Showcase/portfolio images with `1px solid #eceae4` border
-- Consistent 12px border radius on all image containers
-- Soft gradient backgrounds behind hero content (warm multi-color wash)
-- Gallery-style presentation for template/project showcases
+- **Anatomy:** Section title, sort control, category chips, and a grid of rounded project cards.
+- **Surface:** Dark canvas with cards lifted by borders and slight tonal differences.
+- **Typography:** The title is prominent, while chips and metadata use medium-weight sans text.
+- **Visible states:** The selected chip flips to a light fill with dark text. Inactive chips remain dark and muted.
+- **Composition:** The gallery is dense but orderly. Cards are arranged in rows with enough padding that the thumbnails can still dominate.
 
-### Distinctive Components
+### Pricing
 
-**AI Chat Input**
-- Large prompt input area with soft borders
-- Suggestion pills with `#eceae4` borders
-- Voice recording / plan mode toggle buttons as pill shapes (9999px)
-- Warm, inviting input area — not clinical
+- **Anatomy:** Four plan cards, a single wide add-on strip, and a supporting FAQ block.
+- **Surface:** Cards sit on the same black canvas but use slightly different fills so one plan can feel more prominent.
+- **Typography:** Price figures are large and compact. The monthly suffix and benefit lists stay small and clear.
+- **Shape:** Cards use rounded corners and thin borders. Buttons stay pill-like or softly rounded rather than square.
+- **Visible states:** One plan often looks more ready to choose through a brighter button or more contrast in the card face.
+- **Composition:** The page relies on symmetry, then breaks it with the wide add-on band so the user can see the next purchase shape.
 
-**Template Gallery**
-- Card grid showing project templates
-- Each card: image + title, `1px solid #eceae4` border, 12px radius
-- Hover: subtle shadow or border darkening
-- Category labels as text links
+### Prompt module
 
-**Stats Bar**
-- Large metrics: "0M+" pattern in 48px+ weight 600
-- Descriptive text below in muted gray
-- Horizontal layout with generous spacing
+- **Anatomy:** Input field, tiny mode or privacy labels, and a single right-aligned submit action.
+- **Surface:** Deep black rectangle with subdued inner contrast.
+- **Typography:** All text stays in the sans family, with helper notes one step smaller than the main field label.
+- **Shape:** Rounded but controlled. The module should feel technical, not bubbly.
+- **Visible states:** Active pills invert to light fills; tiny status glyphs stay green or warm orange as needed.
+- **Composition:** The module must remain centered and wide enough to feel substantial, but not so wide that it loses focus.
 
-## 5. Layout Principles
+## Responsive behavior
 
-### Spacing System
-- Base unit: 8px
-- Scale: 8px, 10px, 12px, 16px, 24px, 32px, 40px, 56px, 80px, 96px, 128px, 176px, 192px, 208px
-- The scale expands generously at the top end — sections use 80px–208px vertical spacing for editorial breathing room
+On smaller screens, the design should keep the same order of importance: headline, prompt or primary action, supporting text, then secondary chips or cards. The hero can collapse from a single centered column into a stacked layout, but the prompt module should still read as the main action surface. In the gallery, cards should reduce from wide rows to fewer columns or a single vertical stack while preserving the chip row above them. In pricing, the comparison cards should stack before the add-on strip so the plans remain easy to scan.
 
-### Grid & Container
-- Max content width: approximately 1200px (centered)
-- Hero: centered single-column with massive vertical padding (96px+)
-- Feature sections: 2–3 column grids
-- Full-width footer with multi-column link layout
-- Showcase sections with centered card grids
+The serif hierarchy also needs to compress carefully. The 60px headline can step down to the 48px and 36px roles without losing the page’s tone, but it should not fall all the way into generic marketing copy sizes. The dark surfaces must keep enough padding that the text does not crowd the borders. If the scenic background crops tighter on narrow widths, the overlay behind the headline and prompt should stay strong enough to preserve legibility. The design should keep selection pills and action buttons comfortably large enough to tap without introducing extra visual weight.
 
-### Whitespace Philosophy
-- **Editorial generosity**: Lovable's spacing is lavish at section boundaries (80px–208px). The warm cream background makes these expanses feel cozy rather than empty.
-- **Content-driven rhythm**: Tight internal spacing within cards (12–24px) contrasts with wide section gaps, creating a reading rhythm that alternates between focused content and visual rest.
-- **Section separation**: Footer uses `1px solid #eceae4` border and 16px radius container. Sections defined by generous spacing rather than border lines.
+## Practical implementation guidance
 
-### Border Radius Scale
-- Micro (4px): Small buttons, interactive elements
-- Standard (6px): Buttons, inputs, navigation menu
-- Comfortable (8px): Compact cards, divs
-- Card (12px): Standard cards, image containers, templates
-- Container (16px): Large containers, footer sections
-- Full Pill (9999px): Action pills, icon buttons, toggles
+### Preserve
 
-## 6. Depth & Elevation
+- Keep the page dark by default. Let scenic color live behind the interface, not replace it.
+- Preserve the serif headline voice at the top of each major page.
+- Keep warm orange as the main action color and use green only for confirmation marks.
+- Keep borders thin and corners soft. The system relies on restraint, not heavy depth.
+- Keep the prompt module, pricing cards, and gallery cards visually calm so the content can carry the page.
 
-| Level | Treatment | Use |
-|-------|-----------|-----|
-| Flat (Level 0) | No shadow, cream background | Page surface, most content |
-| Bordered (Level 1) | `1px solid #eceae4` | Cards, images, dividers |
-| Inset (Level 2) | `rgba(255,255,255,0.2) 0px 0.5px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px` | Dark buttons, primary actions |
-| Focus (Level 3) | `rgba(0,0,0,0.1) 0px 4px 12px` | Active/focus states |
-| Ring (Accessibility) | `rgba(59,130,246,0.5)` 2px ring | Keyboard focus on inputs |
+### Avoid
 
-**Shadow Philosophy**: Lovable's depth system is intentionally shallow. Instead of floating cards with dramatic drop-shadows, the system relies on warm borders (`#eceae4`) against the cream surface to create gentle containment. The only notable shadow pattern is the inset shadow on dark buttons — a subtle multi-layer technique where a white highlight line sits at the top edge while a dark ring and soft drop handle the bottom. This creates a tactile, pressed-into-surface feeling rather than a hovering-above-surface feeling. The warm focus shadow (`rgba(0,0,0,0.1) 0px 4px 12px`) is deliberately diffused and large, creating a soft glow rather than a sharp outline.
+- Avoid a bright app-shell background or generic light dashboard styling.
+- Avoid extra font families, decorative scripts, or oversized rounded blobs.
+- Avoid heavy shadows, thick outlines, and glass effects that fight the dark surfaces.
+- Avoid spreading the orange accent across too many elements.
+- Avoid making every chip or card look unique; the system works because most pieces share the same quiet base.
 
-### Decorative Depth
-- Hero: soft, warm multi-color gradient wash (pinks, oranges, blues) behind hero — atmospheric, barely visible
-- Footer: gradient background with warm tones transitioning to the bottom
-- No harsh section dividers — spacing and background warmth handle transitions
+### Recommended build order
 
-## 7. Do's and Don'ts
+1. Set the dark palette and the serif/sans type split.
+2. Build the centered hero and the black prompt module.
+3. Add the button, chip, and selection-state system.
+4. Build the feature callout and gallery grid with the same card language.
+5. Finish with pricing cards, the add-on strip, and the FAQ block.
+6. Compress the same hierarchy for narrow screens without changing the tone.
 
-### Do
-- Use the warm cream background (`#f7f4ed`) as the page foundation — it's the brand's signature warmth
-- Use Camera Plain Variable at display sizes with negative letter-spacing (-0.9px to -1.5px)
-- Derive all grays from `#1c1c1c` at varying opacity levels for tonal unity
-- Use the inset shadow technique on dark buttons for tactile depth
-- Use `#eceae4` borders instead of shadows for card containment
-- Keep the weight system narrow: 400 for body/UI, 600 for headings
-- Use full-pill radius (9999px) only for action pills and icon buttons
-- Apply opacity 0.8 on active states for responsive tactile feedback
+### Accessibility
 
-### Don't
-- Don't use pure white (`#ffffff`) as a page background — the cream is intentional
-- Don't use heavy box-shadows for cards — borders are the containment mechanism
-- Don't introduce saturated accent colors — the palette is intentionally warm-neutral
-- Don't use weight 700 (bold) — 600 is the maximum weight in the system
-- Don't apply 9999px radius on rectangular buttons — pills are for icon/action toggles
-- Don't use sharp focus outlines — the system uses soft shadow-based focus indicators
-- Don't mix border styles — `#eceae4` for passive, `rgba(28,28,28,0.4)` for interactive
-- Don't increase letter-spacing on headings — Camera Plain is designed to run tight at scale
+- Keep all text readable against the dark canvas and especially against textured or gradient backgrounds.
+- Use the action color as a cue, not the only cue. Selected chips, check marks, and filled buttons need shape or fill differences too.
+- Keep button and chip targets large enough to tap, even when the visual treatment stays compact.
+- Preserve strong contrast for the smallest helper and badge text.
+- If a scenic background passes behind copy, add a dark overlay before lowering text opacity.
 
-## 8. Responsive Behavior
+## Scope note
 
-### Breakpoints
-| Name | Width | Key Changes |
-|------|-------|-------------|
-| Mobile Small | <600px | Tight single column, reduced padding |
-| Mobile | 600–640px | Standard mobile layout |
-| Tablet Small | 640–700px | 2-column grids begin |
-| Tablet | 700–768px | Card grids expand |
-| Desktop Small | 768–1024px | Multi-column layouts |
-| Desktop | 1024–1280px | Full feature layout |
-| Large Desktop | 1280–1536px | Maximum content width, generous margins |
-
-### Touch Targets
-- Buttons: 8px 16px padding (comfortable touch)
-- Navigation: adequate spacing between items
-- Pill buttons: 9999px radius creates large tap-friendly targets
-- Menu toggle: 6px radius button with adequate sizing
-
-### Collapsing Strategy
-- Hero: 60px → 48px → 36px headline scaling with proportional letter-spacing
-- Navigation: horizontal links → hamburger menu at 768px
-- Feature cards: 3-column → 2-column → single column stacked
-- Template gallery: grid → stacked vertical cards
-- Stats bar: horizontal → stacked vertical
-- Footer: multi-column → stacked single column
-- Section spacing: 128px+ → 64px on mobile
-
-### Image Behavior
-- Template screenshots maintain `1px solid #eceae4` border at all sizes
-- 12px border radius preserved across breakpoints
-- Gallery images responsive with consistent aspect ratios
-- Hero gradient softens/simplifies on mobile
-
-## 9. Agent Prompt Guide
-
-### Quick Color Reference
-- Primary CTA: Charcoal (`#1c1c1c`)
-- Background: Cream (`#f7f4ed`)
-- Heading text: Charcoal (`#1c1c1c`)
-- Body text: Muted Gray (`#5f5f5d`)
-- Border: `#eceae4` (passive), `rgba(28,28,28,0.4)` (interactive)
-- Focus: `rgba(0,0,0,0.1) 0px 4px 12px`
-- Button text on dark: `#fcfbf8`
-
-### Example Component Prompts
-- "Create a hero section on cream background (#f7f4ed). Headline at 60px Camera Plain Variable weight 600, line-height 1.10, letter-spacing -1.5px, color #1c1c1c. Subtitle at 18px weight 400, line-height 1.38, color #5f5f5d. Dark CTA button (#1c1c1c bg, #fcfbf8 text, 6px radius, 8px 16px padding, inset shadow) and ghost button (transparent bg, 1px solid rgba(28,28,28,0.4) border, 6px radius)."
-- "Design a card on cream (#f7f4ed) background. Border: 1px solid #eceae4. Radius 12px. No box-shadow. Title at 20px Camera Plain Variable weight 400, line-height 1.25, color #1c1c1c. Body at 14px weight 400, color #5f5f5d."
-- "Build a template gallery: grid of cards with 12px radius, 1px solid #eceae4 border, cream backgrounds. Each card: image with 12px top radius, title below. Hover: subtle border darkening."
-- "Create navigation: sticky on cream (#f7f4ed). Camera Plain 16px weight 400 for links, #1c1c1c text. Dark CTA button right-aligned with inset shadow. Mobile: hamburger menu with 6px radius."
-- "Design a stats section: large numbers at 48px Camera Plain weight 600, letter-spacing -1.2px, #1c1c1c. Labels below at 16px weight 400, #5f5f5d. Horizontal layout with 32px gap."
-
-### Iteration Guide
-1. Always use cream (`#f7f4ed`) as the base — never pure white
-2. Derive grays from `#1c1c1c` at opacity levels rather than using distinct hex values
-3. Use `#eceae4` borders for containment, not shadows
-4. Letter-spacing scales with size: -1.5px at 60px, -1.2px at 48px, -0.9px at 36px, normal at 16px
-5. Two weights: 400 (everything except headings) and 600 (headings)
-6. The inset shadow on dark buttons is the signature detail — don't skip it
-7. Camera Plain Variable at weight 480 is for special display moments only
+This guide covers the desktop marketing surfaces shown in the captured pages: the home hero, feature callout, community gallery, clone-website hero, MVP builder hero, and pricing page. Narrow-screen treatment, hover or focus animation details, authenticated product screens, and any non-marketing app interface are not included.
