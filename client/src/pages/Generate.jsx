@@ -1,11 +1,10 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { motion as Motion } from "motion/react";
+import { ArrowLeft } from "lucide-react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "motion/react";
+import { useState } from "react";
 import axios from "axios";
-import { serverUrl } from "../config";
-import { useDispatch, useSelector } from "react-redux";
-import { setUserData } from "../redux/userSlice";
+import { serverUrl } from "../App";
 
 const PHASES = [
   "Analyzing your idea...",
@@ -16,66 +15,41 @@ const PHASES = [
   "Running final quality checks...",
 ];
 
-const QUICK_IDEAS = [
-  {
-    label: "Boutique architecture studio",
-    text: "Create a website for a boutique architecture studio with featured residential projects, studio philosophy, services, and a consultation booking form.",
-  },
-  {
-    label: "Specialty coffee roastery",
-    text: "Build a specialty coffee roastery site featuring seasonal single-origin roasts, brew guides, cafe locations, and a wholesale inquiry form.",
-  },
-  {
-    label: "B2B analytics product",
-    text: "Design a product landing page for an operations analytics platform with workflow overview, customer outcomes, pricing tiers, and demo request form.",
-  },
-];
-
 const Generate = () => {
   const navigate = useNavigate();
-  const location = useLocation();
-  const dispatch = useDispatch();
-  const { userData } = useSelector((state) => state.user);
-
-  const [prompt, setPrompt] = useState(location.state?.initialPrompt || "");
+  const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [error, setError] = useState("");
 
   const handleGenerateWebsite = async () => {
-    if (!prompt.trim() || loading) return;
-    setError("");
-    setProgress(4);
-    setPhaseIndex(0);
     setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/website/generate`,
         { prompt },
-        { withCredentials: true }
+        { withCredentials: true },
       );
+      console.log(result);
       setProgress(100);
-      if (typeof result.data.remainingCredits === "number" && userData) {
-        dispatch(
-          setUserData({ ...userData, credits: result.data.remainingCredits })
-        );
-      }
       setLoading(false);
       navigate(`/editor/${result.data.websiteId}`);
-    } catch (err) {
+    } catch (error) {
       setLoading(false);
-      setProgress(0);
-      setPhaseIndex(0);
-      setError(err.response?.data?.message || "Something went wrong");
-      console.log(err);
+      setError(error.response.data.message || "something went wrong");
+      console.log(error);
     }
   };
 
   useEffect(() => {
-    if (!loading) return;
+    if (!loading) {
+      setPhaseIndex(0);
+      setProgress(0);
+      return;
+    }
 
-    let value = 4;
+    let value = 0;
     let phase = 0;
 
     const interval = setInterval(() => {
@@ -90,7 +64,7 @@ const Generate = () => {
 
       phase = Math.min(
         Math.floor((value / 100) * PHASES.length),
-        PHASES.length - 1
+        PHASES.length - 1,
       );
 
       setProgress(Math.floor(value));
@@ -101,137 +75,98 @@ const Generate = () => {
   }, [loading]);
 
   return (
-    <div className="min-h-screen bg-[#f7f4ed] text-[#1c1c1c]">
-      <header className="sticky top-0 z-40 bg-[#f7f4ed]/90 backdrop-blur-md border-b border-[#eceae4]">
-        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen bg-linear-to-br from-[#020617] via-[#0b1120] to-[#020617] text-white">
+      <div className="sticky top-0 z-40 backdrop-blur-xl bg-[#020617]/80 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-4">
             <button
-              type="button"
-              aria-label="Back to dashboard"
-              className="w-9 h-9 flex items-center justify-center rounded-[6px] border border-[#eceae4] text-[#1c1c1c] hover:bg-[#1c1c1c]/4 transition"
-              onClick={() => navigate("/dashboard")}
+              className="p-2 rounded-lg hover:bg-white/10 transition"
+              onClick={() => navigate("/")}
             >
               <ArrowLeft size={16} />
             </button>
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-              className="text-lg font-semibold tracking-[-0.02em] text-[#1c1c1c]"
-            >
-              WebGen.ai
-            </button>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#5f5f5d] tabular-nums">
-            50 credits per site ·{" "}
-            <span className="text-[#1c1c1c] font-semibold">
-              {userData?.credits ?? 0}
-            </span>{" "}
-            available
-          </p>
-        </div>
-      </header>
-
-      <main className="hero-warm-wash min-h-[calc(100vh-64px)]">
-        <div className="max-w-[780px] mx-auto px-6 py-16 md:py-20">
-          <Motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-10"
-          >
-            <h1 className="text-[36px] md:text-[48px] font-semibold leading-[1.06] tracking-[-1.2px] text-[#1c1c1c] text-balance">
-              Describe the website you want to build
+            <h1 className="text-lg font-semibold">
+              WebGen<span className="text-indigo-400">.ai</span>
             </h1>
-            <p className="mt-4 text-[18px] leading-[1.38] text-[#5f5f5d]">
-              Include your audience, pages, visual mood, and key calls to action. We will generate a complete responsive site you can edit live.
-            </p>
-          </Motion.div>
+          </div>
+        </div>
+      </div>
 
-          <div className="rounded-[16px] bg-[#f7f4ed] border border-[#eceae4] p-5 sm:p-6">
-            <label
-              htmlFor="generate-prompt"
-              className="block text-sm font-semibold text-[#1c1c1c] mb-3"
-            >
-              Project brief
-            </label>
+      <div className="max-w-6xl mx-auto px-6 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-16"
+        >
+          <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-tight">
+            Build Websites with
+            <span className="block bg-linear-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+              Real AI Power
+            </span>
+          </h1>
+          <p className="text-zinc-400 text-lg mx-auto leading-relaxed">
+            We're generating your website using AI. Great things take a moment —
+            quality is our priority.
+          </p>
+        </motion.div>
 
+        <div className="mb-14">
+          <h1 className="text-xl font-semibold mb-2">Describe your website</h1>
+
+          <div className="relative">
             <textarea
-              id="generate-prompt"
               onChange={(e) => setPrompt(e.target.value)}
               value={prompt}
-              disabled={loading}
               placeholder="Describe your website in detail..."
-              className="warm-input w-full h-52 p-4 rounded-[10px] text-[15px] leading-[1.6] resize-none disabled:opacity-70"
-            />
-
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-[#5f5f5d] mr-1">Try:</span>
-              {QUICK_IDEAS.map((idea) => (
-                <button
-                  key={idea.label}
-                  type="button"
-                  disabled={loading}
-                  onClick={() => setPrompt(idea.text)}
-                  className="rounded-full border border-[#eceae4] bg-[#f7f4ed] px-3 py-1.5 text-xs text-[#5f5f5d] hover:text-[#1c1c1c] hover:border-[#1c1c1c]/35 transition whitespace-nowrap disabled:opacity-50"
-                >
-                  {idea.label}
-                </button>
-              ))}
-            </div>
-
-            {error && (
-              <p className="mt-4 text-sm text-red-800 bg-red-50 border border-red-200 rounded-[6px] px-4 py-2.5">
-                {error}
-              </p>
-            )}
-
-            <div className="mt-6 pt-5 border-t border-[#eceae4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="text-xs text-[#5f5f5d]">
-                Generates single-file HTML5, CSS3, and vanilla JavaScript.
-              </p>
-
-              <button
-                type="button"
-                onClick={handleGenerateWebsite}
-                disabled={!prompt.trim() || loading}
-                className="btn-dark inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-normal whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
-              >
-                <span>{loading ? "Generating..." : "Generate Website"}</span>
-                {!loading && <ArrowRight size={15} />}
-              </button>
-            </div>
+              className="w-full h-56 p-6 rounded-3xl bg-white/5 border border-white/10 text-white placeholder-zinc-500 outline-none resize-none text-sm leading-relaxed backdrop-blur-sm focus:ring-2 focus:ring-indigo-400/40 focus:border-indigo-400/40"
+            ></textarea>
           </div>
 
-          {loading && (
-            <Motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="mt-8 rounded-[12px] bg-[#f7f4ed] border border-[#eceae4] p-6"
-            >
-              <div className="flex justify-between items-center mb-3 text-sm">
-                <span className="text-[#1c1c1c] font-normal">
-                  {PHASES[phaseIndex]}
-                </span>
-                <span className="text-[#5f5f5d] tabular-nums">{progress}%</span>
-              </div>
-
-              <div className="h-2 w-full bg-[#eceae4] rounded-full overflow-hidden">
-                <Motion.div
-                  className="h-full bg-[#1c1c1c]"
-                  animate={{ width: `${progress}%` }}
-                  transition={{ ease: "easeOut", duration: 0.6 }}
-                />
-              </div>
-
-              <p className="text-xs text-[#5f5f5d] mt-3 tabular-nums">
-                Estimated time remaining: ~20–40 seconds
-              </p>
-            </Motion.div>
-          )}
+          {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
         </div>
-      </main>
+
+        <div className="flex justify-center">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={handleGenerateWebsite}
+            disabled={!prompt.trim() && loading}
+            className={`px-14 py-4 rounded-2xl font-semibold text-lg transition-all duration-200 ${
+              prompt.trim() && !loading
+                ? "bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105"
+                : "bg-white/10 text-zinc-500 cursor-not-allowed"
+            }`}
+          >
+            ganerate Website
+          </motion.button>
+        </div>
+
+        {loading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="max-w-xl mx-auto mt-12"
+          >
+            <div className="flex justify-between mb-2 text-xs text-zinc-400">
+              <span>{PHASES[phaseIndex]}</span>
+              <span>{progress}%</span>
+            </div>
+
+            <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-linear-to-r from-indigo-500 via-purple-500 to-cyan-500"
+                animate={{ width: `${progress}%` }}
+                transition={{ ease: "easeOut", duration: 0.8 }}
+              />
+            </div>
+
+            <div className="text-center text-xs text-zinc-400 mt-4">
+              Estimated time remaining:{" "}
+              <span className="text-white font-medium">~20–40 seconds</span>
+            </div>
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 };

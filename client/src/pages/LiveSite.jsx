@@ -1,49 +1,38 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { serverUrl } from '../config';
+import { useParams } from 'react-router-dom'
+import { serverUrl } from '../App';
 import axios from 'axios';
 
 const LiveSite = () => {
-  const { id } = useParams()
-  const [html, setHtml] = useState("")
-  const [error, setError] = useState("")
+    const {id} = useParams()
+    const [html, setHtml] = useState("")
+    const [error, setError] = useState("")
 
-  useEffect(() => {
+    useEffect(() => {
     const handleGetWebsite = async () => {
       try {
         const result = await axios.get(
           `${serverUrl}/api/website/get-by-slug/${id}`
-        );
+          );
         setHtml(result.data.latestCode)
+        
       } catch (error) {
         console.log(error);
-        setError("Site not found")
+        setError("site not found")
       }
     };
     handleGetWebsite();
   }, [id]);
 
-  if (error) {
+  if(error) {
     return (
-      <div className='min-h-screen flex flex-col items-center justify-center bg-[#f7f4ed] text-[#1c1c1c] px-6 text-center'>
-        <h1 className='text-2xl font-semibold tracking-[-0.02em] mb-2'>{error}</h1>
-        <p className='text-sm text-[#5f5f5d] mb-6'>
-          The requested website link may have expired or does not exist.
-        </p>
-        <Link to="/" className='btn-dark text-sm font-normal'>
-          Return to WebGen.ai
-        </Link>
-      </div>
+        <div className='h-screen flex items-center justify-center bg-[#020617] text-white'>{error}</div>
     )
   }
 
+
   return (
-    <iframe
-      title='Live Site'
-      srcDoc={html}
-      className='w-screen h-screen border-none bg-white'
-      sandbox='allow-scripts allow-same-origin allow-forms'
-    />
+    <iframe title='Live Site' srcDoc={html} className='w-screen h-screen border-none' sandbox='allow-scripts allow-same-origin allow-forms'/>
   )
 }
 
