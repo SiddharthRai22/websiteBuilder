@@ -385,8 +385,9 @@ export const deploy = async (req, res) => {
           .slice(0, 60) + website._id.toString().slice(-5);
     }
 
-    const frontendUrl =
-      process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`;
+    const frontendUrl = (
+      process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`
+    ).replace(/\/+$/, "");
 
     website.deployed = true;
     website.deployUrl = `${frontendUrl}/site/${website.slug}`;

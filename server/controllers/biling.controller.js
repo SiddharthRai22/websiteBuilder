@@ -16,8 +16,9 @@ export const billing = async (req, res) => {
       return res.status(400).json({ message: "invalid paid plan" });
     }
 
-    const frontendUrl =
-      process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`;
+    const frontendUrl = (
+      process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`
+    ).replace(/\/+$/, "");
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",

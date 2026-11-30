@@ -45,7 +45,7 @@ const Dashboard = () => {
         const result = await axios.get(`${serverUrl}/api/website/get-all`, {
           withCredentials: true,
         });
-        setWebsites(result.data || []);
+        setWebsites(Array.isArray(result.data) ? result.data : []);
         setLoading(false);
       } catch (error) {
         console.log(error);

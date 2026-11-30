@@ -110,7 +110,7 @@ const Home = () => {
         const result = await axios.get(`${serverUrl}/api/website/get-all`, {
           withCredentials: true,
         });
-        setWebsites(result.data || []);
+        setWebsites(Array.isArray(result.data) ? result.data : []);
       } catch (error) {
         console.log(error);
       }
@@ -462,7 +462,7 @@ const Home = () => {
           </div>
         </section>
 
-        {userData && websites?.length > 0 && (
+        {userData && Array.isArray(websites) && websites.length > 0 && (
           <section className="max-w-[1200px] mx-auto px-6 py-20 border-b border-[#eceae4]">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
               <div>
