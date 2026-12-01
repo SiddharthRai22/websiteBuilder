@@ -1,143 +1,300 @@
 <!-- MIT licensed. Copyright and license: https://opendesignmd.com/licenses/ -->
 
-# How landonorris.com is designed
+# How lovable.dev is designed
 
-## Overview
+## 1. Visual Theme & Atmosphere
 
-This design system captures the visual identity of a Formula 1 driver portfolio that merges motorsport energy with editorial sophistication. The interface operates on a stark binary: expansive off-white spaces for editorial content and deep charcoal surfaces for immersive galleries and footer experiences. A signature neon lime accent cuts through both modes, functioning as the primary action color, decorative highlight, and brand signature. The typography pairs an expressive, high-contrast display serif with an ultra-light geometric sans-serif, creating tension between personality and technical precision. Layouts favor asymmetry—split compositions, offset imagery, and generous negative space—while maintaining grid discipline in denser content areas like the helmet gallery. The overall impression is confident, contemporary, and unmistakably racing-oriented without resorting to clichéd motorsport tropes.
+Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (`#f7f4ed`) that immediately separates it from the cold-white conventions of most developer tool sites. This isn't minimalism for minimalism's sake — it's a deliberate choice to feel approachable, almost analog, like a well-crafted notebook. The near-black text (`#1c1c1c`) against this warm cream creates a contrast ratio that's easy on the eyes while maintaining sharp readability.
 
-## Colors
+The custom Camera Plain Variable typeface is the system's secret weapon. Unlike geometric sans-serifs that signal "tech company," Camera Plain has a humanist warmth — slightly rounded terminals, organic curves, and a comfortable reading rhythm. At display sizes (48px–60px), weight 600 with aggressive negative letter-spacing (-0.9px to -1.5px) compresses headlines into confident, editorial statements. The font uses `ui-sans-serif, system-ui` as fallbacks, acknowledging that the custom typeface carries the brand personality.
 
-The color system is intentionally restrained, using a near-monochrome foundation with a single high-voltage accent. This creates maximum impact for the lime elements while allowing photography and helmet imagery to dominate visual attention.
+What makes Lovable's visual system distinctive is its opacity-driven depth model. Rather than using a traditional gray scale, the system modulates `#1c1c1c` at varying opacities (0.03, 0.04, 0.4, 0.82–0.83) to create a unified tonal range. Every shade of gray on the page is technically the same hue — just more or less transparent. This creates a visual coherence that's nearly impossible to achieve with arbitrary hex values. The border system follows suit: `1px solid #eceae4` for light divisions and `1px solid rgba(28, 28, 28, 0.4)` for stronger interactive boundaries.
 
-| token | value | use |
-|---|---|---|
-| action | #D1FF00 | Primary buttons, link accents, year labels, decorative borders, signature marks |
-| ink | #111111 | Primary text, headings, logo, dark-mode backgrounds |
-| muted-ink | #555555 | Secondary body text, captions, inactive states |
-| canvas | #F5F5F0 | Primary page background, light sections, portrait backdrops |
-| surface | #1A1A1A | Gallery backgrounds, footer panels, dark cards |
-| border | #333333 | Subtle dividers, card outlines on dark, hairline decorations |
+**Key Characteristics:**
+- Warm parchment background (`#f7f4ed`) — not white, not beige, a deliberate cream that feels hand-selected
+- Camera Plain Variable typeface with humanist warmth and editorial letter-spacing at display sizes
+- Opacity-driven color system: all grays derived from `#1c1c1c` at varying transparency levels
+- Inset shadow technique on buttons: `rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset`
+- Warm neutral border palette: `#eceae4` for subtle, `rgba(28,28,28,0.4)` for interactive elements
+- Full-pill radius (`9999px`) used extensively for action buttons and icon containers
+- Focus state uses `rgba(0,0,0,0.1) 0px 4px 12px` shadow for soft, warm emphasis
+- shadcn/ui + Radix UI component primitives with Tailwind CSS utility styling
 
-The light mode establishes an editorial atmosphere: warm off-white canvas with near-black ink text. The neon lime appears sparingly—on buttons, as underlines, and in year indicators—creating a "spot color" effect borrowed from print design. Dark mode inverts this relationship: charcoal surfaces become dominant, with lime functioning as the primary readable accent against black. The lime maintains consistent hue across both contexts, ensuring brand recognition. No gradients are present; all color transitions are hard edges or opacity shifts. Photography receives no color treatment—images appear in native color, allowing the natural vibrancy of racing helmets to compete with the interface accent.
+## 2. Color Palette & Roles
 
-## Typography
+### Primary
+- **Cream** (`#f7f4ed`): Page background, card surfaces, button surfaces. The foundation — warm, paper-like, human.
+- **Charcoal** (`#1c1c1c`): Primary text, headings, dark button backgrounds. Not pure black — organic warmth.
+- **Off-White** (`#fcfbf8`): Button text on dark backgrounds, subtle highlight. Barely distinguishable from pure white.
 
-Two font families drive the typographic hierarchy: Brier for display moments and Mona Sans for all functional text. Brier appears exclusively in bold weight, deployed for headlines and section titles where editorial personality is required. Mona Sans operates at extra-light weight, providing technical contrast and ensuring readability at smaller sizes.
+### Neutral Scale (Opacity-Based)
+- **Charcoal 100%** (`#1c1c1c`): Primary text, headings, dark surfaces.
+- **Charcoal 83%** (`rgba(28,28,28,0.83)`): Strong secondary text.
+- **Charcoal 82%** (`rgba(28,28,28,0.82)`): Body copy.
+- **Muted Gray** (`#5f5f5d`): Secondary text, descriptions, captions.
+- **Charcoal 40%** (`rgba(28,28,28,0.4)`): Interactive borders, button outlines.
+- **Charcoal 4%** (`rgba(28,28,28,0.04)`): Subtle hover backgrounds, micro-tints.
+- **Charcoal 3%** (`rgba(28,28,28,0.03)`): Barely-visible overlays, background depth.
 
-| token | family | size | weight | leading | tracking | use |
-|---|---|---:|---:|---:|---:|---|
-| hero-display | Brier | 6rem | 700 | 0.9 | -0.03em | Homepage hero headlines, major section titles |
-| section-display | Brier | 4rem | 700 | 0.95 | -0.02em | Subsection headings, overlay headlines |
-| body | Mona Sans | 1rem | 300 | 1.5 | 0em | Paragraphs, descriptions, general content |
-| label | Mona Sans | 0.75rem | 300 | 1.2 | 0.05em | Buttons, tags, year indicators, captions |
-| navigation | Mona Sans | 0.875rem | 300 | 1.4 | 0.02em | Menu items, footer links, social channels |
+### Surface & Border
+- **Light Cream** (`#eceae4`): Card borders, dividers, image outlines. The warm divider line.
+- **Cream Surface** (`#f7f4ed`): Card backgrounds, section fills — same as page background for seamless integration.
 
-Brier is designed by Fatima Abbas. Mona Sans carries no attributed designer in the available records. Verify licensing for these families before production use.
+### Interactive
+- **Ring Blue** (`#3b82f6` at 50% opacity): `--tw-ring-color`, Tailwind focus ring.
+- **Focus Shadow** (`rgba(0,0,0,0.1) 0px 4px 12px`): Focus and active state shadow — soft, warm, diffused.
 
-The type scale uses a 4px relative unit, with display sizes at 96px and 64px, body at 16px, and functional sizes at 14px and 12px. Display typography employs tight negative tracking for a compressed, impactful presence. Body text maintains neutral tracking for extended reading. All-caps treatment appears selectively in navigation and footer links, creating a secondary hierarchy without additional font weights.
+### Inset Shadows
+- **Button Inset** (`rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`): The signature multi-layer inset shadow on dark buttons.
 
-## Layout
+## 3. Typography Rules
 
-The layout system alternates between expansive editorial spreads and dense grid systems. The homepage hero uses an asymmetric split: imagery occupies the left third while typography dominates the right two-thirds, with generous vertical padding creating breathing room. This 1:2 asymmetry repeats across sections, preventing the predictability of centered compositions.
+### Font Family
+- **Primary**: `Camera Plain Variable`, with fallbacks: `ui-sans-serif, system-ui`
+- **Weight range**: 400 (body/reading), 480 (special display), 600 (headings/emphasis)
+- **Feature**: Variable font with continuous weight axis — allows fine-tuned intermediary weights like 480.
 
-Section spacing follows an 8rem major rhythm, with 2rem component gaps and 0.5rem tight adjustments for related elements. The grid system uses implicit columns rather than visible rules—content blocks align to an underlying structure while appearing to float freely.
+### Hierarchy
 
-The gallery section transitions to a strict grid: cards arranged in rows with consistent internal padding and uniform corner radii. Each card contains a single helmet image with a bottom-right label pairing a descriptive name with a year in lime. The grid maintains equal gaps between cards, with the dark surface creating a continuous field that unifies disparate helmet designs.
+| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
+|------|------|------|--------|-------------|----------------|-------|
+| Display Hero | Camera Plain Variable | 60px (3.75rem) | 600 | 1.00–1.10 (tight) | -1.5px | Maximum impact, editorial |
+| Display Alt | Camera Plain Variable | 60px (3.75rem) | 480 | 1.00 (tight) | normal | Lighter hero variant |
+| Section Heading | Camera Plain Variable | 48px (3.00rem) | 600 | 1.00 (tight) | -1.2px | Feature section titles |
+| Sub-heading | Camera Plain Variable | 36px (2.25rem) | 600 | 1.10 (tight) | -0.9px | Sub-sections |
+| Card Title | Camera Plain Variable | 20px (1.25rem) | 400 | 1.25 (tight) | normal | Card headings |
+| Body Large | Camera Plain Variable | 18px (1.13rem) | 400 | 1.38 | normal | Introductions |
+| Body | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Standard reading text |
+| Button | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Button labels |
+| Button Small | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Compact buttons |
+| Link | Camera Plain Variable | 16px (1.00rem) | 400 | 1.50 | normal | Underline decoration |
+| Link Small | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Footer links |
+| Caption | Camera Plain Variable | 14px (0.88rem) | 400 | 1.50 | normal | Metadata, small text |
 
-Footer treatment inverts the hero's openness: a contained panel with rounded corners sits within a lime border frame, creating a "card within a card" effect. Navigation splits into three zones—page links left, social channels right, sponsor logos spanning the bottom edge. This creates clear information hierarchy while preserving the asymmetric DNA.
+### Principles
+- **Warm humanist voice**: Camera Plain Variable gives Lovable its approachable personality. The slightly rounded terminals and organic curves contrast with the sharp geometric sans-serifs used by most developer tools.
+- **Variable weight as design tool**: The font supports continuous weight values (e.g., 480), enabling nuanced hierarchy beyond standard weight stops. Weight 480 at 60px creates a display style that feels lighter than semibold but stronger than regular.
+- **Compression at scale**: Headlines use negative letter-spacing (-0.9px to -1.5px) for editorial impact. Body text stays at normal tracking for comfortable reading.
+- **Two weights, clear roles**: 400 (body/UI/links/buttons) and 600 (headings/emphasis). The narrow weight range creates hierarchy through size and spacing, not weight variation.
 
-## Visual language
+## 4. Component Stylings
 
-The visual language balances organic and systematic elements. Abstract curved lines—thin, continuous strokes in muted ink—drift across white backgrounds like wind tunnel visualization or track maps. These decorative elements never compete with content; they establish atmosphere and motion without literal representation.
+### Buttons
 
-The neon lime functions as a signature mark beyond pure utility. It appears in handwritten-style signatures, as button fills, and as the single color accent in otherwise monochrome photography presentations. This restraint makes each lime instance feel intentional and valuable.
+**Primary Dark (Inset Shadow)**
+- Background: `#1c1c1c`
+- Text: `#fcfbf8`
+- Padding: 8px 16px
+- Radius: 6px
+- Shadow: `rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`
+- Active: opacity 0.8
+- Focus: `rgba(0,0,0,0.1) 0px 4px 12px` shadow
+- Use: Primary CTA ("Start Building", "Get Started")
 
-Imagery treatment prioritizes cut-out photography: helmets and portraits float on solid backgrounds without environmental context. This isolation emphasizes form and pattern—the intricate liveries become abstract compositions when removed from track settings. The gallery cards use subtle rounded frames that echo the helmet shapes themselves, creating visual rhyme between container and content.
+**Ghost / Outline**
+- Background: transparent
+- Text: `#1c1c1c`
+- Padding: 8px 16px
+- Radius: 6px
+- Border: `1px solid rgba(28,28,28,0.4)`
+- Active: opacity 0.8
+- Focus: `rgba(0,0,0,0.1) 0px 4px 12px` shadow
+- Use: Secondary actions ("Log In", "Documentation")
 
-Sponsor integration appears as a horizontal logo strip, with each mark rendered in monochrome to maintain system coherence. The lime accent reappears here only for interactive states or emphasis, not as default presentation.
+**Cream Surface**
+- Background: `#f7f4ed`
+- Text: `#1c1c1c`
+- Padding: 8px 16px
+- Radius: 6px
+- No border
+- Active: opacity 0.8
+- Use: Tertiary actions, toolbar buttons
 
-## Components
+**Pill / Icon Button**
+- Background: `#f7f4ed`
+- Text: `#1c1c1c`
+- Radius: 9999px (full pill)
+- Shadow: same inset pattern as primary dark
+- Opacity: 0.5 (default), 0.8 (active)
+- Use: Additional actions, plan mode toggle, voice recording
 
-**Primary Action Button**
-- Anatomy: Text label with optional external-link icon
-- Surface: Solid lime fill with near-black text
-- Typography: Label token, uppercase, letter-spaced
-- Shape: 0.75rem border radius, compact padding
-- Spacing: Generous horizontal padding relative to text height
-- Composition: Typically appears in pairs or aligned to content blocks
-- States: Default only visible; hover/focus states not captured
+### Cards & Containers
+- Background: `#f7f4ed` (matches page)
+- Border: `1px solid #eceae4`
+- Radius: 12px (standard), 16px (featured), 8px (compact)
+- No box-shadow by default — borders define boundaries
+- Image cards: `1px solid #eceae4` with 12px radius
 
-**Content Card (Gallery)**
-- Anatomy: Image container with bottom-right text overlay
-- Surface: Dark charcoal background, subtle border
-- Typography: Label token for name, action color for year
-- Shape: 1rem border radius, continuous corners
-- Spacing: Internal padding creates breathing room around helmet images
-- Composition: Grid-aligned with consistent gaps
-- Variants: Single helmet per card, varied image aspect ratios contained within
+### Inputs & Forms
+- Background: `#f7f4ed`
+- Text: `#1c1c1c`
+- Border: `1px solid #eceae4`
+- Radius: 6px
+- Focus: ring blue (`rgba(59,130,246,0.5)`) outline
+- Placeholder: `#5f5f5d`
 
-**Hero Section**
-- Anatomy: Split composition with imagery left, typography right
-- Surface: Off-white canvas background
-- Typography: Hero-display for primary headline, body for description
-- Shape: Full-bleed horizontally, generous vertical padding
-- Spacing: Asymmetric content distribution with centered text blocks
-- Composition: Diagonal implied energy from helmet positioning against static text
+### Navigation
+- Clean horizontal nav on cream background, fixed
+- Logo/wordmark left-aligned (128.75 x 22px)
+- Links: Camera Plain 14–16px weight 400, `#1c1c1c` text
+- CTA: dark button with inset shadow, 6px radius
+- Mobile: hamburger menu with 6px radius button
+- Subtle border or no border on scroll
 
-**Footer Panel**
-- Anatomy: Contained rounded panel with three-zone navigation
-- Surface: Dark charcoal with lime border frame
-- Typography: Navigation token for links, label token for section headers
-- Shape: 1.5rem border radius on panel, full-width lime border
-- Spacing: Comfortable internal padding, clear separation between zones
-- Composition: Page links left-aligned, social right-aligned, sponsors bottom-centered
+### Links
+- Color: `#1c1c1c`
+- Decoration: underline (default)
+- Hover: primary accent (via CSS variable `hsl(var(--primary))`)
+- No color change on hover — decoration carries the interactive signal
 
-**Navigation Link Group**
-- Anatomy: Stacked text links with section header
-- Surface: Transparent, inherits parent background
-- Typography: Navigation token, uppercase treatment
-- Spacing: Tight vertical stacking with clear header separation
-- Composition: Left-aligned in footer, implied hierarchy through position
+### Image Treatment
+- Showcase/portfolio images with `1px solid #eceae4` border
+- Consistent 12px border radius on all image containers
+- Soft gradient backgrounds behind hero content (warm multi-color wash)
+- Gallery-style presentation for template/project showcases
 
-## Responsive behavior
+### Distinctive Components
 
-The asymmetric hero layout should stack vertically on narrow viewports, with imagery preceding typography to maintain visual interest. The split ON TRACK / OFF TRACK composition becomes a single column with alternating image-text blocks. Gallery grids should reduce column count—four columns to two, then to single column—while maintaining card proportions and internal spacing. The footer panel's three-zone structure collapses to stacked sections: navigation, social, then sponsors. The lime border frame should remain visible at all sizes, potentially converting to full-bleed background on smallest viewports. Type scale should reduce proportionally: hero-display to section-display size, maintaining the Brier/Mona Sans hierarchy.
+**AI Chat Input**
+- Large prompt input area with soft borders
+- Suggestion pills with `#eceae4` borders
+- Voice recording / plan mode toggle buttons as pill shapes (9999px)
+- Warm, inviting input area — not clinical
 
-## Practical implementation guidance
+**Template Gallery**
+- Card grid showing project templates
+- Each card: image + title, `1px solid #eceae4` border, 12px radius
+- Hover: subtle shadow or border darkening
+- Category labels as text links
 
-**Preserve**
-- The stark binary between light editorial and dark immersive modes
-- Neon lime as the sole accent, used with surgical precision
-- Asymmetric compositions that favor left-weighted imagery
-- Cut-out photography treatment with solid backgrounds
-- Ultra-light Mona Sans weight for all functional text
-- Brier's tight tracking and bold weight for display moments only
+**Stats Bar**
+- Large metrics: "0M+" pattern in 48px+ weight 600
+- Descriptive text below in muted gray
+- Horizontal layout with generous spacing
 
-**Avoid**
-- Additional accent colors that compete with the lime signature
-- Centered compositions that dilute the asymmetric energy
-- Gradient fills or soft shadows—the system relies on flat color
-- Heavy Mona Sans weights that destroy the technical contrast
-- Rounded corners larger than 1.5rem or smaller than 0.75rem
-- Body text in Brier or display text in Mona Sans
+## 5. Layout Principles
 
-**Recommended build order**
-1. Establish color tokens and apply canvas/ink foundation
-2. Implement typography scale with correct family/weight pairings
-3. Build hero section with asymmetric split layout
-4. Create primary action button with lime fill
-5. Develop gallery card component with dark surface
-6. Construct footer panel with three-zone navigation
-7. Add decorative line elements as final atmosphere layer
+### Spacing System
+- Base unit: 8px
+- Scale: 8px, 10px, 12px, 16px, 24px, 32px, 40px, 56px, 80px, 96px, 128px, 176px, 192px, 208px
+- The scale expands generously at the top end — sections use 80px–208px vertical spacing for editorial breathing room
 
-**Accessibility**
-- Ensure lime-on-white combinations meet minimum contrast ratios; the lime may need darkening for small text
-- Provide focus indicators that maintain the lime accent without relying solely on color
-- Consider reduced-motion preferences for any decorative line animations
-- Test dark gallery mode with high-contrast settings; the charcoal surface may need adjustment for true black in forced-colors mode
-- Maintain logical tab order through asymmetric layouts that may challenge visual-to-DOM sequence
+### Grid & Container
+- Max content width: approximately 1200px (centered)
+- Hero: centered single-column with massive vertical padding (96px+)
+- Feature sections: 2–3 column grids
+- Full-width footer with multi-column link layout
+- Showcase sections with centered card grids
 
-## Scope note
+### Whitespace Philosophy
+- **Editorial generosity**: Lovable's spacing is lavish at section boundaries (80px–208px). The warm cream background makes these expanses feel cozy rather than empty.
+- **Content-driven rhythm**: Tight internal spacing within cards (12–24px) contrasts with wide section gaps, creating a reading rhythm that alternates between focused content and visual rest.
+- **Section separation**: Footer uses `1px solid #eceae4` border and 16px radius container. Sections defined by generous spacing rather than border lines.
 
-This guide covers the homepage and visible gallery surfaces. Interior pages, mobile-specific layouts, hover states, loading sequences, and form interactions are not represented in the captured pages. Measurements are practical adaptation targets derived from visual inspection.
+### Border Radius Scale
+- Micro (4px): Small buttons, interactive elements
+- Standard (6px): Buttons, inputs, navigation menu
+- Comfortable (8px): Compact cards, divs
+- Card (12px): Standard cards, image containers, templates
+- Container (16px): Large containers, footer sections
+- Full Pill (9999px): Action pills, icon buttons, toggles
+
+## 6. Depth & Elevation
+
+| Level | Treatment | Use |
+|-------|-----------|-----|
+| Flat (Level 0) | No shadow, cream background | Page surface, most content |
+| Bordered (Level 1) | `1px solid #eceae4` | Cards, images, dividers |
+| Inset (Level 2) | `rgba(255,255,255,0.2) 0px 0.5px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px` | Dark buttons, primary actions |
+| Focus (Level 3) | `rgba(0,0,0,0.1) 0px 4px 12px` | Active/focus states |
+| Ring (Accessibility) | `rgba(59,130,246,0.5)` 2px ring | Keyboard focus on inputs |
+
+**Shadow Philosophy**: Lovable's depth system is intentionally shallow. Instead of floating cards with dramatic drop-shadows, the system relies on warm borders (`#eceae4`) against the cream surface to create gentle containment. The only notable shadow pattern is the inset shadow on dark buttons — a subtle multi-layer technique where a white highlight line sits at the top edge while a dark ring and soft drop handle the bottom. This creates a tactile, pressed-into-surface feeling rather than a hovering-above-surface feeling. The warm focus shadow (`rgba(0,0,0,0.1) 0px 4px 12px`) is deliberately diffused and large, creating a soft glow rather than a sharp outline.
+
+### Decorative Depth
+- Hero: soft, warm multi-color gradient wash (pinks, oranges, blues) behind hero — atmospheric, barely visible
+- Footer: gradient background with warm tones transitioning to the bottom
+- No harsh section dividers — spacing and background warmth handle transitions
+
+## 7. Do's and Don'ts
+
+### Do
+- Use the warm cream background (`#f7f4ed`) as the page foundation — it's the brand's signature warmth
+- Use Camera Plain Variable at display sizes with negative letter-spacing (-0.9px to -1.5px)
+- Derive all grays from `#1c1c1c` at varying opacity levels for tonal unity
+- Use the inset shadow technique on dark buttons for tactile depth
+- Use `#eceae4` borders instead of shadows for card containment
+- Keep the weight system narrow: 400 for body/UI, 600 for headings
+- Use full-pill radius (9999px) only for action pills and icon buttons
+- Apply opacity 0.8 on active states for responsive tactile feedback
+
+### Don't
+- Don't use pure white (`#ffffff`) as a page background — the cream is intentional
+- Don't use heavy box-shadows for cards — borders are the containment mechanism
+- Don't introduce saturated accent colors — the palette is intentionally warm-neutral
+- Don't use weight 700 (bold) — 600 is the maximum weight in the system
+- Don't apply 9999px radius on rectangular buttons — pills are for icon/action toggles
+- Don't use sharp focus outlines — the system uses soft shadow-based focus indicators
+- Don't mix border styles — `#eceae4` for passive, `rgba(28,28,28,0.4)` for interactive
+- Don't increase letter-spacing on headings — Camera Plain is designed to run tight at scale
+
+## 8. Responsive Behavior
+
+### Breakpoints
+| Name | Width | Key Changes |
+|------|-------|-------------|
+| Mobile Small | <600px | Tight single column, reduced padding |
+| Mobile | 600–640px | Standard mobile layout |
+| Tablet Small | 640–700px | 2-column grids begin |
+| Tablet | 700–768px | Card grids expand |
+| Desktop Small | 768–1024px | Multi-column layouts |
+| Desktop | 1024–1280px | Full feature layout |
+| Large Desktop | 1280–1536px | Maximum content width, generous margins |
+
+### Touch Targets
+- Buttons: 8px 16px padding (comfortable touch)
+- Navigation: adequate spacing between items
+- Pill buttons: 9999px radius creates large tap-friendly targets
+- Menu toggle: 6px radius button with adequate sizing
+
+### Collapsing Strategy
+- Hero: 60px → 48px → 36px headline scaling with proportional letter-spacing
+- Navigation: horizontal links → hamburger menu at 768px
+- Feature cards: 3-column → 2-column → single column stacked
+- Template gallery: grid → stacked vertical cards
+- Stats bar: horizontal → stacked vertical
+- Footer: multi-column → stacked single column
+- Section spacing: 128px+ → 64px on mobile
+
+### Image Behavior
+- Template screenshots maintain `1px solid #eceae4` border at all sizes
+- 12px border radius preserved across breakpoints
+- Gallery images responsive with consistent aspect ratios
+- Hero gradient softens/simplifies on mobile
+
+## 9. Agent Prompt Guide
+
+### Quick Color Reference
+- Primary CTA: Charcoal (`#1c1c1c`)
+- Background: Cream (`#f7f4ed`)
+- Heading text: Charcoal (`#1c1c1c`)
+- Body text: Muted Gray (`#5f5f5d`)
+- Border: `#eceae4` (passive), `rgba(28,28,28,0.4)` (interactive)
+- Focus: `rgba(0,0,0,0.1) 0px 4px 12px`
+- Button text on dark: `#fcfbf8`
+
+### Example Component Prompts
+- "Create a hero section on cream background (#f7f4ed). Headline at 60px Camera Plain Variable weight 600, line-height 1.10, letter-spacing -1.5px, color #1c1c1c. Subtitle at 18px weight 400, line-height 1.38, color #5f5f5d. Dark CTA button (#1c1c1c bg, #fcfbf8 text, 6px radius, 8px 16px padding, inset shadow) and ghost button (transparent bg, 1px solid rgba(28,28,28,0.4) border, 6px radius)."
+- "Design a card on cream (#f7f4ed) background. Border: 1px solid #eceae4. Radius 12px. No box-shadow. Title at 20px Camera Plain Variable weight 400, line-height 1.25, color #1c1c1c. Body at 14px weight 400, color #5f5f5d."
+- "Build a template gallery: grid of cards with 12px radius, 1px solid #eceae4 border, cream backgrounds. Each card: image with 12px top radius, title below. Hover: subtle border darkening."
+- "Create navigation: sticky on cream (#f7f4ed). Camera Plain 16px weight 400 for links, #1c1c1c text. Dark CTA button right-aligned with inset shadow. Mobile: hamburger menu with 6px radius."
+- "Design a stats section: large numbers at 48px Camera Plain weight 600, letter-spacing -1.2px, #1c1c1c. Labels below at 16px weight 400, #5f5f5d. Horizontal layout with 32px gap."
+
+### Iteration Guide
+1. Always use cream (`#f7f4ed`) as the base — never pure white
+2. Derive grays from `#1c1c1c` at opacity levels rather than using distinct hex values
+3. Use `#eceae4` borders for containment, not shadows
+4. Letter-spacing scales with size: -1.5px at 60px, -1.2px at 48px, -0.9px at 36px, normal at 16px
+5. Two weights: 400 (everything except headings) and 600 (headings)
+6. The inset shadow on dark buttons is the signature detail — don't skip it
+7. Camera Plain Variable at weight 480 is for special display moments only

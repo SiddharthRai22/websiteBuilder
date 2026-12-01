@@ -1,54 +1,129 @@
 @import "tailwindcss";
 
 @theme {
-  --color-action: #d1ff00;
-  --color-ink: #111111;
-  --color-muted-ink: #555555;
-  --color-canvas: #f5f5f0;
-  --color-surface: #1a1a1a;
-  --color-border-dark: #333333;
+  --color-cream: #f7f4ed;
+  --color-charcoal: #1c1c1c;
+  --color-offwhite: #fcfbf8;
+  --color-muted: #5f5f5d;
+  --color-cream-border: #eceae4;
 
-  --font-display: "Brier", "Fraunces", Georgia, serif;
-  --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Camera Plain Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #f5f5f0;
-    color: #111111;
+    background-color: #f7f4ed;
+    color: #1c1c1c;
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #f5f5f0;
-    color: #111111;
+    background-color: #f7f4ed;
+    color: #1c1c1c;
     margin: 0;
   }
 
   ::selection {
-    background-color: #d1ff00;
-    color: #111111;
+    background-color: rgba(28, 28, 28, 0.14);
+    color: #1c1c1c;
   }
 }
 
-/* Clean minimal scrollbar */
+/* Signature multi-layer inset shadow on dark & pill buttons */
+.btn-inset-dark {
+  background-color: #1c1c1c;
+  color: #fcfbf8;
+  border-radius: 6px;
+  box-shadow:
+    rgba(255, 255, 255, 0.2) 0px 0.5px 0px 0px inset,
+    rgba(0, 0, 0, 0.2) 0px 0px 0px 0.5px inset,
+    rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.btn-inset-dark:hover {
+  opacity: 0.92;
+}
+
+.btn-inset-dark:active {
+  opacity: 0.8;
+}
+
+.btn-inset-dark:focus-visible {
+  outline: none;
+  box-shadow:
+    rgba(255, 255, 255, 0.2) 0px 0.5px 0px 0px inset,
+    rgba(0, 0, 0, 0.2) 0px 0px 0px 0.5px inset,
+    rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+.btn-ghost-warm {
+  background-color: transparent;
+  color: #1c1c1c;
+  border: 1px solid rgba(28, 28, 28, 0.4);
+  border-radius: 6px;
+  transition: background-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-ghost-warm:hover {
+  background-color: rgba(28, 28, 28, 0.04);
+}
+
+.btn-ghost-warm:active {
+  opacity: 0.8;
+}
+
+.btn-ghost-warm:focus-visible {
+  outline: none;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+.btn-pill-warm {
+  background-color: #f7f4ed;
+  color: #1c1c1c;
+  border-radius: 9999px;
+  box-shadow:
+    rgba(255, 255, 255, 0.2) 0px 0.5px 0px 0px inset,
+    rgba(0, 0, 0, 0.2) 0px 0px 0px 0.5px inset,
+    rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-pill-warm:hover {
+  background-color: rgba(28, 28, 28, 0.04);
+}
+
+/* Soft, warm atmospheric washes per design.md Section 6 */
+.hero-warm-wash {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 24%, rgba(251, 146, 60, 0.16), transparent 68%),
+    radial-gradient(ellipse 50% 50% at 24% 38%, rgba(244, 114, 182, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 76% 36%, rgba(96, 165, 250, 0.14), transparent 65%);
+}
+
+.footer-warm-wash {
+  background:
+    linear-gradient(180deg, #f7f4ed 0%, rgba(251, 146, 60, 0.08) 55%, rgba(244, 114, 182, 0.1) 100%);
+}
+
+/* Subtle warm scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111111;
+  background: #f7f4ed;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333333;
-  border-radius: 0.75rem;
+  background: rgba(28, 28, 28, 0.18);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d1ff00;
+  background: rgba(28, 28, 28, 0.35);
 }

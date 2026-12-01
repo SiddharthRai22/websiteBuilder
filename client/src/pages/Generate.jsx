@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Sparkles, ArrowUp } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
@@ -75,33 +75,19 @@ const Generate = () => {
   }, [loading]);
 
   return (
-    <div className="relative min-h-screen bg-[#F5F5F0] text-[#111111] overflow-hidden">
-      {/* Subtle curved wind-tunnel lines */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 500"
-        fill="none"
-        className="pointer-events-none absolute inset-x-0 top-16 w-full opacity-20"
-      >
-        <path
-          d="M-100 340 C 320 90, 740 460, 1540 120"
-          stroke="#555555"
-          strokeWidth="1.25"
-        />
-      </svg>
-
-      <header className="sticky top-0 z-40 bg-[#F5F5F0]/95 backdrop-blur-sm border-b border-[#111111]/12">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <div className="min-h-screen bg-[#f7f4ed] text-[#1c1c1c] flex flex-col">
+      <header className="sticky top-0 z-40 bg-[#f7f4ed]/90 backdrop-blur-md border-b border-[#eceae4]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Back to home"
-              className="p-2 rounded-xl text-[#555555] hover:text-[#111111] hover:bg-[#111111]/5 transition-colors cursor-pointer"
+              className="p-2 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
               onClick={() => navigate("/")}
             >
               <ArrowLeft size={16} />
             </button>
-            <span className="font-[var(--font-display)] font-bold text-xl tracking-[-0.03em] text-[#111111]">
+            <span className="text-[18px] font-semibold tracking-[-0.03em] text-[#1c1c1c]">
               WebGen.ai
             </span>
           </div>
@@ -109,100 +95,89 @@ const Generate = () => {
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="text-xs uppercase tracking-[0.05em] text-[#555555] hover:text-[#111111] transition-colors cursor-pointer"
+            className="text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] transition-colors cursor-pointer"
           >
             Dashboard
           </button>
         </div>
       </header>
 
-      <main className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-          <div className="lg:col-span-8">
-            <span className="text-xs uppercase tracking-[0.05em] text-[#555555] block mb-3">
-              01 / New Build
-            </span>
-            <h1 className="font-[var(--font-display)] font-bold text-5xl sm:text-[4rem] leading-[0.95] tracking-[-0.02em] text-[#111111]">
-              Describe your website.
+      <main className="flex-1 hero-warm-wash px-5 sm:px-8 py-14 sm:py-24">
+        <div className="max-w-[780px] mx-auto">
+          <div className="text-center mb-12">
+            <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-[#1c1c1c] mb-4">
+              Describe your website
             </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-sm sm:text-base font-light text-[#555555] leading-[1.5]">
-              Share the sections, style, and purpose. AI will generate a
-              complete, responsive site ready for your studio.
+            <p className="text-[16px] sm:text-[18px] leading-[1.38] text-[#5f5f5d] max-w-[560px] mx-auto">
+              Share the purpose, sections, and aesthetic you have in mind.
+              We&apos;ll turn it into a responsive site ready to customize.
             </p>
           </div>
-        </div>
 
-        {/* Dark Charcoal Prompt Box */}
-        <div className="rounded-2xl bg-[#1A1A1A] border border-[#333333] p-5 sm:p-7 text-[#F5F5F0]">
-          <label
-            htmlFor="website-prompt"
-            className="block text-xs uppercase tracking-[0.05em] text-[#D1FF00] mb-3"
-          >
-            Website Prompt
-          </label>
-          <textarea
-            id="website-prompt"
-            onChange={(e) => setPrompt(e.target.value)}
-            value={prompt}
-            disabled={loading}
-            placeholder="e.g. A minimalist dark-themed portfolio for an architectural photographer with a hero section, selected works grid, about bio, and contact form..."
-            className="w-full h-52 p-4 rounded-xl bg-[#111111] border border-[#333333] text-[#F5F5F0] placeholder-[#555555] outline-none resize-none text-sm font-light leading-[1.5] focus:border-[#D1FF00] disabled:opacity-60 transition-colors"
-          />
+          <div className="rounded-[16px] bg-[#fcfbf8] border border-[#eceae4] p-5 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] focus-within:border-[rgba(28,28,28,0.4)] focus-within:shadow-[0px_4px_12px_rgba(0,0,0,0.1)] transition-all">
+            <textarea
+              id="website-prompt"
+              onChange={(e) => setPrompt(e.target.value)}
+              value={prompt}
+              disabled={loading}
+              placeholder="e.g. A warm editorial portfolio for an architectural studio with a featured projects grid, about section, and contact form..."
+              className="w-full h-48 bg-transparent text-[16px] leading-[1.5] text-[#1c1c1c] placeholder-[#5f5f5d] outline-none resize-none disabled:opacity-60"
+            />
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-5 pt-5 border-t border-[#333333]">
-            <span className="text-xs uppercase tracking-[0.05em] text-[#A1A1AA]">
-              Be specific about sections, layout, and tone
-            </span>
+            <div className="mt-4 pt-4 border-t border-[#eceae4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="inline-flex items-center gap-1.5 text-[14px] text-[#5f5f5d]">
+                <Sparkles size={14} />
+                <span>Include sections, tone, and audience for best results</span>
+              </span>
 
-            <button
-              type="button"
-              onClick={handleGenerateWebsite}
-              disabled={!prompt.trim() || loading}
-              className={`px-7 py-3.5 rounded-xl text-xs font-medium uppercase tracking-[0.05em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 ${
-                prompt.trim() && !loading
-                  ? "bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111]"
-                  : "bg-[#111111] text-[#555555] border border-[#333333] cursor-not-allowed"
-              }`}
-            >
-              <span>{loading ? "Generating..." : "Generate Website"}</span>
-              {!loading && <ArrowUpRight size={15} />}
-            </button>
+              <button
+                type="button"
+                onClick={handleGenerateWebsite}
+                disabled={!prompt.trim() || loading}
+                className={`px-5 py-2.5 text-[14px] font-normal inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer ${
+                  prompt.trim() && !loading
+                    ? "btn-inset-dark"
+                    : "rounded-[6px] bg-[rgba(28,28,28,0.04)] text-[#5f5f5d] border border-[#eceae4] cursor-not-allowed"
+                }`}
+              >
+                <span>{loading ? "Generating..." : "Generate Website"}</span>
+                {!loading && <ArrowUp size={15} />}
+              </button>
+            </div>
           </div>
+
+          {error && (
+            <p className="mt-4 text-[14px] text-[#1c1c1c] bg-[rgba(28,28,28,0.04)] border border-[rgba(28,28,28,0.4)] rounded-[6px] px-4 py-2.5 text-center">
+              {error}
+            </p>
+          )}
+
+          {loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-8 rounded-[12px] bg-[#fcfbf8] border border-[#eceae4] p-6"
+            >
+              <div className="flex justify-between mb-2.5 text-[14px]">
+                <span className="text-[#1c1c1c]">{PHASES[phaseIndex]}</span>
+                <span className="text-[#5f5f5d]">{progress}%</span>
+              </div>
+
+              <div className="h-2 w-full bg-[rgba(28,28,28,0.08)] rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full bg-[#1c1c1c]"
+                  animate={{ width: `${progress}%` }}
+                  transition={{ ease: "easeOut", duration: 0.8 }}
+                />
+              </div>
+
+              <div className="text-center text-[14px] text-[#5f5f5d] mt-4">
+                Estimated time remaining:{" "}
+                <span className="text-[#1c1c1c]">~20–40 seconds</span>
+              </div>
+            </motion.div>
+          )}
         </div>
-
-        {error && (
-          <p className="mt-4 text-xs uppercase tracking-[0.05em] text-[#111111] bg-[#D1FF00] px-4 py-2.5 rounded-xl w-fit">
-            {error}
-          </p>
-        )}
-
-        {loading && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-8 rounded-2xl bg-[#111111] border border-[#333333] p-6 text-[#F5F5F0]"
-          >
-            <div className="flex justify-between mb-3 text-xs uppercase tracking-[0.05em]">
-              <span className="text-[#D1FF00]">{PHASES[phaseIndex]}</span>
-              <span className="text-[#F5F5F0] font-mono">{progress}%</span>
-            </div>
-
-            <div className="h-2 w-full bg-[#1A1A1A] rounded-xl overflow-hidden border border-[#333333]">
-              <motion.div
-                className="h-full bg-[#D1FF00]"
-                animate={{ width: `${progress}%` }}
-                transition={{ ease: "easeOut", duration: 0.8 }}
-              />
-            </div>
-
-            <div className="text-xs font-light text-[#A1A1AA] mt-4">
-              Estimated time remaining:{" "}
-              <span className="text-[#F5F5F0]">~20–40 seconds</span>
-            </div>
-          </motion.div>
-        )}
       </main>
     </div>
   );

@@ -2,44 +2,61 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import LoginModal from "../components/LoginModal";
 import { useDispatch, useSelector } from "react-redux";
-import { ArrowUpRight, Coins } from "lucide-react";
+import {
+  ArrowUp,
+  Coins,
+  Menu,
+  Sparkles,
+  X,
+  Layout,
+  Smartphone,
+  Rocket,
+} from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
 import { setUserData } from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
 
 const EXAMPLE_PROMPTS = [
-  "Minimalist architecture studio portfolio",
-  "Specialty coffee roastery landing page",
-  "Developer analytics SaaS platform",
-  "Editorial magazine with featured essays",
+  "Editorial architecture portfolio",
+  "Specialty coffee roastery",
+  "SaaS analytics landing page",
+  "Personal designer journal",
+];
+
+const STATS = [
+  { value: "< 30s", label: "From prompt to live HTML" },
+  { value: "3x", label: "Responsive breakpoints included" },
+  { value: "100%", label: "Editable code & instant deploy" },
 ];
 
 const Home = () => {
   const highlights = [
     {
-      num: "01",
+      icon: Sparkles,
       title: "AI Generated Code",
-      desc: "WebGen.ai writes clean, optimized code automatically for your website.",
+      desc: "WebGen.ai writes clean, structured HTML and CSS automatically from your description.",
     },
     {
-      num: "02",
+      icon: Smartphone,
       title: "Fully Responsive Layouts",
-      desc: "Your website will look perfect on mobile, tablet, and desktop devices.",
+      desc: "Your website adapts seamlessly across mobile, tablet, and desktop viewports.",
     },
     {
-      num: "03",
+      icon: Rocket,
       title: "Production Ready Output",
-      desc: "Get a scalable, deployable website instantly with AI.",
+      desc: "Refine your site in the live studio and publish a shareable URL in one click.",
     },
   ];
 
   const [openLogin, setOpenLogin] = useState(false);
   const { userData } = useSelector((state) => state.user);
   const [openProfile, setOpenProfile] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
   const [selectedChip, setSelectedChip] = useState(null);
+  const [responsiveMode, setResponsiveMode] = useState(true);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -48,6 +65,7 @@ const Home = () => {
       await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
       dispatch(setUserData(null));
       setOpenProfile(false);
+      setMobileMenuOpen(false);
     } catch (error) {
       console.log(error);
     }
@@ -81,65 +99,78 @@ const Home = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F5F5F0] text-[#111111] overflow-x-hidden">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-50 bg-[#F5F5F0]/95 backdrop-blur-sm border-b border-[#111111]/12">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex justify-between items-center">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2 cursor-pointer"
-          >
-            <span className="font-[var(--font-display)] font-bold text-2xl tracking-[-0.03em] text-[#111111]">
-              WebGen
-            </span>
-            <span className="px-1.5 py-0.5 rounded-md bg-[#D1FF00] text-[#111111] text-[10px] font-medium uppercase tracking-[0.05em]">
-              .AI
-            </span>
-          </button>
-
-          <nav className="flex items-center gap-4 sm:gap-7">
+    <div className="min-h-screen bg-[#f7f4ed] text-[#1c1c1c] flex flex-col">
+      {/* Sticky Navigation on Cream */}
+      <header className="sticky top-0 z-50 bg-[#f7f4ed]/90 backdrop-blur-md border-b border-[#eceae4]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-8">
             <button
               type="button"
-              onClick={() => navigate("/pricing")}
-              className="hidden md:inline-flex text-[14px] font-light uppercase tracking-[0.02em] text-[#555555] hover:text-[#111111] transition-colors cursor-pointer"
+              onClick={() => navigate("/")}
+              className="flex items-center gap-2 cursor-pointer text-left"
             >
-              Pricing
+              <span className="w-2.5 h-2.5 rounded-full bg-[#1c1c1c] inline-block" />
+              <span className="text-[18px] font-semibold tracking-[-0.03em] text-[#1c1c1c]">
+                WebGen.ai
+              </span>
             </button>
 
+            <nav className="hidden md:flex items-center gap-6">
+              <button
+                type="button"
+                onClick={() => navigate("/pricing")}
+                className="text-[16px] font-normal text-[#1c1c1c] hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                Pricing
+              </button>
+              {userData && (
+                <button
+                  type="button"
+                  onClick={() => navigate("/dashboard")}
+                  className="text-[16px] font-normal text-[#1c1c1c] hover:opacity-70 transition-opacity cursor-pointer"
+                >
+                  Dashboard
+                </button>
+              )}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-3">
             {userData && (
               <button
                 type="button"
                 onClick={() => navigate("/pricing")}
-                className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111111] text-[#F5F5F0] text-xs uppercase tracking-[0.05em] cursor-pointer hover:bg-[#1A1A1A] transition-colors"
+                className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(28,28,28,0.04)] border border-[#eceae4] text-[14px] font-normal text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] transition-colors cursor-pointer"
               >
-                <Coins size={13} className="text-[#D1FF00]" />
-                <span>{userData.credits} Credits</span>
+                <Coins size={14} className="text-[#5f5f5d]" />
+                <span>{userData.credits} credits</span>
               </button>
             )}
 
             {!userData ? (
-              <button
-                type="button"
-                onClick={() => setOpenLogin(true)}
-                className="px-5 py-2.5 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer"
-              >
-                Get Started
-              </button>
-            ) : (
-              <div className="relative flex items-center gap-3">
+              <div className="hidden md:flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => navigate("/dashboard")}
-                  className="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#111111] text-[#F5F5F0] hover:bg-[#1A1A1A] text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer"
+                  onClick={() => setOpenLogin(true)}
+                  className="btn-ghost-warm px-4 py-2 text-[14px] font-normal cursor-pointer"
                 >
-                  Dashboard
+                  Log In
                 </button>
                 <button
                   type="button"
-                  className="flex items-center rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D1FF00] cursor-pointer"
+                  onClick={() => setOpenLogin(true)}
+                  className="btn-inset-dark px-4 py-2 text-[14px] font-normal cursor-pointer"
+                >
+                  Get Started
+                </button>
+              </div>
+            ) : (
+              <div className="relative hidden md:block">
+                <button
+                  type="button"
                   onClick={() => setOpenProfile(!openProfile)}
-                  aria-label="Open account menu"
+                  className="flex items-center gap-2 rounded-[6px] p-0.5 hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+                  aria-label="Account menu"
                 >
                   <img
                     src={
@@ -150,9 +181,10 @@ const Home = () => {
                     }
                     alt={userData?.name || "Profile"}
                     referrerPolicy="no-referrer"
-                    className="w-9 h-9 rounded-xl border border-[#111111]/20 object-cover"
+                    className="w-8 h-8 rounded-[6px] border border-[#eceae4] object-cover"
                   />
                 </button>
+
                 <AnimatePresence>
                   {openProfile && (
                     <motion.div
@@ -160,360 +192,411 @@ const Home = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-12 w-60 z-50 rounded-2xl bg-[#1A1A1A] border border-[#333333] text-[#F5F5F0] overflow-hidden"
+                      className="absolute right-0 mt-2 w-60 rounded-[12px] bg-[#f7f4ed] border border-[#eceae4] shadow-[0px_4px_12px_rgba(0,0,0,0.1)] overflow-hidden z-50"
                     >
-                      <div className="px-4 py-3 border-b border-[#333333]">
-                        <p className="text-sm font-normal text-[#F5F5F0] truncate">
+                      <div className="px-4 py-3 border-b border-[#eceae4]">
+                        <p className="text-[14px] font-semibold text-[#1c1c1c] truncate">
                           {userData.name}
                         </p>
-                        <p className="text-xs font-light text-[#A1A1AA] truncate">
+                        <p className="text-[12px] text-[#5f5f5d] truncate">
                           {userData.email}
                         </p>
                       </div>
-
                       <button
                         type="button"
-                        onClick={() => {
-                          setOpenProfile(false);
-                          navigate("/pricing");
-                        }}
-                        className="md:hidden w-full px-4 py-3 flex items-center justify-between text-xs uppercase tracking-[0.05em] border-b border-[#333333] hover:bg-[#222222] transition-colors cursor-pointer"
-                      >
-                        <span className="flex items-center gap-2 text-[#D1FF00]">
-                          <Coins size={13} />
-                          Credits
-                        </span>
-                        <span>{userData.credits}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        className="w-full px-4 py-3 text-left text-xs uppercase tracking-[0.05em] hover:bg-[#222222] transition-colors cursor-pointer"
                         onClick={() => {
                           setOpenProfile(false);
                           navigate("/dashboard");
                         }}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
                       >
                         Dashboard
                       </button>
                       <button
                         type="button"
-                        className="w-full px-4 py-3 text-left text-xs uppercase tracking-[0.05em] text-[#A1A1AA] hover:text-[#F5F5F0] hover:bg-[#222222] transition-colors cursor-pointer"
                         onClick={() => {
                           setOpenProfile(false);
-                          navigate("/pricing");
+                          navigate("/generate");
                         }}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
                       >
-                        Pricing
+                        New Website
                       </button>
                       <button
                         type="button"
-                        className="w-full px-4 py-3 text-left text-xs uppercase tracking-[0.05em] text-[#D1FF00] hover:bg-[#222222] border-t border-[#333333] transition-colors cursor-pointer"
                         onClick={handleLogOut}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] border-t border-[#eceae4] transition-colors cursor-pointer"
                       >
-                        Logout
+                        Log Out
                       </button>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
             )}
-          </nav>
+
+            {/* Mobile Hamburger Button (6px radius) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-[6px] border border-[rgba(28,28,28,0.4)] text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="md:hidden overflow-hidden border-t border-[#eceae4] bg-[#f7f4ed]"
+            >
+              <div className="px-5 py-4 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    navigate("/pricing");
+                  }}
+                  className="text-left py-2 text-[16px] text-[#1c1c1c] cursor-pointer"
+                >
+                  Pricing
+                </button>
+                {userData ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        navigate("/dashboard");
+                      }}
+                      className="text-left py-2 text-[16px] text-[#1c1c1c] cursor-pointer"
+                    >
+                      Dashboard
+                    </button>
+                    <div className="flex items-center justify-between py-2 text-[14px] text-[#5f5f5d] border-t border-[#eceae4]">
+                      <span>Available Credits</span>
+                      <span className="text-[#1c1c1c] font-semibold">
+                        {userData.credits}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleLogOut}
+                      className="btn-ghost-warm w-full py-2.5 text-[14px] cursor-pointer"
+                    >
+                      Log Out
+                    </button>
+                  </>
+                ) : (
+                  <div className="flex flex-col gap-2 pt-2 border-t border-[#eceae4]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setOpenLogin(true);
+                      }}
+                      className="btn-inset-dark w-full py-2.5 text-[14px] cursor-pointer"
+                    >
+                      Get Started
+                    </button>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* Asymmetric 1:2 Hero Section */}
-      <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-32 px-5 sm:px-8 overflow-hidden">
-        {/* Abstract Curved Wind-Tunnel / Track Lines */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 600"
-          fill="none"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
-        >
-          <path
-            d="M-120 420 C 260 120, 680 540, 1560 140"
-            stroke="#555555"
-            strokeWidth="1.25"
-          />
-          <path
-            d="M-80 500 C 340 200, 780 580, 1520 220"
-            stroke="#555555"
-            strokeWidth="1"
-          />
-        </svg>
-
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left 1/3: Dark Interactive Prompt Module */}
+      {/* Centered Single-Column Hero with Soft Atmospheric Wash */}
+      <section className="relative hero-warm-wash pt-20 pb-24 sm:pt-28 sm:pb-32 px-5 sm:px-8">
+        <div className="max-w-[880px] mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 order-2 lg:order-1"
           >
-            <form
-              onSubmit={handlePromptAction}
-              className="rounded-2xl bg-[#1A1A1A] border border-[#333333] p-6 sm:p-7 text-[#F5F5F0]"
-            >
-              <div className="flex items-center justify-between mb-5 pb-4 border-b border-[#333333]">
-                <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] font-medium">
-                  Prompt Studio
-                </span>
-                <span className="text-xs uppercase tracking-[0.05em] text-[#A1A1AA]">
-                  {userData ? `${userData.credits} CR` : "AI Ready"}
-                </span>
-              </div>
+            <h1 className="text-[36px] sm:text-[48px] md:text-[60px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[#1c1c1c]">
+              Build something you love,
+              <br />
+              just by describing it.
+            </h1>
 
-              <label
-                htmlFor="hero-prompt"
-                className="block text-xs uppercase tracking-[0.05em] text-[#A1A1AA] mb-2.5"
-              >
-                Describe your vision
-              </label>
+            <p className="mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.38] text-[#5f5f5d]">
+              Share your vision, and let AI craft a modern, responsive website
+              ready to refine in the editor and launch.
+            </p>
+          </motion.div>
+
+          {/* AI Chat Input Box */}
+          <motion.form
+            onSubmit={handlePromptAction}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="mt-10 max-w-[740px] mx-auto text-left"
+          >
+            <div className="rounded-[16px] bg-[#fcfbf8] border border-[#eceae4] p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.04)] focus-within:border-[rgba(28,28,28,0.4)] focus-within:shadow-[0px_4px_12px_rgba(0,0,0,0.1)] transition-all">
               <textarea
-                id="hero-prompt"
-                rows={4}
+                rows={3}
                 value={heroPrompt}
                 onChange={(e) => {
                   setHeroPrompt(e.target.value);
                   setSelectedChip(null);
                 }}
-                placeholder="e.g. An editorial architecture studio portfolio with asymmetric grid and dark gallery..."
-                className="w-full rounded-xl bg-[#111111] border border-[#333333] p-4 text-sm font-light text-[#F5F5F0] placeholder-[#555555] outline-none resize-none focus:border-[#D1FF00] transition-colors"
+                placeholder="Ask WebGen.ai to create a website for..."
+                className="w-full bg-transparent text-[16px] leading-[1.5] text-[#1c1c1c] placeholder-[#5f5f5d] outline-none resize-none"
               />
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {EXAMPLE_PROMPTS.map((example, idx) => {
-                  const isSelected = selectedChip === idx;
-                  return (
-                    <button
-                      key={example}
-                      type="button"
-                      onClick={() => {
-                        setSelectedChip(idx);
-                        setHeroPrompt(example);
-                      }}
-                      className={`px-3 py-1.5 rounded-xl text-[11px] uppercase tracking-[0.04em] border transition-colors cursor-pointer ${
-                        isSelected
-                          ? "bg-[#D1FF00] text-[#111111] border-[#D1FF00] font-medium"
-                          : "bg-[#111111] text-[#A1A1AA] border-[#333333] hover:text-[#F5F5F0]"
-                      }`}
-                    >
-                      {example}
-                    </button>
-                  );
-                })}
+              <div className="mt-3 pt-3 border-t border-[#eceae4] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setResponsiveMode(!responsiveMode)}
+                    className={`btn-pill-warm px-3 py-1.5 text-[13px] inline-flex items-center gap-1.5 cursor-pointer ${
+                      responsiveMode ? "opacity-90" : "opacity-50"
+                    }`}
+                  >
+                    <Layout size={13} />
+                    <span>Responsive</span>
+                  </button>
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(28,28,28,0.04)] text-[13px] text-[#5f5f5d]">
+                    <Sparkles size={13} />
+                    <span>Instant HTML & CSS</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="submit"
+                    className="btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>{userData ? "Start Building" : "Get Started"}</span>
+                    <ArrowUp size={15} />
+                  </button>
+                </div>
               </div>
+            </div>
+          </motion.form>
 
-              <button
-                type="submit"
-                className="mt-6 w-full py-3.5 px-6 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] flex items-center justify-between transition-colors cursor-pointer"
-              >
-                <span>{userData ? "Generate Website" : "Start Building"}</span>
-                <ArrowUpRight size={16} />
-              </button>
-            </form>
-          </motion.div>
-
-          {/* Right 2/3: Bold Display Serif Typography */}
+          {/* Suggestion Pills */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="lg:col-span-7 order-1 lg:order-2 lg:pl-6"
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="mt-5 flex flex-wrap items-center justify-center gap-2.5 max-w-[740px] mx-auto"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111111] text-[#D1FF00] text-xs uppercase tracking-[0.05em] mb-7">
-              <span>AI Website Architecture</span>
-            </div>
-
-            <h1 className="font-[var(--font-display)] font-bold text-5xl sm:text-7xl lg:text-[5.75rem] leading-[0.9] tracking-[-0.03em] text-[#111111]">
-              Build bold websites at full speed.
-            </h1>
-
-            <p className="mt-8 max-w-xl text-base sm:text-lg font-light leading-[1.5] text-[#555555]">
-              Share your vision, and let AI instantly engineer a modern,
-              responsive website—ready to refine in the studio and deploy live.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  userData ? navigate("/dashboard") : setOpenLogin(true)
-                }
-                className="px-7 py-3.5 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <span>{userData ? "Open Dashboard" : "Get Started"}</span>
-                <ArrowUpRight size={15} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate("/pricing")}
-                className="px-7 py-3.5 rounded-xl bg-[#111111] hover:bg-[#1A1A1A] text-[#F5F5F0] text-xs font-medium uppercase tracking-[0.05em] transition-colors cursor-pointer"
-              >
-                View Pricing
-              </button>
-            </div>
+            {EXAMPLE_PROMPTS.map((example, idx) => {
+              const isSelected = selectedChip === idx;
+              return (
+                <button
+                  key={example}
+                  type="button"
+                  onClick={() => {
+                    setSelectedChip(idx);
+                    setHeroPrompt(example);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-[14px] font-normal border transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#1c1c1c] text-[#fcfbf8] border-[#1c1c1c]"
+                      : "bg-[#f7f4ed] text-[#5f5f5d] border-[#eceae4] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)]"
+                  }`}
+                >
+                  {example}
+                </button>
+              );
+            })}
           </motion.div>
+
+          {userData && (
+            <div className="mt-8 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/dashboard")}
+                className="btn-ghost-warm px-4 py-2 text-[14px] font-normal cursor-pointer"
+              >
+                Open Dashboard
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Asymmetric Editorial Capabilities Split (Light Mode) */}
+      {/* Stats Bar & Feature Cards (Logged Out View) */}
       {!userData && (
-        <section className="border-t border-[#111111]/12 py-20 sm:py-28 px-5 sm:px-8">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-            <div className="lg:col-span-4">
-              <span className="text-xs uppercase tracking-[0.05em] text-[#555555] block mb-3">
-                01 / Capabilities
-              </span>
-              <h2 className="font-[var(--font-display)] font-bold text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em] text-[#111111]">
-                Precision built into every frame.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-8 divide-y divide-[#111111]/15 border-t border-b border-[#111111]/15">
-              {highlights.map((h) => (
-                <div
-                  key={h.num}
-                  className="py-7 sm:py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="px-2.5 py-1 rounded-xl bg-[#111111] text-[#D1FF00] text-xs uppercase tracking-[0.05em] font-medium">
-                      {h.num}
-                    </span>
-                    <h3 className="font-[var(--font-display)] font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-[#111111]">
-                      {h.title}
-                    </h3>
+        <>
+          <section className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-[#eceae4]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center sm:text-left">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-[40px] sm:text-[48px] font-semibold leading-none tracking-[-1.2px] text-[#1c1c1c]">
+                    {stat.value}
                   </div>
-                  <p className="text-sm sm:text-base font-light text-[#555555] max-w-sm leading-[1.5]">
-                    {h.desc}
+                  <p className="mt-2 text-[16px] font-normal text-[#5f5f5d]">
+                    {stat.label}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
 
-      {/* Dark Immersive Gallery Section (User Websites) */}
-      {userData && websites?.length > 0 && (
-        <section className="bg-[#111111] text-[#F5F5F0] py-20 sm:py-28 px-5 sm:px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-              <div>
-                <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] block mb-3">
-                  02 / Garage
-                </span>
-                <h2 className="font-[var(--font-display)] font-bold text-4xl sm:text-[4rem] leading-[0.95] tracking-[-0.02em] text-[#F5F5F0]">
-                  Your Websites
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard")}
-                className="px-6 py-3 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] inline-flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
-              >
-                <span>All Projects</span>
-                <ArrowUpRight size={14} />
-              </button>
+          <section className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-16 sm:py-24">
+            <div className="max-w-[640px] mb-12">
+              <h2 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-[#1c1c1c]">
+                Crafted for speed, built to feel human.
+              </h2>
+              <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.38] text-[#5f5f5d]">
+                Go from a single sentence to a live, responsive site without
+                wrestling with boilerplate.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {websites.slice(0, 3).map((w) => (
-                <div
-                  key={w._id}
-                  onClick={() => navigate(`/editor/${w._id}`)}
-                  className="group cursor-pointer rounded-2xl bg-[#1A1A1A] border border-[#333333] hover:border-[#D1FF00] p-4 transition-colors"
-                >
-                  <div className="relative h-48 rounded-xl bg-[#111111] overflow-hidden border border-[#333333]">
-                    <iframe
-                      title={w.title}
-                      srcDoc={w.latestCode}
-                      scrolling="no"
-                      className="w-[140%] h-[140%] scale-[0.72] origin-top-left pointer-events-none bg-white"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-end justify-between gap-3">
-                    <h3 className="text-sm font-normal text-[#F5F5F0] line-clamp-1">
-                      {w.title}
+              {highlights.map((h) => {
+                const Icon = h.icon;
+                return (
+                  <div
+                    key={h.title}
+                    className="rounded-[12px] bg-[#f7f4ed] border border-[#eceae4] p-6 transition-colors hover:border-[rgba(28,28,28,0.4)]"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-[rgba(28,28,28,0.04)] border border-[#eceae4] flex items-center justify-center text-[#1c1c1c] mb-5">
+                      <Icon size={16} />
+                    </div>
+                    <h3 className="text-[20px] font-normal leading-[1.25] text-[#1c1c1c] mb-2">
+                      {h.title}
                     </h3>
-                    <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] shrink-0">
-                      {new Date(w.updatedAt).getFullYear()}
-                    </span>
+                    <p className="text-[14px] font-normal leading-[1.5] text-[#5f5f5d]">
+                      {h.desc}
+                    </p>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
+          </section>
+        </>
+      )}
+
+      {/* Template / User Websites Gallery (Logged In View) */}
+      {userData && websites?.length > 0 && (
+        <section className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-16 sm:py-20 border-t border-[#eceae4]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-[32px] sm:text-[36px] font-semibold leading-[1.1] tracking-[-0.9px] text-[#1c1c1c]">
+                Your Websites
+              </h2>
+              <p className="mt-1.5 text-[16px] text-[#5f5f5d]">
+                Pick up right where you left off in the live editor.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/dashboard")}
+              className="text-[16px] font-normal text-[#1c1c1c] underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer self-start sm:self-auto"
+            >
+              View all projects
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {websites.slice(0, 3).map((w) => (
+              <div
+                key={w._id}
+                onClick={() => navigate(`/editor/${w._id}`)}
+                className="group cursor-pointer rounded-[12px] bg-[#f7f4ed] border border-[#eceae4] hover:border-[rgba(28,28,28,0.4)] overflow-hidden transition-colors"
+              >
+                <div className="relative h-44 bg-[#fcfbf8] overflow-hidden border-b border-[#eceae4]">
+                  <iframe
+                    title={w.title}
+                    srcDoc={w.latestCode}
+                    scrolling="no"
+                    className="w-[140%] h-[140%] scale-[0.72] origin-top-left pointer-events-none bg-white"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-[20px] font-normal leading-[1.25] text-[#1c1c1c] line-clamp-1 mb-1">
+                    {w.title}
+                  </h3>
+                  <p className="text-[14px] text-[#5f5f5d]">
+                    Last updated {new Date(w.updatedAt).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Footer Panel (Dark Charcoal in Lime Border Frame) */}
-      <footer className="bg-[#111111] px-5 sm:px-8 py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto rounded-3xl border-2 border-[#D1FF00] bg-[#1A1A1A] p-7 sm:p-10 text-[#F5F5F0]">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#333333]">
-            {/* Left Navigation Links */}
-            <div className="md:col-span-5 flex flex-col gap-3">
-              <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] mb-1">
-                Navigation
+      {/* Footer Container with Warm Wash */}
+      <footer className="mt-auto max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-10 pt-8">
+        <div className="rounded-[16px] border border-[#eceae4] footer-warm-wash p-8 sm:p-10">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pb-8 border-b border-[#eceae4]">
+            <div className="sm:col-span-6">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1c1c1c] inline-block" />
+                <span className="text-[18px] font-semibold tracking-[-0.03em] text-[#1c1c1c]">
+                  WebGen.ai
+                </span>
+              </div>
+              <p className="text-[14px] text-[#5f5f5d] max-w-xs leading-[1.5]">
+                Turn ideas into responsive, production-ready websites with AI.
+              </p>
+            </div>
+
+            <div className="sm:col-span-3 flex flex-col gap-2.5">
+              <span className="text-[14px] font-semibold text-[#1c1c1c] mb-1">
+                Product
               </span>
               <button
                 type="button"
                 onClick={() => navigate("/")}
-                className="text-left text-sm font-light uppercase tracking-[0.02em] text-[#F5F5F0] hover:text-[#D1FF00] transition-colors cursor-pointer w-fit"
+                className="text-left text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] underline underline-offset-4 cursor-pointer w-fit"
               >
                 Home
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/pricing")}
-                className="text-left text-sm font-light uppercase tracking-[0.02em] text-[#F5F5F0] hover:text-[#D1FF00] transition-colors cursor-pointer w-fit"
+                className="text-left text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] underline underline-offset-4 cursor-pointer w-fit"
               >
                 Pricing
               </button>
-              {userData && (
-                <button
-                  type="button"
-                  onClick={() => navigate("/dashboard")}
-                  className="text-left text-sm font-light uppercase tracking-[0.02em] text-[#F5F5F0] hover:text-[#D1FF00] transition-colors cursor-pointer w-fit"
-                >
-                  Dashboard
-                </button>
-              )}
             </div>
 
-            {/* Right Action / Studio Info */}
-            <div className="md:col-span-7 md:text-right flex flex-col md:items-end justify-between gap-4">
-              <div>
-                <span className="text-xs uppercase tracking-[0.05em] text-[#D1FF00] block mb-2">
-                  WebGen.ai Studio
-                </span>
-                <p className="font-[var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-[#F5F5F0]">
-                  Prompt. Build. Launch.
-                </p>
-              </div>
+            <div className="sm:col-span-3 flex flex-col gap-2.5">
+              <span className="text-[14px] font-semibold text-[#1c1c1c] mb-1">
+                Workspace
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  userData ? navigate("/dashboard") : setOpenLogin(true)
+                }
+                className="text-left text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] underline underline-offset-4 cursor-pointer w-fit"
+              >
+                Dashboard
+              </button>
               <button
                 type="button"
                 onClick={() =>
                   userData ? navigate("/generate") : setOpenLogin(true)
                 }
-                className="px-6 py-3 rounded-xl bg-[#D1FF00] hover:bg-[#c2ed00] text-[#111111] text-xs font-medium uppercase tracking-[0.05em] inline-flex items-center gap-2 transition-colors cursor-pointer w-fit"
+                className="text-left text-[14px] text-[#5f5f5d] hover:text-[#1c1c1c] underline underline-offset-4 cursor-pointer w-fit"
               >
-                <span>{userData ? "New Website" : "Get Started"}</span>
-                <ArrowUpRight size={14} />
+                New Website
               </button>
             </div>
           </div>
 
-          {/* Bottom Monochrome Strip */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs uppercase tracking-[0.05em] text-[#A1A1AA]">
-            <span>&copy; {new Date().getFullYear()} WebGen.ai</span>
-            <div className="flex items-center gap-6">
-              <span>HTML5</span>
-              <span>Responsive</span>
-              <span>Instant Deploy</span>
-            </div>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#5f5f5d]">
+            <span>
+              &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
+            </span>
+            <span>Designed for warm, effortless creation.</span>
           </div>
         </div>
       </footer>

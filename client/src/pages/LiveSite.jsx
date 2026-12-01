@@ -26,7 +26,7 @@ const LiveSite = () => {
 
   if(error) {
     return (
-        <div className='h-screen flex items-center justify-center bg-[#111111] text-[#D1FF00] text-xs uppercase tracking-[0.05em]'>{error}</div>
+        <div className='h-screen flex items-center justify-center bg-[#f7f4ed] text-[#1c1c1c] text-[16px]'>{error}</div>
     )
   }
 
