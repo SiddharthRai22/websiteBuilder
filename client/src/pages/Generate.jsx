@@ -117,17 +117,17 @@ const Generate = () => {
             </p>
           </div>
 
-          <div className="hero-composer">
+          <div className="hero-composer mx-auto max-w-[700px]">
             <textarea
               id="website-prompt"
               onChange={(e) => setPrompt(e.target.value)}
               value={prompt}
               disabled={loading}
               placeholder="e.g. A warm editorial portfolio for an architectural studio with a featured projects grid, about section, and contact form..."
-              className="w-full h-48 bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none disabled:opacity-60"
+              className="w-full h-36 sm:h-40 bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none disabled:opacity-60"
             />
 
-            <div className="mt-4 pt-4 border-t border-[#eaebee] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-3 pt-3 border-t border-[#eaebee] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-[14px] text-[#666666]">
                 <Sparkles size={14} />
                 <span>Include sections, tone, and audience for best results</span>
