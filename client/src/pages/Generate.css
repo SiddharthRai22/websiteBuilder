@@ -112,18 +112,9 @@
 .generate-composer-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
 }
-.generate-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--generate-muted);
-  font-size: clamp(12px, .9vw, 16px);
-  line-height: 1.4;
-}
-.generate-hint svg { flex: none; }
 .generate-submit {
   display: inline-flex;
   align-items: center;
@@ -222,7 +213,7 @@
   .generate-greeting h1 { font-size: clamp(28px, 4.5vw, 38px); }
 }
 @media (max-width: 800px) {
-  .generate-composer-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .generate-composer-footer { flex-direction: column; align-items: flex-end; gap: 12px; }
   .generate-submit { align-self: flex-end; }
 }
 @media (max-width: 600px) {
