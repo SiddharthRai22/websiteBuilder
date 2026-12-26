@@ -92,7 +92,6 @@ const Generate = () => {
     if (completing) return;
 
     let value = 0;
-    let phase = 0;
 
     const interval = setInterval(() => {
       const increment =
@@ -104,16 +103,23 @@ const Generate = () => {
       value += increment;
       if (value >= 95) value = 95;
 
-      phase = Math.min(
-        Math.floor((value / 100) * PHASES.length),
-        PHASES.length - 1,
-      );
-
       progressRef.current = Math.floor(value);
       setProgress(progressRef.current);
-      setPhaseIndex(phase);
     }, 1200);
 
+    return () => clearInterval(interval);
+  }, [loading, completing]);
+
+  useEffect(() => {
+    if (!loading) {
+      setPhaseIndex(0);
+      return;
+    }
+    if (completing) return;
+
+    const interval = setInterval(() => {
+      setPhaseIndex((index) => (index + 1) % PHASES.length);
+    }, 700);
     return () => clearInterval(interval);
   }, [loading, completing]);
 
@@ -200,22 +206,12 @@ const Generate = () => {
                     key={phaseIndex}
                     className="generate-flux-label"
                     style={{ transformStyle: "preserve-3d" }}
-                    initial={reducedMotion ? false : { opacity: 0, z: -380, scale: 0.65, filter: "blur(14px)" }}
-                    animate={{ opacity: [0, 1, 1, 1], z: [-380, 60, -8, 0], scale: [0.65, 1.08, 0.985, 1], filter: ["blur(14px)", "blur(0px)", "blur(0px)", "blur(0px)"] }}
-                    exit={reducedMotion ? undefined : { opacity: 0, z: 220, scale: 1.35, filter: "blur(10px)", transition: { duration: 0.45, ease: [0.7, 0, 0.84, 0] } }}
-                    transition={{ duration: reducedMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    initial={reducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: reducedMotion ? 0 : 0.1 } }}
+                    transition={{ duration: reducedMotion ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {reducedMotion ? PHASES[phaseIndex] : PHASES[phaseIndex].split(" ").map((word, wordIndex) => (
-                      <span className="generate-flux-word" key={wordIndex}>
-                        {word.split("").map((char, index) => (
-                          <motion.span key={index} initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
-                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.18 + (PHASES[phaseIndex].split(" ").slice(0, wordIndex).join(" ").length + (wordIndex ? 1 : 0) + index) * 0.035 }}>
-                            {char}
-                          </motion.span>
-                        ))}
-                      </span>
-                    ))}
+                    {PHASES[phaseIndex]}
                   </motion.div>
                 </AnimatePresence>
               </div>
