@@ -132,6 +132,10 @@ const Generate = () => {
             />
 
             <div className="generate-composer-footer">
+              <span className="generate-hint">
+                <Sparkles size={14} />
+                <span>Include sections, tone, and audience for best results</span>
+              </span>
 
               <button
                 type="button"
