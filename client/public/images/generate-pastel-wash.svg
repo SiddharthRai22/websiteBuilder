@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="soft" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="haze" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <linearGradient id="warm" x2="1" y2=".7">
+      <stop stop-color="#fff0d8"/>
+      <stop offset="1" stop-color="#f5bc96"/>
+    </linearGradient>
+    <linearGradient id="cool" x2="1" y2=".8">
+      <stop stop-color="#d5c5d3"/>
+      <stop offset="1" stop-color="#8eafb9"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#haze)">
+    <path d="M-90 298 140 152 396 17 536-65 744-68 477 88 232 220 30 347Z" fill="#ffefd7" opacity=".55"/>
+    <path d="M-77 680 155 506 383 360 599 220 776 133 915 81 790 186 546 360 310 512 67 691-54 764Z" fill="url(#warm)" opacity=".46"/>
+    <path d="M419 865 660 692 899 528 1126 378 1417 232 1652 158 1596 256 1347 368 1071 530 846 687 586 856 469 932Z" fill="url(#cool)" opacity=".48"/>
+    <path d="M1016 970 1208 823 1392 690 1609 570 1680 618 1500 762 1290 902 1175 966Z" fill="#83adb5" opacity=".38"/>
+  </g>
+  <g filter="url(#soft)">
+    <path d="M-30 211 113 132 274 45 354-18 432-33 281 66 120 153 5 227Z" fill="#fff2da" opacity=".32"/>
+    <path d="M132 405 300 298 459 202 598 129 678 105 524 196 372 298 218 394 146 434Z" fill="#f7d1ad" opacity=".35"/>
+    <path d="M747 202 892 121 1049 54 1178 13 1231-20 1320-18 1185 55 1002 117 831 201Z" fill="#e4cbd0" opacity=".36"/>
+    <path d="M1034 399 1210 286 1400 191 1580 132 1651 93 1618 160 1437 229 1252 315 1096 407Z" fill="#e5c1ae" opacity=".31"/>
+    <path d="M69 859 237 742 422 620 582 534 660 511 493 623 334 742 169 853 84 906Z" fill="#f9c9a1" opacity=".36"/>
+    <path d="M1180 751 1334 653 1481 589 1606 544 1640 548 1521 617 1374 690 1234 774Z" fill="#a4c3bd" opacity=".3"/>
+  </g>
+</svg>
