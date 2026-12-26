@@ -56,19 +56,19 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f4ed] text-[#1c1c1c]">
-      <header className="sticky top-0 z-40 bg-[#f7f4ed]/90 backdrop-blur-md border-b border-[#eceae4]">
+    <div className="min-h-screen bg-[#faf8fd] text-obsidian">
+      <header className="workspace-nav sticky top-0 z-40 bg-[#faf8fd]/90 backdrop-blur-md border-b border-[#eaebee]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Back to home"
-              className="p-2 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
               onClick={() => navigate("/")}
             >
               <ArrowLeft size={16} />
             </button>
-            <span className="text-[16px] font-semibold text-[#1c1c1c]">
+            <span className="text-[16px] font-semibold text-obsidian">
               Dashboard
             </span>
           </div>
@@ -77,9 +77,9 @@ const Dashboard = () => {
             <button
               type="button"
               onClick={() => navigate("/pricing")}
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(28,28,28,0.04)] border border-[#eceae4] text-[14px] text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-bone border border-[#eaebee] text-[14px] text-obsidian hover:border-[rgba(0,0,0,0.4)] transition-colors cursor-pointer"
             >
-              <Coins size={14} className="text-[#5f5f5d]" />
+              <Coins size={14} className="text-[#666666]" />
               <span>{userData.credits} credits</span>
             </button>
             <button
@@ -95,38 +95,38 @@ const Dashboard = () => {
       </header>
 
       <main className="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="mb-10 pb-8 border-b border-[#eceae4] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="dashboard-heading mb-10 pb-8 border-b border-[#eaebee] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[14px] text-[#5f5f5d] mb-1">Welcome Back</p>
-            <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-[#1c1c1c]">
+            <p className="text-[14px] text-[#666666] mb-1">Welcome Back</p>
+            <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-obsidian">
               {userData.name}
             </h1>
           </div>
           {websites && (
-            <p className="text-[14px] text-[#5f5f5d]">
+            <p className="text-[14px] text-[#666666]">
               {websites.length} {websites.length === 1 ? "project" : "projects"}
             </p>
           )}
         </div>
 
         {loading && (
-          <div className="py-24 text-center text-[16px] text-[#5f5f5d]">
+          <div className="py-24 text-center text-[16px] text-[#666666]">
             Loading your websites...
           </div>
         )}
 
         {error && !loading && (
-          <div className="py-24 text-center text-[16px] text-[#1c1c1c]">
+          <div className="py-24 text-center text-[16px] text-obsidian">
             {error}
           </div>
         )}
 
         {!loading && !error && websites?.length == 0 && (
-          <div className="rounded-[16px] bg-[#fcfbf8] border border-[#eceae4] p-12 text-center max-w-lg mx-auto my-12">
-            <h2 className="text-[24px] font-semibold tracking-[-0.5px] text-[#1c1c1c] mb-2">
+          <div className="rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-12 text-center max-w-lg mx-auto my-12">
+            <h2 className="text-[24px] font-semibold tracking-[-0.5px] text-obsidian mb-2">
               No websites yet
             </h2>
-            <p className="text-[14px] text-[#5f5f5d] mb-6 leading-[1.5]">
+            <p className="text-[14px] text-[#666666] mb-6 leading-[1.5]">
               Describe your first idea and let AI generate a clean, responsive
               site in seconds.
             </p>
@@ -148,10 +148,10 @@ const Dashboard = () => {
               return (
                 <div
                   key={w._id || i}
-                  className="group rounded-[12px] bg-[#f7f4ed] border border-[#eceae4] hover:border-[rgba(28,28,28,0.4)] transition-colors flex flex-col overflow-hidden"
+                  className="project-card group transition-colors flex flex-col overflow-hidden"
                 >
                   <div
-                    className="relative h-44 bg-[#fcfbf8] cursor-pointer overflow-hidden border-b border-[#eceae4]"
+                    className="project-thumb relative bg-bone cursor-pointer overflow-hidden border-b border-[#eaebee]"
                     onClick={() => navigate(`/editor/${w._id}`)}
                   >
                     <iframe
@@ -167,10 +167,10 @@ const Dashboard = () => {
                       className="cursor-pointer"
                       onClick={() => navigate(`/editor/${w._id}`)}
                     >
-                      <h3 className="text-[20px] font-normal leading-[1.25] text-[#1c1c1c] line-clamp-1 mb-1">
+                      <h3 className="text-[20px] font-semibold leading-[1.25] text-obsidian line-clamp-1 mb-1">
                         {w.title}
                       </h3>
-                      <p className="text-[14px] text-[#5f5f5d]">
+                      <p className="text-[14px] text-[#666666]">
                         Last updated{" "}
                         {new Date(w.updatedAt).toLocaleDateString()}
                       </p>

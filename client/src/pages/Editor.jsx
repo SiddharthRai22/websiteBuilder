@@ -110,7 +110,7 @@ const WebsiteEditor = () => {
 
   if (error) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#f7f4ed] text-[#1c1c1c] text-[16px] px-6 text-center">
+      <div className="h-screen flex items-center justify-center bg-[#faf8fd] text-obsidian text-[16px] px-6 text-center">
         {error}
       </div>
     );
@@ -118,8 +118,8 @@ const WebsiteEditor = () => {
 
   if (!website) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-[#f7f4ed] text-[#5f5f5d] text-[14px]">
-        <div className="w-5 h-5 rounded-full border-2 border-[#eceae4] border-t-[#1c1c1c] animate-spin" />
+      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-[#faf8fd] text-[#666666] text-[14px]">
+        <div className="w-5 h-5 rounded-full border-2 border-[#eaebee] border-t-[#121212] animate-spin" />
         <span>Loading studio...</span>
       </div>
     );
@@ -136,10 +136,10 @@ const WebsiteEditor = () => {
             }`}
           >
             <div
-              className={`px-4 py-2.5 rounded-[12px] text-[14px] leading-[1.5] ${
+              className={`studio-message px-4 py-2.5 text-[14px] leading-[1.5] ${
                 m.role === "user"
-                  ? "bg-[#1c1c1c] text-[#fcfbf8]"
-                  : "bg-[#fcfbf8] border border-[#eceae4] text-[#1c1c1c]"
+                  ? "bg-carbon text-[#ffffff]"
+                  : "bg-[#ffffff] border border-[#eaebee] text-obsidian"
               }`}
             >
               {m.content}
@@ -149,25 +149,25 @@ const WebsiteEditor = () => {
 
         {updateLoading && (
           <div className="max-w-[88%] mr-auto">
-            <div className="px-4 py-2.5 rounded-[12px] text-[13px] bg-[#fcfbf8] border border-[#eceae4] text-[#5f5f5d] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1c1c1c] animate-pulse" />
+            <div className="px-4 py-2.5 rounded-[8px] text-[13px] bg-[#ffffff] border border-[#eaebee] text-[#666666] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-carbon animate-pulse" />
               <span>{thinkingSteps[thinkingIndex]}</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="p-3 border-t border-[#eceae4] bg-[#f7f4ed]">
+      <div className="studio-composer p-3 border-t border-[#eaebee] bg-[#faf8fd]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleUpdate();
           }}
-          className="flex items-center gap-2 rounded-[12px] bg-[#fcfbf8] border border-[#eceae4] p-1.5 focus-within:border-[rgba(28,28,28,0.4)] focus-within:shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-all"
+          className="flex items-center gap-2 rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-1.5 focus-within:border-[rgba(0,0,0,0.4)] focus-within:shadow-control transition-all"
         >
           <input
             placeholder="Ask WebGen.ai to make a change..."
-            className="flex-1 bg-transparent px-3 py-2 text-[14px] text-[#1c1c1c] placeholder-[#5f5f5d] outline-none"
+            className="flex-1 bg-transparent px-3 py-2 text-[14px] text-obsidian placeholder-[#666666] outline-none"
             onChange={(e) => setPrompt(e.target.value)}
             value={prompt}
           />
@@ -185,28 +185,28 @@ const WebsiteEditor = () => {
   );
 
   return (
-    <div className="h-screen w-screen flex bg-[#f7f4ed] text-[#1c1c1c] overflow-hidden">
+    <div className="h-screen w-screen flex bg-[#faf8fd] text-obsidian overflow-hidden">
       {/* Desktop Chat Sidebar */}
-      <aside className="hidden lg:flex w-[380px] flex-col border-r border-[#eceae4] bg-[#f7f4ed]">
+      <aside className="studio-sidebar hidden lg:flex w-[360px] flex-col border-r border-[#eaebee]">
         <Header />
         {chatBody}
       </aside>
 
       {/* Preview Area */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <div className="flex h-14 px-4 justify-between items-center border-b border-[#eceae4] bg-[#f7f4ed]">
+      <div className="studio-stage flex-1 flex flex-col min-w-0">
+        <div className="studio-preview-bar flex h-16 px-4 justify-between items-center border-b border-[#eaebee]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => navigate("/dashboard")}
-              className="lg:hidden p-1.5 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+              className="lg:hidden p-1.5 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
               aria-label="Back to dashboard"
             >
               <ArrowLeft size={16} />
             </button>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#1c1c1c]" />
-              <span className="text-[14px] text-[#5f5f5d]">Live Preview</span>
+              <span className="w-2 h-2 rounded-full bg-carbon" />
+              <span className="text-[14px] text-[#666666]">Live Preview</span>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ const WebsiteEditor = () => {
 
             <button
               type="button"
-              className="p-2 rounded-[6px] bg-[#f7f4ed] border border-[#eceae4] text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:bg-[rgba(28,28,28,0.04)] transition-colors lg:hidden cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] text-obsidian hover:border-[rgba(0,0,0,0.4)] hover:bg-[rgba(0,0,0,0.04)] transition-colors lg:hidden cursor-pointer"
               onClick={() => setShowChat(true)}
               aria-label="Open AI chat"
             >
@@ -233,7 +233,7 @@ const WebsiteEditor = () => {
 
             <button
               type="button"
-              className="p-2 rounded-[6px] bg-[#f7f4ed] border border-[#eceae4] text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] text-obsidian hover:border-[rgba(0,0,0,0.4)] hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
               onClick={() => setShowCode(true)}
               aria-label="View HTML code"
             >
@@ -241,7 +241,7 @@ const WebsiteEditor = () => {
             </button>
             <button
               type="button"
-              className="p-2 rounded-[6px] bg-[#f7f4ed] border border-[#eceae4] text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] text-obsidian hover:border-[rgba(0,0,0,0.4)] hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
               onClick={() => setShowFullPreview(true)}
               aria-label="Fullscreen preview"
             >
@@ -253,7 +253,7 @@ const WebsiteEditor = () => {
           ref={iframeRef}
           title="Website Preview"
           sandbox="allow-scripts allow-same-origin allow-forms"
-          className="flex-1 w-full bg-white border-none"
+          className="studio-canvas flex-1 bg-white border-none"
         />
       </div>
 
@@ -265,7 +265,7 @@ const WebsiteEditor = () => {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9999] bg-[#f7f4ed] flex flex-col overflow-hidden"
+            className="fixed inset-0 z-[9999] bg-[#faf8fd] flex flex-col overflow-hidden"
           >
             <Header onclose={() => setShowChat(false)} />
             {chatBody}
@@ -281,24 +281,24 @@ const WebsiteEditor = () => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
-            className="fixed inset-y-0 right-0 w-full lg:w-[46%] z-[9999] bg-[#f7f4ed] border-l border-[#eceae4] flex flex-col shadow-[0px_4px_12px_rgba(0,0,0,0.1)]"
+            className="fixed inset-y-0 right-0 w-full lg:w-[46%] z-[9999] bg-[#faf8fd] border-l border-[#eaebee] flex flex-col shadow-control"
           >
-            <div className="h-14 px-4 flex justify-between items-center border-b border-[#eceae4] bg-[#f7f4ed]">
-              <span className="text-[14px] text-[#1c1c1c] font-mono">
+            <div className="h-14 px-4 flex justify-between items-center border-b border-[#eaebee] bg-[#faf8fd]">
+              <span className="text-[14px] text-obsidian font-mono">
                 index.html
               </span>
 
               <button
                 type="button"
                 onClick={() => setShowCode(false)}
-                className="p-1.5 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+                className="p-1.5 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
                 aria-label="Close code editor"
               >
                 <X size={16} />
               </button>
             </div>
             <Editor
-              theme="vs-dark"
+              theme="vs-light"
               value={code}
               language="html"
               onChange={(v) => setCode(v)}
@@ -314,12 +314,12 @@ const WebsiteEditor = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-[#f7f4ed] flex flex-col"
+            className="fixed inset-0 z-[9999] bg-[#faf8fd] flex flex-col"
           >
-            <div className="h-14 px-4 flex items-center justify-between border-b border-[#eceae4] bg-[#f7f4ed]">
+            <div className="h-14 px-4 flex items-center justify-between border-b border-[#eaebee] bg-[#faf8fd]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#1c1c1c]" />
-                <span className="text-[14px] text-[#1c1c1c]">
+                <span className="w-2 h-2 rounded-full bg-carbon" />
+                <span className="text-[14px] text-obsidian">
                   Fullscreen Preview
                 </span>
               </div>
@@ -327,7 +327,7 @@ const WebsiteEditor = () => {
               <button
                 type="button"
                 onClick={() => setShowFullPreview(false)}
-                className="p-2 rounded-[6px] bg-[#f7f4ed] border border-[#eceae4] text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+                className="p-2 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] text-obsidian hover:border-[rgba(0,0,0,0.4)] hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
                 aria-label="Exit fullscreen preview"
               >
                 <X size={16} />
@@ -348,19 +348,19 @@ const WebsiteEditor = () => {
 
   function Header({ onclose }) {
     return (
-      <div className="h-14 px-4 flex items-center justify-between gap-3 border-b border-[#eceae4] bg-[#f7f4ed]">
+      <div className="h-14 px-4 flex items-center justify-between gap-3 border-b border-[#eaebee] bg-[#faf8fd]">
         <div className="flex items-center gap-2.5 min-w-0">
           {!onclose && (
             <button
               type="button"
               onClick={() => navigate("/dashboard")}
-              className="p-1.5 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer shrink-0"
+              className="p-1.5 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer shrink-0"
               aria-label="Back to dashboard"
             >
               <ArrowLeft size={15} />
             </button>
           )}
-          <span className="text-[15px] font-semibold text-[#1c1c1c] truncate">
+          <span className="text-[15px] font-semibold text-obsidian truncate">
             {website.title}
           </span>
         </div>
@@ -368,7 +368,7 @@ const WebsiteEditor = () => {
           <button
             type="button"
             onClick={onclose}
-            className="p-1.5 rounded-[6px] text-[#5f5f5d] hover:text-[#1c1c1c] hover:bg-[rgba(28,28,28,0.04)] transition-colors cursor-pointer"
+            className="p-1.5 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
             aria-label="Close chat"
           >
             <X size={16} />
