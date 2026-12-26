@@ -1,7 +1,7 @@
 import { ArrowLeft, Sparkles } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
@@ -20,6 +20,7 @@ const PHASES = [
 const Generate = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const reducedMotion = useReducedMotion();
   const { userData } = useSelector((state) => state.user);
   const userName = userData?.name?.trim();
   const [prompt, setPrompt] = useState(location.state?.initialPrompt || "");
@@ -131,10 +132,6 @@ const Generate = () => {
             />
 
             <div className="generate-composer-footer">
-              <span className="generate-hint">
-                <Sparkles size={14} />
-                <span>Include sections, tone, and audience for best results</span>
-              </span>
 
               <button
                 type="button"
@@ -161,16 +158,29 @@ const Generate = () => {
               className="generate-progress"
             >
               <div className="generate-progress-label">
-                <span>{PHASES[phaseIndex]}</span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={phaseIndex}
+                    initial={reducedMotion ? false : { opacity: 0, y: 4, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={reducedMotion ? undefined : { opacity: 0, filter: "blur(4px)" }}
+                    transition={{ duration: reducedMotion ? 0 : 0.22 }}
+                  >
+                    {PHASES[phaseIndex]}
+                  </motion.span>
+                </AnimatePresence>
                 <span>{progress}%</span>
               </div>
 
-              <div className="generate-progress-track">
+              <div className="generate-progress-track" role="progressbar" aria-label="Website generation" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
                 <motion.div
                   className="generate-progress-bar"
+                  initial={false}
                   animate={{ width: `${progress}%` }}
-                  transition={{ ease: "easeOut", duration: 0.8 }}
-                />
+                  transition={{ ease: [0.22, 1, 0.36, 1], duration: reducedMotion ? 0 : 0.55 }}
+                >
+                  {!reducedMotion && <span className="generate-progress-sheen" aria-hidden="true" />}
+                </motion.div>
               </div>
 
               <div className="generate-progress-time">
