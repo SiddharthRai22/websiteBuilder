@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
 import BrandMark from "../components/BrandMark";
+import SnailProgress from "../components/SnailProgress";
 import "./Generate.css";
 
 const PHASES = [
@@ -181,19 +182,10 @@ const Generate = () => {
                     ))}
                   </motion.div>
                 </AnimatePresence>
+                <span className="generate-progress-percent">{progress}%</span>
               </div>
 
-              <div className="generate-progress-track" role="progressbar" aria-label="Website generation" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-                <motion.div
-                  className="generate-progress-bar"
-                  initial={false}
-                  animate={{ width: `${progress}%` }}
-                  transition={{ ease: [0.22, 1, 0.36, 1], duration: reducedMotion ? 0 : 0.55 }}
-                >
-                  {!reducedMotion && <span className="generate-progress-sheen" aria-hidden="true" />}
-                </motion.div>
-              </div>
-              <div className="generate-progress-percent">{progress}%</div>
+              <SnailProgress progress={progress} />
 
               <div className="generate-progress-time">
                 Estimated time remaining:{" "}
