@@ -157,19 +157,30 @@ const Generate = () => {
               animate={{ opacity: 1, y: 0 }}
               className="generate-progress"
             >
-              <div className="generate-progress-label">
+              <div className="generate-progress-label" style={reducedMotion ? undefined : { perspective: "1000px" }}>
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
+                  <motion.div
                     key={phaseIndex}
-                    initial={reducedMotion ? false : { opacity: 0, y: 4, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={reducedMotion ? undefined : { opacity: 0, filter: "blur(4px)" }}
-                    transition={{ duration: reducedMotion ? 0 : 0.22 }}
+                    className="generate-flux-label"
+                    style={{ transformStyle: "preserve-3d" }}
+                    initial={reducedMotion ? false : { opacity: 0, z: -380, scale: 0.65, filter: "blur(14px)" }}
+                    animate={{ opacity: [0, 1, 1, 1], z: [-380, 60, -8, 0], scale: [0.65, 1.08, 0.985, 1], filter: ["blur(14px)", "blur(0px)", "blur(0px)", "blur(0px)"] }}
+                    exit={reducedMotion ? undefined : { opacity: 0, z: 220, scale: 1.35, filter: "blur(10px)", transition: { duration: 0.45, ease: [0.7, 0, 0.84, 0] } }}
+                    transition={{ duration: reducedMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {PHASES[phaseIndex]}
-                  </motion.span>
+                    {reducedMotion ? PHASES[phaseIndex] : PHASES[phaseIndex].split(" ").map((word, wordIndex) => (
+                      <span className="generate-flux-word" key={wordIndex}>
+                        {word.split("").map((char, index) => (
+                          <motion.span key={index} initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
+                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.18 + (PHASES[phaseIndex].split(" ").slice(0, wordIndex).join(" ").length + (wordIndex ? 1 : 0) + index) * 0.035 }}>
+                            {char}
+                          </motion.span>
+                        ))}
+                      </span>
+                    ))}
+                  </motion.div>
                 </AnimatePresence>
-                <span>{progress}%</span>
               </div>
 
               <div className="generate-progress-track" role="progressbar" aria-label="Website generation" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
@@ -182,6 +193,7 @@ const Generate = () => {
                   {!reducedMotion && <span className="generate-progress-sheen" aria-hidden="true" />}
                 </motion.div>
               </div>
+              <div className="generate-progress-percent">{progress}%</div>
 
               <div className="generate-progress-time">
                 Estimated time remaining:{" "}
