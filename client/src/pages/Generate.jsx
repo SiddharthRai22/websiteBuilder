@@ -1,5 +1,5 @@
 import { ArrowLeft, Sparkles } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSelector } from "react-redux";
@@ -29,21 +29,55 @@ const Generate = () => {
   const [progress, setProgress] = useState(0);
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [error, setError] = useState("");
+  const [completing, setCompleting] = useState(false);
+  const progressRef = useRef(0);
+  const frameRef = useRef(0);
+  const holdRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      cancelAnimationFrame(frameRef.current);
+      clearTimeout(holdRef.current);
+    };
+  }, []);
 
   const handleGenerateWebsite = async () => {
     setLoading(true);
     setError("");
+    setCompleting(false);
+    progressRef.current = 0;
+    setProgress(0);
     try {
       const result = await axios.post(
         `${serverUrl}/api/website/generate`,
         { prompt },
         { withCredentials: true },
       );
-      setProgress(100);
-      setLoading(false);
-      navigate(`/editor/${result.data.websiteId}`);
+      if (!mountedRef.current) return;
+      setCompleting(true);
+      const start = progressRef.current;
+      const duration = reducedMotion ? 0 : 550;
+      const startedAt = performance.now();
+      const finish = () => {
+        setProgress(100);
+        holdRef.current = window.setTimeout(() => {
+          navigate(`/editor/${result.data.websiteId}`);
+        }, 500);
+      };
+      const tick = (now) => {
+        const fraction = duration ? Math.min(1, (now - startedAt) / duration) : 1;
+        if (fraction >= 1) { finish(); return; }
+        setProgress(Math.floor(start + (100 - start) * (1 - Math.pow(1 - fraction, 3))));
+        frameRef.current = requestAnimationFrame(tick);
+      };
+      frameRef.current = requestAnimationFrame(tick);
     } catch (error) {
+      if (!mountedRef.current) return;
       setLoading(false);
+      setCompleting(false);
       setError(error.response?.data?.message || "Something went wrong");
       console.log(error);
     }
@@ -55,6 +89,7 @@ const Generate = () => {
       setProgress(0);
       return;
     }
+    if (completing) return;
 
     let value = 0;
     let phase = 0;
@@ -67,19 +102,20 @@ const Generate = () => {
             ? Math.random() * 1.2
             : Math.random() * 0.6;
       value += increment;
-      if (value >= 93) value = 93;
+      if (value >= 95) value = 95;
 
       phase = Math.min(
         Math.floor((value / 100) * PHASES.length),
         PHASES.length - 1,
       );
 
-      setProgress(Math.floor(value));
+      progressRef.current = Math.floor(value);
+      setProgress(progressRef.current);
       setPhaseIndex(phase);
     }, 1200);
 
     return () => clearInterval(interval);
-  }, [loading]);
+  }, [loading, completing]);
 
   return (
     <div className="generate-page">
@@ -182,10 +218,9 @@ const Generate = () => {
                     ))}
                   </motion.div>
                 </AnimatePresence>
-                <span className="generate-progress-percent">{progress}%</span>
               </div>
 
-              <SnailProgress progress={progress} />
+              <SnailProgress progress={progress} completing={completing} />
 
               <div className="generate-progress-time">
                 Estimated time remaining:{" "}

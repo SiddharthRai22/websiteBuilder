@@ -1,12 +1,12 @@
 import React, { useId } from "react";
 
-export default function SnailProgress({ progress }) {
+export default function SnailProgress({ progress, completing = false }) {
   const id = useId().replace(/:/g, "");
   const paint = (name) => `url(#${id}-${name})`;
   const value = Math.min(100, Math.max(0, progress));
 
   return (
-    <div className="snail-card" style={{ "--snail-progress": `${value}%` }}
+    <div className={`snail-card${completing ? " snail-completing" : ""}`} style={{ "--snail-progress": `${value}%` }}
       role="progressbar" aria-label="Website generation" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
       <div className="snail-track" />
       <div className="snail-fill" />
@@ -41,6 +41,7 @@ export default function SnailProgress({ progress }) {
           fill="none" stroke="#ffe9d1" strokeWidth="3" strokeLinecap="round" opacity=".9" />
         <path d="M76 52 Q88 27 115 23" fill="none" stroke="#fff5e6" strokeWidth="5" strokeLinecap="round" opacity=".7" />
       </svg>
+      <span className="snail-percent" aria-hidden="true">{value}%</span>
     </div>
   );
 }
