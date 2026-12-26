@@ -119,7 +119,7 @@ const Generate = () => {
 
     const interval = setInterval(() => {
       setPhaseIndex((index) => (index + 1) % PHASES.length);
-    }, 700);
+    }, 2000);
     return () => clearInterval(interval);
   }, [loading, completing]);
 
