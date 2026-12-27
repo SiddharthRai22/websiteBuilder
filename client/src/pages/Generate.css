@@ -283,13 +283,25 @@
 }
 
 @media (max-width: 767px) {
+  .generate-progress {
+    max-width: none;
+    container-type: inline-size;
+  }
+  .generate-progress-label {
+    width: 85%;
+    margin: 0 auto 23px;
+  }
+  .generate-flux-label {
+    font-size: clamp(12px, 3.7cqw, 16px);
+    text-align: center;
+  }
   .snail-progress {
-    width: 100%;
-    max-width: 340px;
-    margin-inline: auto;
+    width: 85%;
+    max-width: none;
+    margin: 0 auto;
     gap: 10px;
   }
-  .snail-lane { height: 10px; }
+  .snail-lane { flex: 1; min-width: 0; height: 10px; }
   .snail-runner {
     width: 36px;
     left: calc((100% - 36px) * var(--snail-fraction));
@@ -298,5 +310,5 @@
   .snail-fill, .snail-trail-sparks {
     width: calc((100% - 36px) * var(--snail-fraction) + 6px * var(--snail-fraction));
   }
-  .snail-percent { min-width: 36px; font-size: 14px; }
+  .snail-percent { flex: 0 0 4ch; width: 4ch; min-width: 0; font-size: 14px; }
 }
