@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Eye, RefreshCw, ExternalLink } from "lucide-react";
+import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Globe, RefreshCw } from "lucide-react";
 import Editor from "@monaco-editor/react";
 import "./EditorWorkspace.css";
 
 const STORAGE_KEY = "webgen-editor-chat-width";
 
-export default function EditorWorkspace({ title, chat, code, setCode, preview, onBack, onDeploy, deployed, onRename, nameError, onRefresh, onOpen }) {
+export default function EditorWorkspace({ title, chat, code, setCode, preview, onBack, onDeploy, deployed, deploying, deployFeedback, onRename, nameError, onRefresh }) {
   const workspace = useRef(null);
   const [width, setWidth] = useState(() => {
     const saved = Number(localStorage.getItem(STORAGE_KEY));
@@ -47,10 +47,12 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
         </div>
         <div className="editor-top-left">
           <nav className="editor-tabs" aria-label="Editor views">
-            {(viewport < 768 ? ["chat", "preview", "code"] : ["preview", "code"]).map((tab) => (
-              <button key={tab} className={((viewport < 768 ? mobileTab : mode) === tab) ? "active" : ""} onClick={() => select(tab)}>
-                {tab === "chat" ? <MessageSquare size={14} /> : tab === "code" ? <Code2 size={16} /> : <Eye size={14} />}
-                {(tab !== "code" || viewport < 768) && <span>{tab}</span>}
+            {(viewport < 768 ? ["chat", "code", "preview"] : ["code", "preview"]).map((tab) => (
+              <button key={tab} title={tab[0].toUpperCase() + tab.slice(1)} aria-label={tab[0].toUpperCase() + tab.slice(1)}
+                aria-pressed={(viewport < 768 ? mobileTab : mode) === tab}
+                className={((viewport < 768 ? mobileTab : mode) === tab) ? "active" : ""} onClick={() => select(tab)}>
+                {tab === "chat" ? <MessageSquare size={14} /> : tab === "code" ? <Code2 size={16} /> : <Globe size={16} />}
+                <span>{tab}</span>
               </button>
             ))}
           </nav>
@@ -63,8 +65,10 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
               onBlur={() => { if (cancelName.current || !name.trim()) { cancelName.current = false; setName(title); } else onRename(name); }}
               onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); if (e.key === "Escape") { cancelName.current = true; e.currentTarget.blur(); } }} />
           </div>
-          <button className="editor-icon" onClick={onOpen} aria-label="Open preview in new tab"><ExternalLink size={16} /></button>
-          {!deployed && <button className="editor-deploy" onClick={onDeploy}>Deploy</button>}
+          <button className="editor-deploy" onClick={onDeploy} disabled={deploying}>
+            {deploying ? "Deploying..." : deployed ? "Share" : "Deploy"}
+          </button>
+          {deployFeedback && <span className="editor-deploy-feedback" role="status">{deployFeedback}</span>}
         </div>
       </header>
       {nameError && <div role="alert">{nameError}</div>}

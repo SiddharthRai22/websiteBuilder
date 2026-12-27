@@ -172,6 +172,43 @@
 .editor-stage { padding: 0 0 0 0; }
 .editor-stage-tools[hidden] { display: none; }
 .editor-frame { border-radius: 16px 16px 0 0; }
+.editor-top .editor-tabs button:first-child { display: inline-flex; }
+.editor-top .editor-tabs button { gap: 0; }
+.editor-top .editor-tabs button span {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width .25s ease, opacity .2s ease, margin .25s ease;
+}
+.editor-top .editor-tabs button.active span { max-width: 75px; opacity: 1; margin-left: 6px; }
+.editor-deploy:disabled { opacity: .7; cursor: wait; }
+.editor-deploy-feedback { position: absolute; top: 44px; right: 12px; z-index: 5; background: white; padding: 6px 12px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 8px #0002; }
+.editor-chat .studio-composer { background: transparent; border: 0; box-shadow: none; }
+.editor-chat .studio-composer .editor-input-box {
+  min-height: 100px;
+  padding: 12px 12px 44px;
+  border: 1px solid var(--ed-line);
+  border-radius: 22px;
+  background: white;
+  box-shadow: none;
+  transition: border-color .18s ease;
+}
+.editor-chat .studio-composer .editor-input-box:focus-within { border-color: #9db8f4; }
+.editor-input-box textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ed-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.editor-input-box textarea:focus, .editor-input-box textarea:focus-visible { border: 0; outline: 0; box-shadow: none; }
 @media (max-width: 767px) {
   .editor-top { height: auto; min-height: 42px; flex-wrap: wrap; gap: 4px; }
   .editor-back-area { width: auto; }

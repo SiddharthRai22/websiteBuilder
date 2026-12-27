@@ -17,6 +17,15 @@ const WebsiteEditor = () => {
   const [updateLoading, setUpdateLoading] = useState(false);
   const [thinkingIndex, setThinkingIndex] = useState(0);
   const [nameError, setNameError] = useState("");
+  const [deploying, setDeploying] = useState(false);
+  const [deployFeedback, setDeployFeedback] = useState("");
+  const feedbackTimer = useRef(0);
+  useEffect(() => () => clearTimeout(feedbackTimer.current), []);
+  const feedback = (message) => {
+    setDeployFeedback(message);
+    clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => setDeployFeedback(""), 3000);
+  };
   const rename = async (title) => {
     if (!title.trim() || title.trim() === website.title) return;
     try {
@@ -58,14 +67,29 @@ const WebsiteEditor = () => {
   };
 
   const handleDeploy = async () => {
+    if (deploying) return;
+    if (website.deployed) {
+      try {
+        if (!website.deployUrl) throw new Error("Live link unavailable");
+        await navigator.clipboard.writeText(website.deployUrl);
+        feedback("Link copied");
+      } catch {
+        feedback("Could not copy link");
+      }
+      return;
+    }
+    setDeploying(true);
+    setDeployFeedback("");
     try {
       const result = await axios.get(
         `${serverUrl}/api/website/deploy/${website._id}`,
         { withCredentials: true },
       );
-      window.open(`${result.data.url}`, "_blank");
+      setWebsite((site) => ({ ...site, deployed: true, deployUrl: result.data.url }));
     } catch (error) {
-      console.log(error);
+      feedback(error.response?.data?.message || "Deployment failed");
+    } finally {
+      setDeploying(false);
     }
   };
 
@@ -169,11 +193,12 @@ const WebsiteEditor = () => {
             e.preventDefault();
             handleUpdate();
           }}
-          className="flex items-center gap-2 rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-1.5 focus-within:border-[rgba(0,0,0,0.4)] focus-within:shadow-control transition-all"
+          className="editor-input-box"
         >
-          <input
+          <textarea
+            rows={3}
+            aria-label="Chat message"
             placeholder="Ask WebGen.ai..."
-            className="flex-1 bg-transparent px-3 py-2 text-[14px] text-obsidian placeholder-[#666666] outline-none"
             onChange={(e) => setPrompt(e.target.value)}
             value={prompt}
           />
@@ -196,13 +221,14 @@ const WebsiteEditor = () => {
       onRename={rename}
       nameError={nameError}
       onRefresh={() => { if (iframeRef.current?.src) iframeRef.current.src = iframeRef.current.src; }}
-      onOpen={() => { if (iframeRef.current?.src) window.open(iframeRef.current.src, "_blank", "noopener"); }}
       chat={chatBody}
       code={code}
       setCode={setCode}
       onBack={() => navigate("/dashboard")}
       onDeploy={handleDeploy}
       deployed={website.deployed}
+      deploying={deploying}
+      deployFeedback={deployFeedback}
       preview={<iframe ref={iframeRef} title="Website Preview"
         sandbox="allow-scripts allow-same-origin allow-forms" className="editor-iframe" />}
     />
