@@ -281,3 +281,22 @@
   .generate-composer-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
   .generate-submit { align-self: flex-end; min-height: 46px; }
 }
+
+@media (max-width: 767px) {
+  .snail-progress {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    gap: 10px;
+  }
+  .snail-lane { height: 10px; }
+  .snail-runner {
+    width: 36px;
+    left: calc((100% - 36px) * var(--snail-fraction));
+  }
+  .snail-image { width: 36px; }
+  .snail-fill, .snail-trail-sparks {
+    width: calc((100% - 36px) * var(--snail-fraction) + 6px * var(--snail-fraction));
+  }
+  .snail-percent { min-width: 36px; font-size: 14px; }
+}
