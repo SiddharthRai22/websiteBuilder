@@ -121,3 +121,64 @@
 @media (prefers-reduced-motion: reduce) {
   .editor-code { transition: none; }
 }
+
+.editor-workspace {
+  --ed-paper: #f7f7f6;
+  --ed-bone: #f7f7f6;
+  --ed-ink: #1f1f1f;
+  --ed-muted: #737373;
+  --ed-line: #dededc;
+  --ed-active: #e2e9ff;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+.editor-top {
+  display: flex;
+  height: 42px;
+  padding: 0 10px;
+  gap: 10px;
+  border: 0;
+}
+.editor-back-area { width: calc(var(--chat-width) - 20px); flex: none; }
+.editor-top-left { flex: 1; min-width: 0; gap: 10px; }
+.editor-tabs { border-radius: 999px; padding: 2px; border-color: var(--ed-line); }
+.editor-tabs button { border-radius: 999px; padding: 6px 12px; }
+.editor-tabs button.active { color: #2347c5; box-shadow: inset 0 0 0 1px #b8c5ec; }
+.editor-address {
+  display: flex;
+  align-items: center;
+  width: min(36%, 360px);
+  min-width: 80px;
+  border: 1px solid var(--ed-line);
+  border-radius: 999px;
+  background: white;
+}
+.editor-address input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; text-align: center; font-size: 14px; font-weight: 600; }
+.editor-deploy { margin-left: auto; background: #2450e0; border-radius: 999px; padding: 8px 16px; }
+.editor-chat { background: transparent; }
+.editor-divider { width: 5px; background: transparent; }
+.editor-chat .studio-message.bg-carbon {
+  color: var(--ed-ink);
+  background: white;
+  border: 1px solid var(--ed-line);
+  border-radius: 22px;
+  box-shadow: 0 2px 5px #0000000d;
+}
+.editor-ai-message { font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.editor-message-meta { display: flex; align-items: center; gap: 12px; color: var(--ed-muted); font-size: 12px; margin-top: 12px; }
+.editor-chat .studio-composer { border: 0; padding: 8px; }
+.editor-chat .studio-composer form { position: relative; min-height: 100px; align-items: flex-start; border-radius: 22px; background: white; }
+.editor-chat .studio-composer input { width: 100%; padding: 12px; }
+.editor-chat .studio-composer button { position: absolute; bottom: 9px; right: 9px; width: 32px; height: 32px; border-radius: 50%; background: #1f2430; color: white; display: grid; place-items: center; }
+.editor-stage { padding: 0 0 0 0; }
+.editor-stage-tools[hidden] { display: none; }
+.editor-frame { border-radius: 16px 16px 0 0; }
+@media (max-width: 767px) {
+  .editor-top { height: auto; min-height: 42px; flex-wrap: wrap; gap: 4px; }
+  .editor-back-area { width: auto; }
+  .editor-top-left { display: contents; }
+  .editor-address { flex: 1; width: auto; }
+  .editor-top .editor-tabs { order: 2; width: 100%; }
+  .editor-device { display: none; }
+  .editor-top .editor-tabs button { flex: 1; }
+  .editor-stage { padding: 0; }
+}

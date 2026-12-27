@@ -217,6 +217,22 @@ export const generateWebsite = async (req, res) => {
   }
 };
 
+export const renameWebsite = async (req, res) => {
+  try {
+    const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
+    if (!title || title.length > 60) return res.status(400).json({ message: "Enter a name of up to 60 characters" });
+    const website = await Website.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id },
+      { title },
+      { new: true },
+    );
+    if (!website) return res.status(404).json({ message: "Website not found" });
+    return res.json({ title: website.title });
+  } catch {
+    return res.status(500).json({ message: "Could not rename website" });
+  }
+};
+
 export const getWebsiteById = async (req, res) => {
   try {
     const website = await Website.findOne({

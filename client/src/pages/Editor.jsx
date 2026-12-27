@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { serverUrl } from "../App";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Copy } from "lucide-react";
 import EditorWorkspace from "../components/EditorWorkspace";
 
 const WebsiteEditor = () => {
@@ -16,6 +16,17 @@ const WebsiteEditor = () => {
   const iframeRef = useRef(null);
   const [updateLoading, setUpdateLoading] = useState(false);
   const [thinkingIndex, setThinkingIndex] = useState(0);
+  const [nameError, setNameError] = useState("");
+  const rename = async (title) => {
+    if (!title.trim() || title.trim() === website.title) return;
+    try {
+      const result = await axios.patch(`${serverUrl}/api/website/rename/${id}`, { title }, { withCredentials: true });
+      setWebsite((site) => ({ ...site, title: result.data.title }));
+      setNameError("");
+    } catch (err) {
+      setNameError(err.response?.data?.message || "Could not rename website");
+    }
+  };
 
   const thinkingSteps = [
     "Understanding your request...",
@@ -117,6 +128,13 @@ const WebsiteEditor = () => {
     <>
       <div className="flex-1 overflow-y-auto px-4 py-5 space-y-3.5">
         {messages.map((m, i) => (
+          m.role !== "user" ? <div key={i} className="editor-ai-message">
+            <div>{m.content}</div>
+            <div className="editor-message-meta">
+              <button aria-label="Copy reply" onClick={() => navigator.clipboard.writeText(m.content)}><Copy size={14} /></button>
+              {m.createdAt && <time>{new Date(m.createdAt).toLocaleString()}</time>}
+            </div>
+          </div> :
           <div
             key={i}
             className={`max-w-[88%] ${
@@ -137,7 +155,7 @@ const WebsiteEditor = () => {
 
         {updateLoading && (
           <div className="max-w-[88%] mr-auto">
-            <div className="px-4 py-2.5 rounded-[8px] text-[13px] bg-[#ffffff] border border-[#eaebee] text-[#666666] flex items-center gap-2">
+            <div className="px-2 py-2 text-[13px] text-[#737373] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-carbon animate-pulse" />
               <span>{thinkingSteps[thinkingIndex]}</span>
             </div>
@@ -154,7 +172,7 @@ const WebsiteEditor = () => {
           className="flex items-center gap-2 rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-1.5 focus-within:border-[rgba(0,0,0,0.4)] focus-within:shadow-control transition-all"
         >
           <input
-            placeholder="Ask WebGen.ai to make a change..."
+            placeholder="Ask WebGen.ai..."
             className="flex-1 bg-transparent px-3 py-2 text-[14px] text-obsidian placeholder-[#666666] outline-none"
             onChange={(e) => setPrompt(e.target.value)}
             value={prompt}
@@ -175,6 +193,10 @@ const WebsiteEditor = () => {
   return (
     <EditorWorkspace
       title={website.title}
+      onRename={rename}
+      nameError={nameError}
+      onRefresh={() => { if (iframeRef.current?.src) iframeRef.current.src = iframeRef.current.src; }}
+      onOpen={() => { if (iframeRef.current?.src) window.open(iframeRef.current.src, "_blank", "noopener"); }}
       chat={chatBody}
       code={code}
       setCode={setCode}

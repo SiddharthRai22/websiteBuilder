@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Rocket, Eye } from "lucide-react";
+import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Eye, RefreshCw, ExternalLink } from "lucide-react";
 import Editor from "@monaco-editor/react";
 import "./EditorWorkspace.css";
 
 const STORAGE_KEY = "webgen-editor-chat-width";
 
-export default function EditorWorkspace({ title, chat, code, setCode, preview, onBack, onDeploy, deployed }) {
+export default function EditorWorkspace({ title, chat, code, setCode, preview, onBack, onDeploy, deployed, onRename, nameError, onRefresh, onOpen }) {
   const workspace = useRef(null);
   const [width, setWidth] = useState(() => {
     const saved = Number(localStorage.getItem(STORAGE_KEY));
@@ -16,6 +16,9 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
   const [phone, setPhone] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [viewport, setViewport] = useState(window.innerWidth);
+  const [name, setName] = useState(title);
+  const cancelName = useRef(false);
+  useEffect(() => setName(title), [title]);
   useEffect(() => {
     const resize = () => setViewport(window.innerWidth);
     window.addEventListener("resize", resize);
@@ -37,25 +40,36 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
     if (tab !== "chat") setMode(tab);
   };
   return (
-    <div className="editor-workspace">
+    <div className="editor-workspace" style={{ "--chat-width": `${current}px` }}>
       <header className="editor-top">
-        <div className="editor-top-left">
+        <div className="editor-back-area">
           <button className="editor-icon" onClick={onBack} aria-label="Back to dashboard"><ArrowLeft size={17} /></button>
+        </div>
+        <div className="editor-top-left">
           <nav className="editor-tabs" aria-label="Editor views">
-            {["chat", "code", "preview"].map((tab) => (
+            {(viewport < 768 ? ["chat", "preview", "code"] : ["preview", "code"]).map((tab) => (
               <button key={tab} className={((viewport < 768 ? mobileTab : mode) === tab) ? "active" : ""} onClick={() => select(tab)}>
-                {tab === "chat" ? <MessageSquare size={14} /> : tab === "code" ? <Code2 size={14} /> : <Eye size={14} />}
-                <span>{tab}</span>
+                {tab === "chat" ? <MessageSquare size={14} /> : tab === "code" ? <Code2 size={16} /> : <Eye size={14} />}
+                {(tab !== "code" || viewport < 768) && <span>{tab}</span>}
               </button>
             ))}
           </nav>
+          <div className="editor-device">
+            <button className="editor-icon" onClick={() => setPhone(!phone)} aria-label="Toggle preview device">{phone ? <Smartphone size={17} /> : <Monitor size={17} />}</button>
+          </div>
+          <div className="editor-address">
+            <button className="editor-icon" onClick={onRefresh} aria-label="Refresh preview"><RefreshCw size={16} /></button>
+            <input aria-label="Website name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)}
+              onBlur={() => { if (cancelName.current || !name.trim()) { cancelName.current = false; setName(title); } else onRename(name); }}
+              onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); if (e.key === "Escape") { cancelName.current = true; e.currentTarget.blur(); } }} />
+          </div>
+          <button className="editor-icon" onClick={onOpen} aria-label="Open preview in new tab"><ExternalLink size={16} /></button>
+          {!deployed && <button className="editor-deploy" onClick={onDeploy}>Deploy</button>}
         </div>
-        <strong className="editor-title">{title}</strong>
-        {!deployed && <button className="editor-deploy" onClick={onDeploy}><Rocket size={15} /> Deploy</button>}
       </header>
+      {nameError && <div role="alert">{nameError}</div>}
       <div className={`editor-split${dragging ? " dragging" : ""}`} ref={workspace} style={{ "--chat-width": `${current}px` }} data-mobile-tab={mobileTab}>
         <aside className="editor-chat">
-          <div className="editor-chat-header"><MessageSquare size={16} /> Studio chat</div>
           {chat}
         </aside>
         <div className="editor-divider" role="separator" tabIndex={0} aria-label="Resize chat pane"
@@ -70,7 +84,7 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
             if (e.key === "Home") { e.preventDefault(); reset(); }
           }} />
         <section className="editor-stage">
-          <div className="editor-stage-tools">
+          <div className="editor-stage-tools" hidden>
             <span>{mode === "code" ? "Code files" : "Live preview"}</span>
             <div className="editor-tabs">
               <button className={!phone ? "active" : ""} onClick={() => setPhone(false)} aria-label="Desktop preview"><Monitor size={16} /></button>
