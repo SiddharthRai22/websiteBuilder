@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Globe, RefreshCw } from "lucide-react";
+import { ArrowLeft, Code2, MessageSquare, Monitor, Smartphone, Globe, RefreshCw, Share2, Check } from "lucide-react";
 import Editor from "@monaco-editor/react";
 import "./EditorWorkspace.css";
 
@@ -66,9 +66,10 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
               onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); if (e.key === "Escape") { cancelName.current = true; e.currentTarget.blur(); } }} />
           </div>
           <button className="editor-deploy" onClick={onDeploy} disabled={deploying}>
-            {deploying ? "Deploying..." : deployed ? "Share" : "Deploy"}
+            {deployed && (deployFeedback === "Link copied" ? <Check size={14} /> : <Share2 size={14} />)}
+            {deploying ? "Deploying..." : deployed ? deployFeedback === "Link copied" ? "Link Copied" : "Share Link" : "Deploy"}
           </button>
-          {deployFeedback && <span className="editor-deploy-feedback" role="status">{deployFeedback}</span>}
+          {deployFeedback && deployFeedback !== "Link copied" && <span className="editor-deploy-feedback" role="status">{deployFeedback}</span>}
         </div>
       </header>
       {nameError && <div role="alert">{nameError}</div>}
