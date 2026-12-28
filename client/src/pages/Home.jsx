@@ -16,6 +16,7 @@ import { serverUrl } from "../App";
 import { setUserData } from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
+import PromptTextarea from "../components/PromptTextarea";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
 
 
@@ -354,7 +355,7 @@ const Home = () => {
             className="mt-10 max-w-[740px] mx-auto text-left"
           >
             <div className="hero-composer">
-              <textarea
+              <PromptTextarea
                 rows={3}
                 value={heroPrompt}
                 onChange={(e) => {

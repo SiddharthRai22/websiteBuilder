@@ -7,6 +7,7 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import BrandMark from "../components/BrandMark";
 import SnailProgress from "../components/SnailProgress";
+import PromptTextarea from "../components/PromptTextarea";
 import "./Generate.css";
 
 const PHASES = [
@@ -164,7 +165,7 @@ const Generate = () => {
           </div>
 
           <div className="generate-composer">
-            <textarea
+            <PromptTextarea
               id="website-prompt"
               aria-label="Website prompt"
               onChange={(e) => setPrompt(e.target.value)}
