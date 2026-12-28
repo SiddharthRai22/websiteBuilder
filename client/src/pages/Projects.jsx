@@ -1,218 +1,274 @@
-import { ArrowLeft, Rocket, Share2, Check, Plus, Coins } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import {
+  ArrowLeft,
+  Check,
+  Coins,
+  Ellipsis,
+  Plus,
+  Rocket,
+  Share2,
+  Trash2,
+  X,
+} from "lucide-react";
 import { serverUrl } from "../App";
+import "./Projects.css";
 
 const Projects = () => {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const [websites, setWebsites] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [copiedId, setCopiedId] = useState(null);
-
-  const handleDeploy = async (id) => {
-    try {
-      const result = await axios.get(`${serverUrl}/api/website/deploy/${id}`, {
-        withCredentials: true,
-      });
-      window.open(`${result.data.url}`, "_blank");
-      setWebsites((prev) =>
-        prev.map((w) =>
-          w._id === id
-            ? { ...w, deployed: true, deployUrl: result.data.url }
-            : w,
-        ),
-      );
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const [deployingId, setDeployingId] = useState(null);
+  const [menuId, setMenuId] = useState(null);
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
 
   useEffect(() => {
+    const closeMenu = (event) => {
+      if (event.key === "Escape") setMenuId(null);
+    };
+    const closeOnOutsideClick = (event) => {
+      if (!event.target.closest?.("[data-project-menu]")) setMenuId(null);
+    };
+
+    window.addEventListener("keydown", closeMenu);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", closeMenu);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
     const handleGetAllWebsites = async () => {
-      setLoading(true);
       try {
         const result = await axios.get(`${serverUrl}/api/website/get-all`, {
           withCredentials: true,
         });
-        setWebsites(result.data || []);
-        setLoading(false);
-      } catch (error) {
-        console.log(error);
-        setError(error.response?.data?.message || "Failed to load websites");
-        setLoading(false);
+        if (!cancelled) setWebsites(result.data || []);
+      } catch (requestError) {
+        if (!cancelled) {
+          setError(requestError.response?.data?.message || "Failed to load projects");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
     handleGetAllWebsites();
+    return () => { cancelled = true; };
   }, []);
 
-  const handleCopy = async (site) => {
-    await navigator.clipboard.writeText(site.deployUrl);
-    setCopiedId(site._id);
-    setTimeout(() => setCopiedId(null), 2000);
+  const handleDeploy = async (id) => {
+    setMenuId(null);
+    setActionError("");
+    setDeployingId(id);
+    try {
+      const result = await axios.get(`${serverUrl}/api/website/deploy/${id}`, {
+        withCredentials: true,
+      });
+      setWebsites((prev) => prev.map((website) => website._id === id
+        ? { ...website, deployed: true, deployUrl: result.data.url }
+        : website));
+      window.open(result.data.url, "_blank", "noopener,noreferrer");
+    } catch (requestError) {
+      setActionError(requestError.response?.data?.message || "Could not deploy this project");
+    } finally {
+      setDeployingId(null);
+    }
   };
 
+  const handleCopy = async (site) => {
+    setMenuId(null);
+    setActionError("");
+    try {
+      await navigator.clipboard.writeText(site.deployUrl);
+      setCopiedId(site._id);
+      window.setTimeout(() => setCopiedId((current) => current === site._id ? null : current), 2000);
+    } catch {
+      setActionError("Could not copy the project link");
+    }
+  };
+
+  const toggleSelected = (id) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const openProject = (id) => navigate(`/editor/${id}`);
+  const initial = userData?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+
   return (
-    <div className="min-h-screen bg-[#faf8fd] text-obsidian">
-      <header className="workspace-nav sticky top-0 z-40 bg-[#faf8fd]/90 backdrop-blur-md border-b border-[#eaebee]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+    <div className="projects-page">
+      <header className="projects-topbar">
+        <div className="projects-topbar-inner">
+          <div className="projects-heading-row">
             <button
               type="button"
+              className="projects-back"
               aria-label="Back to home"
-              className="p-2 rounded-[8px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
               onClick={() => navigate("/")}
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={18} />
             </button>
-            <span className="text-[16px] font-semibold text-obsidian">
-              Projects
-            </span>
+            <h1>Projects</h1>
           </div>
-
-          <div className="flex items-center gap-3">
+          <div className="projects-top-actions">
             <button
               type="button"
               onClick={() => navigate("/pricing")}
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-bone border border-[#eaebee] text-[14px] text-obsidian hover:border-[rgba(0,0,0,0.4)] transition-colors cursor-pointer"
+              className="projects-credits"
+              aria-label={`${userData?.credits ?? 0} credits. View pricing`}
             >
-              <Coins size={14} className="text-[#666666]" />
-              <span>{userData.credits} credits</span>
+              <Coins size={16} />
+              <span>{userData?.credits ?? 0} credits</span>
             </button>
             <button
               type="button"
-              className="btn-inset-dark inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-normal cursor-pointer"
+              className="projects-new-button"
               onClick={() => navigate("/generate")}
             >
-              <Plus size={15} />
+              <Plus size={18} />
               <span>New project</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="projects-heading mb-10 pb-8 border-b border-[#eaebee] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="text-[14px] text-[#666666] mb-1">Welcome Back</p>
-            <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-obsidian">
-              {userData.name}
-            </h1>
-          </div>
-          {websites && (
-            <p className="text-[14px] text-[#666666]">
-              {websites.length} {websites.length === 1 ? "project" : "projects"}
-            </p>
-          )}
-        </div>
+      <main className="projects-main">
+        {error && <p className="projects-error" role="status">{error}</p>}
+        {actionError && <p className="projects-action-error" role="status">{actionError}</p>}
 
         {loading && (
-          <div className="py-24 text-center text-[16px] text-[#666666]">
-            Loading your websites...
-          </div>
+          <div className="projects-loading" role="status">Loading your projects…</div>
         )}
 
-        {error && !loading && (
-          <div className="py-24 text-center text-[16px] text-obsidian">
-            {error}
-          </div>
-        )}
-
-        {!loading && !error && websites?.length == 0 && (
-          <div className="rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-12 text-center max-w-lg mx-auto my-12">
-            <h2 className="text-[24px] font-semibold tracking-[-0.5px] text-obsidian mb-2">
-              No websites yet
-            </h2>
-            <p className="text-[14px] text-[#666666] mb-6 leading-[1.5]">
-              Describe your first idea and let AI generate a clean, responsive
-              site in seconds.
-            </p>
-            <button
-              type="button"
-              onClick={() => navigate("/generate")}
-              className="btn-inset-dark inline-flex items-center gap-2 px-5 py-2.5 text-[14px] cursor-pointer"
-            >
-              <Plus size={15} />
-              <span>Create your first website</span>
+        {!loading && !error && websites?.length === 0 && (
+          <div className="projects-empty">
+            <h2>No projects yet</h2>
+            <p>Start with an idea and WebGen.ai will build your first website.</p>
+            <button type="button" className="projects-new-button" onClick={() => navigate("/generate")}>
+              <Plus size={18} /> New project
             </button>
           </div>
         )}
 
         {!loading && !error && websites?.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {websites.map((w, i) => {
-              const copied = copiedId === w._id;
+          <div className="projects-grid">
+            {websites.map((website) => {
+              const selected = selectedIds.has(website._id);
+              const copied = copiedId === website._id;
+              const deploying = deployingId === website._id;
               return (
-                <div
-                  key={w._id || i}
-                  className="project-card group transition-colors flex flex-col overflow-hidden"
+                <article
+                  key={website._id}
+                  className={`projects-card${selected ? " is-selected" : ""}`}
+                  tabIndex={0}
+                  aria-label={`Open project ${website.title}`}
+                  onClick={() => openProject(website._id)}
+                  onKeyDown={(event) => {
+                    if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+                      event.preventDefault();
+                      openProject(website._id);
+                    }
+                  }}
                 >
-                  <div
-                    className="project-thumb relative bg-bone cursor-pointer overflow-hidden border-b border-[#eaebee]"
-                    onClick={() => navigate(`/editor/${w._id}`)}
-                  >
+                  <div className="projects-preview">
                     <iframe
-                      title={w.title}
-                      srcDoc={w.latestCode}
+                      title={`${website.title} preview`}
+                      srcDoc={website.latestCode}
                       scrolling="no"
-                      className="absolute inset-0 w-[140%] h-[140%] scale-[0.72] origin-top-left pointer-events-none bg-white"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="projects-preview-iframe"
                     />
-                  </div>
-
-                  <div className="p-5 flex flex-col gap-4 flex-1">
-                    <div
-                      className="cursor-pointer"
-                      onClick={() => navigate(`/editor/${w._id}`)}
+                    <button
+                      type="button"
+                      className={`projects-select-checkbox${selected ? " is-checked" : ""}`}
+                      aria-label={`${selected ? "Deselect" : "Select"} ${website.title}`}
+                      aria-pressed={selected}
+                      onClick={(event) => { event.stopPropagation(); toggleSelected(website._id); }}
+                      onKeyDown={(event) => event.stopPropagation()}
                     >
-                      <h3 className="text-[20px] font-semibold leading-[1.25] text-obsidian line-clamp-1 mb-1">
-                        {w.title}
-                      </h3>
-                      <p className="text-[14px] text-[#666666]">
-                        Last updated{" "}
-                        {new Date(w.updatedAt).toLocaleDateString()}
-                      </p>
-                    </div>
-
-                    {!w.deployed ? (
-                      <button
-                        type="button"
-                        className="btn-inset-dark mt-auto flex items-center justify-center gap-2 px-4 py-2 text-[14px] font-normal cursor-pointer"
-                        onClick={() => handleDeploy(w._id)}
-                      >
-                        <Rocket size={15} />
-                        <span>Deploy</span>
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(w)}
-                        className={`mt-auto flex items-center justify-center gap-2 px-4 py-2 text-[14px] font-normal transition-colors cursor-pointer ${
-                          copied ? "btn-inset-dark" : "btn-ghost-warm"
-                        }`}
-                      >
-                        {copied ? (
-                          <>
-                            <Check size={14} />
-                            <span>Link Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Share2 size={14} />
-                            <span>Share Link</span>
-                          </>
-                        )}
-                      </button>
-                    )}
+                      {selected && <Check size={14} strokeWidth={2.5} />}
+                    </button>
                   </div>
-                </div>
+
+                  <div className="projects-card-meta">
+                    <div className="projects-avatar" aria-hidden="true">{initial}</div>
+                    <div className="projects-card-copy">
+                      <h2 title={website.title}>{website.title}</h2>
+                      <p>Last updated {new Date(website.updatedAt).toLocaleDateString()}</p>
+                    </div>
+                    <div className="projects-card-menu-wrap" data-project-menu>
+                      <button
+                        type="button"
+                        className="projects-card-menu-trigger"
+                        aria-label={`Actions for ${website.title}`}
+                        aria-expanded={menuId === website._id}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setMenuId((current) => current === website._id ? null : website._id);
+                        }}
+                        onKeyDown={(event) => event.stopPropagation()}
+                      >
+                        <Ellipsis size={20} />
+                      </button>
+                      {menuId === website._id && (
+                        <div className="projects-card-menu" onClick={(event) => event.stopPropagation()}>
+                          {website.deployed ? (
+                            <button type="button" onClick={() => handleCopy(website)}>
+                              {copied ? <Check size={16} /> : <Share2 size={16} />}
+                              {copied ? "Link copied" : "Share link"}
+                            </button>
+                          ) : (
+                            <button type="button" disabled={deploying} onClick={() => handleDeploy(website._id)}>
+                              <Rocket size={16} /> {deploying ? "Deploying…" : "Deploy"}
+                            </button>
+                          )}
+                          <button type="button" onClick={() => { setMenuId(null); toggleSelected(website._id); }}>
+                            <Check size={16} /> {selected ? "Deselect project" : "Select project"}
+                          </button>
+                          <button type="button" className="projects-delete-unavailable" disabled title="Project deletion is not available yet">
+                            <Trash2 size={16} /> Delete unavailable
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>
         )}
       </main>
+
+      {selectedIds.size > 0 && (
+        <div className="projects-selection-bar" role="toolbar" aria-label="Selected projects actions">
+          <span><strong>{selectedIds.size}</strong> selected</span>
+          <span className="projects-selection-divider" aria-hidden="true" />
+          <button type="button" disabled title="Project deletion is not available yet">
+            <Trash2 size={16} /> Delete selected
+          </button>
+          <button
+            type="button"
+            className="projects-clear-selection"
+            aria-label="Clear selection"
+            onClick={() => setSelectedIds(new Set())}
+          >
+            <X size={18} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };
