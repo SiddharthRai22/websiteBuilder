@@ -1,5 +1,5 @@
-import React, { useId, useState } from "react";
-import { Check, Coins, UserRound, X } from "lucide-react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { Check, Coins, UserRound, X, Menu } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
@@ -35,6 +35,17 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(false);
   const [loading, setLoading] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenu = useRef(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const outside = (e) => { if (!mobileMenu.current?.contains(e.target)) setMobileOpen(false); };
+    const escape = (e) => { if (e.key === "Escape") setMobileOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [mobileOpen]);
+  const mobileNavigate = (path) => { setMobileOpen(false); navigate(path); };
   const handleBuy = async (plankey) => {
     if (!userData) { navigate("/"); return; }
     if (plankey === "free") { navigate("/projects"); return; }
@@ -60,6 +71,20 @@ export default function Pricing() {
           {profileOpen && <div className="pricing-profile-menu">
             <span>{userData?.name || "Guest"}</span>
             <button onClick={() => navigate("/projects")}>Projects</button>
+          </div>}
+        </div>
+        <div className="pricing-mobile-menu" ref={mobileMenu}>
+          <button className="pricing-menu-trigger" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={20} /> : <Menu size={20} />}</button>
+          {mobileOpen && <div className="pricing-mobile-panel">
+            <button onClick={() => mobileNavigate("/")}>Home</button>
+            <button onClick={() => mobileNavigate("/projects")}>Projects</button>
+            <div className="pricing-mobile-profile">
+              {userData ? <>
+                <span className="pricing-user-icon"><UserRound size={20} /></span>
+                <div><strong>{userData.name}</strong><span>{userData.email}</span></div>
+              </> : <button onClick={() => mobileNavigate("/")}>Login</button>}
+            </div>
           </div>}
         </div>
       </nav>
