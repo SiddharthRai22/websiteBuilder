@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Check, Coins, UserRound, X } from "lucide-react";
+import { Check, Coins, UserRound, X, House, LayoutGrid } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
@@ -87,8 +87,8 @@ export default function Pricing() {
           aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <span className="pricing-menu-lines" aria-hidden="true" />}</button>}
         {menuOpen && userData && <div className="pricing-full-menu">
-          <button onClick={() => go("/")}>Home</button>
-          <button onClick={() => go("/projects")}>Projects</button>
+          <button className="pricing-menu-link" onClick={() => go("/")}><House size={30} strokeWidth={2.5} />Home</button>
+          <button className="pricing-menu-link" onClick={() => go("/projects")}><LayoutGrid size={30} strokeWidth={2.5} />Projects</button>
           <div className="pricing-menu-person"><span><UserRound size={21} /></span>
             <div><strong>{userData.name}</strong><small>{userData.email}</small></div>
           </div>
