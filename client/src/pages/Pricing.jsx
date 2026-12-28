@@ -6,7 +6,6 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import BrandMark from "../components/BrandMark";
 import LoginModal from "../components/LoginModal";
-import useLogout from "../hooks/useLogout";
 import "./Pricing.css";
 
 const plans = [
@@ -40,18 +39,18 @@ export default function Pricing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const menuButton = useRef(null);
+  const menuCard = useRef(null);
   const getStarted = useRef(null);
-  const logout = useLogout(() => { setMenuOpen(false); setProfileOpen(false); });
   useEffect(() => { if (userData) setLoginOpen(false); }, [userData]);
   useEffect(() => {
     if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const close = (e) => { if (e.key === "Escape") { setMenuOpen(false); menuButton.current?.focus(); } };
+    const outside = (e) => { if (!menuCard.current?.contains(e.target) && !menuButton.current?.contains(e.target)) setMenuOpen(false); };
     const resize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
     window.addEventListener("keydown", close);
     window.addEventListener("resize", resize);
-    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); window.removeEventListener("resize", resize); };
+    document.addEventListener("pointerdown", outside);
+    return () => { window.removeEventListener("keydown", close); window.removeEventListener("resize", resize); document.removeEventListener("pointerdown", outside); };
   }, [menuOpen]);
   const go = (path) => { setMenuOpen(false); setProfileOpen(false); navigate(path); };
   const handleBuy = async (plankey) => {
@@ -86,16 +85,17 @@ export default function Pricing() {
         {!userLoading && userData && <button ref={menuButton} className="pricing-menu-trigger"
           aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <span className="pricing-menu-lines" aria-hidden="true" />}</button>}
-        {menuOpen && userData && <div className="pricing-full-menu">
-          <button className="pricing-menu-link" onClick={() => go("/")}><House size={30} strokeWidth={2.5} />Home</button>
-          <button className="pricing-menu-link" onClick={() => go("/projects")}><LayoutGrid size={30} strokeWidth={2.5} />Projects</button>
+        {menuOpen && userData && <div ref={menuCard} className="pricing-full-menu">
+          <div className="pricing-mobile-links">
+          <button className="pricing-menu-link" onClick={() => go("/")}><House size={18} strokeWidth={2.2} />Home</button>
+          <button className="pricing-menu-link" onClick={() => go("/projects")}><LayoutGrid size={18} strokeWidth={2.2} />Projects</button>
+          </div>
           <div className="pricing-menu-person"><span><UserRound size={21} /></span>
             <div><strong>{userData.name}</strong><small>{userData.email}</small></div>
           </div>
-          <button onClick={logout}>Logout</button>
         </div>}
       </nav>
-      <main className="pricing-content" inert={menuOpen || loginOpen ? true : undefined}>
+      <main className="pricing-content" inert={loginOpen ? true : undefined}>
         <div className="pricing-heading">
           <h1>Pricing</h1>
           <div className="pricing-toggle" aria-label="Billing period">
