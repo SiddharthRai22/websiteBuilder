@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   ArrowUp,
   Coins,
-  Menu,
+  UserRound,
   Sparkles,
   X,
   Smartphone,
@@ -53,6 +53,15 @@ const Home = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
+  const navRef = useRef(null);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const outside = (e) => { if (!navRef.current?.contains(e.target)) setMobileMenuOpen(false); };
+    const escape = (e) => { if (e.key === "Escape") setMobileMenuOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [mobileMenuOpen]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -112,7 +121,7 @@ const Home = () => {
     <>
     <div className="min-h-screen bg-[#faf8fd] text-obsidian flex flex-col" inert={Boolean(openLogin)}>
       {/* Sticky Navigation on Cream */}
-      <header className="home-nav sticky top-0 z-50">
+      <header ref={navRef} className="home-nav sticky top-0 z-50">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <button
@@ -250,74 +259,35 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-[8px] border border-[rgba(0,0,0,0.4)] text-obsidian hover:bg-[rgba(0,0,0,0.04)] cursor-pointer"
-              aria-label="Toggle menu"
+              className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#d8d8d8] bg-white shadow-sm text-obsidian cursor-pointer"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="home-mobile-menu"
             >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileMenuOpen ? <X size={20} /> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden border-t border-[#eaebee] bg-[#faf8fd]"
-            >
-              <div className="px-5 py-4 flex flex-col gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    navigate("/pricing");
-                  }}
-                  className="text-left py-2 text-[16px] text-obsidian cursor-pointer"
-                >
-                  Pricing
-                </button>
-                {userData ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        navigate("/projects");
-                      }}
-                      className="text-left py-2 text-[16px] text-obsidian cursor-pointer"
-                    >
-                      Projects
-                    </button>
-                    <div className="flex items-center justify-between py-2 text-[14px] text-[#666666] border-t border-[#eaebee]">
-                      <span>Available Credits</span>
-                      <span className="text-obsidian font-semibold">
-                        {userData.credits}
-                      </span>
+            <motion.div id="home-mobile-menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }} transition={{ duration: .15 }}
+              className="md:hidden absolute right-5 left-5 top-[calc(100%+4px)] rounded-2xl bg-white border border-[#e5e5e5] shadow-lg p-4">
+              <button className="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#f5f5f5]" onClick={() => { setMobileMenuOpen(false); navigate("/"); }}>Home</button>
+              <button className="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#f5f5f5]" onClick={() => { setMobileMenuOpen(false); navigate("/projects"); }}>Projects</button>
+              <div className="border-t border-[#e5e5e5] mt-2 pt-3">
+                {userData ? <>
+                  <div className="flex items-center gap-3 px-2">
+                    <span className="w-10 h-10 shrink-0 rounded-full bg-[#f1f1f1] grid place-items-center"><UserRound size={20} /></span>
+                    <div className="min-w-0">
+                      <p className="font-semibold truncate">{userData.name}</p>
+                      <p className="text-sm text-[#737373] truncate mt-0.5">{userData.email}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleLogOut}
-                      className="btn-ghost-warm w-full py-2.5 text-[14px] cursor-pointer"
-                    >
-                      Log Out
-                    </button>
-                  </>
-                ) : (
-                  <div className="flex flex-col gap-2 pt-2 border-t border-[#eaebee]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        openAuth();
-                      }}
-                      className="btn-inset-dark w-full py-2.5 text-[14px] cursor-pointer"
-                    >
-                      Get Started
-                    </button>
                   </div>
-                )}
+                  <button className="block w-full text-left px-3 py-2.5 mt-2" onClick={() => { setMobileMenuOpen(false); navigate("/generate"); }}>New project</button>
+                  <button className="block w-full text-left px-3 py-2.5" onClick={handleLogOut}>Log Out</button>
+                </> : <button className="btn-inset-dark w-full py-2.5" onClick={() => { setMobileMenuOpen(false); openAuth(); }}>Login</button>}
               </div>
             </motion.div>
           )}
