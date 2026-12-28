@@ -169,7 +169,7 @@ const Projects = () => {
                   </div>
                   <button
                     type="button"
-                    className="projects-card-action"
+                    className={`projects-card-action ${website.deployed ? "is-share" : "is-deploy"}`}
                     disabled={deploying}
                     onClick={(event) => {
                       event.stopPropagation();
