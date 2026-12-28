@@ -8,7 +8,6 @@ import {
   Menu,
   Sparkles,
   X,
-  Layout,
   Smartphone,
   Rocket,
 } from "lucide-react";
@@ -19,12 +18,7 @@ import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
 
-const EXAMPLE_PROMPTS = [
-  "Editorial architecture portfolio",
-  "Specialty coffee roastery",
-  "SaaS analytics landing page",
-  "Personal designer journal",
-];
+
 
 const STATS = [
   { value: "< 30s", label: "From prompt to live HTML" },
@@ -58,8 +52,6 @@ const Home = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
-  const [selectedChip, setSelectedChip] = useState(null);
-  const [responsiveMode, setResponsiveMode] = useState(true);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -367,30 +359,12 @@ const Home = () => {
                 value={heroPrompt}
                 onChange={(e) => {
                   setHeroPrompt(e.target.value);
-                  setSelectedChip(null);
-                }}
+                  }}
                 placeholder="Ask WebGen.ai to create a website for..."
                 className="w-full bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none"
               />
 
               <div className="mt-3 pt-3 border-t border-[#eaebee] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setResponsiveMode(!responsiveMode)}
-                    className={`btn-pill-warm px-3 py-1.5 text-[13px] inline-flex items-center gap-1.5 cursor-pointer ${
-                      responsiveMode ? "opacity-90" : "opacity-50"
-                    }`}
-                  >
-                    <Layout size={13} />
-                    <span>Responsive</span>
-                  </button>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-bone text-[13px] text-[#666666]">
-                    <Sparkles size={13} />
-                    <span>Instant HTML & CSS</span>
-                  </span>
-                </div>
-
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
@@ -403,35 +377,6 @@ const Home = () => {
               </div>
             </div>
           </motion.form>
-
-          {/* Suggestion Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.14 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-2.5 max-w-[740px] mx-auto"
-          >
-            {EXAMPLE_PROMPTS.map((example, idx) => {
-              const isSelected = selectedChip === idx;
-              return (
-                <button
-                  key={example}
-                  type="button"
-                  onClick={() => {
-                    setSelectedChip(idx);
-                    setHeroPrompt(example);
-                  }}
-                  className={`suggestion-chip px-3.5 py-1.5 text-[14px] border transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-carbon text-[#ffffff] border-carbon"
-                      : "bg-[#faf8fd] text-[#666666] border-[#eaebee] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)]"
-                  }`}
-                >
-                  {example}
-                </button>
-              );
-            })}
-          </motion.div>
 
           {userData && (
             <div className="mt-8 flex items-center justify-center gap-3">
