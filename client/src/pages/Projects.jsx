@@ -6,12 +6,9 @@ import {
   ArrowLeft,
   Check,
   Coins,
-  Ellipsis,
   Plus,
   Rocket,
   Share2,
-  Trash2,
-  X,
 } from "lucide-react";
 import { serverUrl } from "../App";
 import "./Projects.css";
@@ -25,24 +22,6 @@ const Projects = () => {
   const [actionError, setActionError] = useState("");
   const [copiedId, setCopiedId] = useState(null);
   const [deployingId, setDeployingId] = useState(null);
-  const [menuId, setMenuId] = useState(null);
-  const [selectedIds, setSelectedIds] = useState(() => new Set());
-
-  useEffect(() => {
-    const closeMenu = (event) => {
-      if (event.key === "Escape") setMenuId(null);
-    };
-    const closeOnOutsideClick = (event) => {
-      if (!event.target.closest?.("[data-project-menu]")) setMenuId(null);
-    };
-
-    window.addEventListener("keydown", closeMenu);
-    document.addEventListener("pointerdown", closeOnOutsideClick);
-    return () => {
-      window.removeEventListener("keydown", closeMenu);
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
-    };
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -65,7 +44,6 @@ const Projects = () => {
   }, []);
 
   const handleDeploy = async (id) => {
-    setMenuId(null);
     setActionError("");
     setDeployingId(id);
     try {
@@ -84,7 +62,6 @@ const Projects = () => {
   };
 
   const handleCopy = async (site) => {
-    setMenuId(null);
     setActionError("");
     try {
       await navigator.clipboard.writeText(site.deployUrl);
@@ -93,15 +70,6 @@ const Projects = () => {
     } catch {
       setActionError("Could not copy the project link");
     }
-  };
-
-  const toggleSelected = (id) => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
   };
 
   const openProject = (id) => navigate(`/editor/${id}`);
@@ -165,13 +133,12 @@ const Projects = () => {
         {!loading && !error && websites?.length > 0 && (
           <div className="projects-grid">
             {websites.map((website) => {
-              const selected = selectedIds.has(website._id);
               const copied = copiedId === website._id;
               const deploying = deployingId === website._id;
               return (
                 <article
                   key={website._id}
-                  className={`projects-card${selected ? " is-selected" : ""}`}
+                  className="projects-card"
                   tabIndex={0}
                   aria-label={`Open project ${website.title}`}
                   onClick={() => openProject(website._id)}
@@ -191,16 +158,6 @@ const Projects = () => {
                       aria-hidden="true"
                       className="projects-preview-iframe"
                     />
-                    <button
-                      type="button"
-                      className={`projects-select-checkbox${selected ? " is-checked" : ""}`}
-                      aria-label={`${selected ? "Deselect" : "Select"} ${website.title}`}
-                      aria-pressed={selected}
-                      onClick={(event) => { event.stopPropagation(); toggleSelected(website._id); }}
-                      onKeyDown={(event) => event.stopPropagation()}
-                    >
-                      {selected && <Check size={14} strokeWidth={2.5} />}
-                    </button>
                   </div>
 
                   <div className="projects-card-meta">
@@ -209,42 +166,21 @@ const Projects = () => {
                       <h2 title={website.title}>{website.title}</h2>
                       <p>Last updated {new Date(website.updatedAt).toLocaleDateString()}</p>
                     </div>
-                    <div className="projects-card-menu-wrap" data-project-menu>
-                      <button
-                        type="button"
-                        className="projects-card-menu-trigger"
-                        aria-label={`Actions for ${website.title}`}
-                        aria-expanded={menuId === website._id}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setMenuId((current) => current === website._id ? null : website._id);
-                        }}
-                        onKeyDown={(event) => event.stopPropagation()}
-                      >
-                        <Ellipsis size={20} />
-                      </button>
-                      {menuId === website._id && (
-                        <div className="projects-card-menu" onClick={(event) => event.stopPropagation()}>
-                          {website.deployed ? (
-                            <button type="button" onClick={() => handleCopy(website)}>
-                              {copied ? <Check size={16} /> : <Share2 size={16} />}
-                              {copied ? "Link copied" : "Share link"}
-                            </button>
-                          ) : (
-                            <button type="button" disabled={deploying} onClick={() => handleDeploy(website._id)}>
-                              <Rocket size={16} /> {deploying ? "Deploying…" : "Deploy"}
-                            </button>
-                          )}
-                          <button type="button" onClick={() => { setMenuId(null); toggleSelected(website._id); }}>
-                            <Check size={16} /> {selected ? "Deselect project" : "Select project"}
-                          </button>
-                          <button type="button" className="projects-delete-unavailable" disabled title="Project deletion is not available yet">
-                            <Trash2 size={16} /> Delete unavailable
-                          </button>
-                        </div>
-                      )}
-                    </div>
                   </div>
+                  <button
+                    type="button"
+                    className="projects-card-action"
+                    disabled={deploying}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      if (website.deployed) handleCopy(website);
+                      else handleDeploy(website._id);
+                    }}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    {copied ? <Check size={15} /> : website.deployed ? <Share2 size={15} /> : <Rocket size={15} />}
+                    <span>{deploying ? "Deploying…" : copied ? "Link copied" : website.deployed ? "Share Link" : "Deploy"}</span>
+                  </button>
                 </article>
               );
             })}
@@ -252,23 +188,6 @@ const Projects = () => {
         )}
       </main>
 
-      {selectedIds.size > 0 && (
-        <div className="projects-selection-bar" role="toolbar" aria-label="Selected projects actions">
-          <span><strong>{selectedIds.size}</strong> selected</span>
-          <span className="projects-selection-divider" aria-hidden="true" />
-          <button type="button" disabled title="Project deletion is not available yet">
-            <Trash2 size={16} /> Delete selected
-          </button>
-          <button
-            type="button"
-            className="projects-clear-selection"
-            aria-label="Clear selection"
-            onClick={() => setSelectedIds(new Set())}
-          >
-            <X size={18} />
-          </button>
-        </div>
-      )}
     </div>
   );
 };
