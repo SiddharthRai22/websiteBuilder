@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
+import useLogout from "../hooks/useLogout";
 import BrandMark from "../components/BrandMark";
 import LoginModal from "../components/LoginModal";
 import "./Pricing.css";
@@ -38,6 +39,7 @@ export default function Pricing() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const logout = useLogout(() => { setProfileOpen(false); setMenuOpen(false); });
   const menuButton = useRef(null);
   const menuCard = useRef(null);
   const getStarted = useRef(null);
