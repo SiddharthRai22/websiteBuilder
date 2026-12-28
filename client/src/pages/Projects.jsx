@@ -4,8 +4,10 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   Coins,
+  LoaderCircle,
   Plus,
   Rocket,
   Share2,
@@ -22,6 +24,13 @@ const Projects = () => {
   const [actionError, setActionError] = useState("");
   const [copiedId, setCopiedId] = useState(null);
   const [deployingId, setDeployingId] = useState(null);
+  const [deploySuccessId, setDeploySuccessId] = useState(null);
+
+  useEffect(() => {
+    if (!deploySuccessId) return undefined;
+    const timeout = window.setTimeout(() => setDeploySuccessId(null), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [deploySuccessId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,7 +62,7 @@ const Projects = () => {
       setWebsites((prev) => prev.map((website) => website._id === id
         ? { ...website, deployed: true, deployUrl: result.data.url }
         : website));
-      window.open(result.data.url, "_blank", "noopener,noreferrer");
+      setDeploySuccessId(id);
     } catch (requestError) {
       setActionError(requestError.response?.data?.message || "Could not deploy this project");
     } finally {
@@ -135,6 +144,7 @@ const Projects = () => {
             {websites.map((website) => {
               const copied = copiedId === website._id;
               const deploying = deployingId === website._id;
+              const justDeployed = deploySuccessId === website._id;
               return (
                 <article
                   key={website._id}
@@ -167,21 +177,46 @@ const Projects = () => {
                       <p>Last updated {new Date(website.updatedAt).toLocaleDateString()}</p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className={`projects-card-action ${website.deployed ? "is-share" : "is-deploy"}${deploying ? " is-deploying" : ""}`}
-                    disabled={deploying}
-                    aria-busy={deploying}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      if (website.deployed) handleCopy(website);
-                      else handleDeploy(website._id);
-                    }}
-                    onKeyDown={(event) => event.stopPropagation()}
-                  >
-                    {copied ? <Check size={15} /> : website.deployed ? <Share2 size={15} /> : <Rocket size={15} />}
-                    <span>{deploying ? "Deploying…" : copied ? "Link copied" : website.deployed ? "Share Link" : "Deploy"}</span>
-                  </button>
+                  {website.deployed && !justDeployed ? (
+                    <button
+                      type="button"
+                      className="projects-card-action is-share"
+                      onClick={(event) => { event.stopPropagation(); handleCopy(website); }}
+                      onKeyDown={(event) => event.stopPropagation()}
+                    >
+                      {copied ? <Check size={15} /> : <Share2 size={15} />}
+                      <span>{copied ? "Link copied" : "Share Link"}</span>
+                    </button>
+                  ) : (
+                    <div className={`projects-deploy-control${deploying ? " is-loading" : ""}${justDeployed ? " is-success" : ""}`}>
+                      <button
+                        type="button"
+                        className="projects-card-action is-deploy"
+                        disabled={deploying || justDeployed}
+                        aria-busy={deploying}
+                        onClick={(event) => { event.stopPropagation(); handleDeploy(website._id); }}
+                        onKeyDown={(event) => event.stopPropagation()}
+                      >
+                        {deploying ? <LoaderCircle className="projects-deploy-spinner" size={17} /> : justDeployed ? <Check size={16} /> : null}
+                        <span className="projects-action-label" key={deploying ? "deploying" : justDeployed ? "deployed" : "deploy-to-production"}>
+                          {Array.from(deploying ? "Deploying" : justDeployed ? "Deployed" : "Deploy to production").map((letter, index) => (
+                            <span className="projects-label-letter" key={`${letter}-${index}`} style={{ "--letter-index": index }}>{letter === " " ? "\u00a0" : letter}</span>
+                          ))}
+                        </span>
+                      </button>
+                      {!deploying && !justDeployed && (
+                        <button
+                          type="button"
+                          className="projects-deploy-arrow"
+                          aria-label={`Deploy ${website.title} to production`}
+                          onClick={(event) => { event.stopPropagation(); handleDeploy(website._id); }}
+                          onKeyDown={(event) => event.stopPropagation()}
+                        >
+                          <ArrowRight size={21} />
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </article>
               );
             })}
