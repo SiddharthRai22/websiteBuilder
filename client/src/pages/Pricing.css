@@ -99,7 +99,7 @@
   .pricing-menu-lines { width: 20px; height: 12px; border-block: 2px solid currentColor; }
   .pricing-nav .pricing-menu-trigger { border-color: #d7d4cc; background: #fffdf8; color: #202124; box-shadow: 0 3px 9px #29231720; }
   .pricing-menu-lines { width: 18px; height: 10px; border-block-width: 1.5px; }
-  .pricing-full-menu { position: absolute; top: calc(100% - 2px); right: 0; width: 260px; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 20px; background: #fffdf8; box-shadow: 0 8px 22px #29231724; z-index: 30; }
+  .pricing-full-menu { position: absolute; top: calc(100% - 2px); left: 50%; right: auto; transform: translateX(-50%); width: min(260px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 20px; background: #fffdf8; box-shadow: 0 8px 22px #29231724; z-index: 30; }
   .pricing-mobile-links { display: grid; gap: 2px; }
   .pricing-full-menu > .pricing-mobile-links .pricing-menu-link { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 8px; text-align: left; color: #202124; font-size: 16px; font-weight: 500; }
   .pricing-menu-person { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; }
