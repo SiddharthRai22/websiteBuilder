@@ -43,7 +43,7 @@ export default function EditorWorkspace({ title, chat, code, setCode, preview, o
     <div className="editor-workspace" style={{ "--chat-width": `${current}px` }}>
       <header className="editor-top">
         <div className="editor-back-area">
-          <button className="editor-icon" onClick={onBack} aria-label="Back to dashboard"><ArrowLeft size={17} /></button>
+          <button className="editor-icon" onClick={onBack} aria-label="Back to projects"><ArrowLeft size={17} /></button>
         </div>
         <div className="editor-top-left">
           <nav className="editor-tabs" aria-label="Editor views">

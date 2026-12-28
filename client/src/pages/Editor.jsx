@@ -224,7 +224,7 @@ const WebsiteEditor = () => {
       chat={chatBody}
       code={code}
       setCode={setCode}
-      onBack={() => navigate("/dashboard")}
+      onBack={() => navigate("/projects")}
       onDeploy={handleDeploy}
       deployed={website.deployed}
       deploying={deploying}

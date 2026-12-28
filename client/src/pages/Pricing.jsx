@@ -82,7 +82,7 @@ const Pricing = () => {
       return;
     }
     if (plankey == "free") {
-      navigate("/dashboard");
+      navigate("/projects");
       return;
     }
     setLoading(plankey);
@@ -200,10 +200,10 @@ const Pricing = () => {
           </div>
           <button
             type="button"
-            onClick={() => navigate(userData ? "/dashboard" : "/")}
+            onClick={() => navigate(userData ? "/projects" : "/")}
             className="btn-inset-dark px-5 py-2.5 text-[14px] shrink-0 self-start sm:self-center cursor-pointer"
           >
-            {userData ? "Open Dashboard" : "Start Building"}
+            {userData ? "Open Projects" : "Start Building"}
           </button>
         </div>
 

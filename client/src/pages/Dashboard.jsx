@@ -69,7 +69,7 @@ const Dashboard = () => {
               <ArrowLeft size={16} />
             </button>
             <span className="text-[16px] font-semibold text-obsidian">
-              Dashboard
+              Projects
             </span>
           </div>
 

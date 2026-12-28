@@ -145,10 +145,10 @@ const Generate = () => {
 
           <button
             type="button"
-            onClick={() => navigate("/dashboard")}
+            onClick={() => navigate("/projects")}
             className="generate-dashboard"
           >
-            Dashboard
+            Projects
           </button>
         </div>
       </header>

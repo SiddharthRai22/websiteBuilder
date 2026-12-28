@@ -137,10 +137,10 @@ const Home = () => {
               {userData && (
                 <button
                   type="button"
-                  onClick={() => navigate("/dashboard")}
+                  onClick={() => navigate("/projects")}
                   className="text-[16px] font-normal text-obsidian hover:opacity-70 transition-opacity cursor-pointer"
                 >
-                  Dashboard
+                  Projects
                 </button>
               )}
             </nav>
@@ -217,11 +217,11 @@ const Home = () => {
                         type="button"
                         onClick={() => {
                           setOpenProfile(false);
-                          navigate("/dashboard");
+                          navigate("/projects");
                         }}
                         className="w-full px-4 py-2.5 text-left text-[14px] text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
                       >
-                        Dashboard
+                        Projects
                       </button>
                       <button
                         type="button"
@@ -284,11 +284,11 @@ const Home = () => {
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        navigate("/dashboard");
+                        navigate("/projects");
                       }}
                       className="text-left py-2 text-[16px] text-obsidian cursor-pointer"
                     >
-                      Dashboard
+                      Projects
                     </button>
                     <div className="flex items-center justify-between py-2 text-[14px] text-[#666666] border-t border-[#eaebee]">
                       <span>Available Credits</span>
@@ -379,17 +379,6 @@ const Home = () => {
             </div>
           </motion.form>
 
-          {userData && (
-            <div className="mt-8 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard")}
-                className="btn-ghost-warm px-4 py-2 text-[14px] font-normal cursor-pointer"
-              >
-                Open Dashboard
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
@@ -464,7 +453,7 @@ const Home = () => {
             </div>
             <button
               type="button"
-              onClick={() => navigate("/dashboard")}
+              onClick={() => navigate("/projects")}
               className="text-[16px] font-normal text-obsidian underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer self-start sm:self-auto"
             >
               View all projects
@@ -543,11 +532,11 @@ const Home = () => {
               <button
                 type="button"
                 onClick={() =>
-                  userData ? navigate("/dashboard") : openAuth()
+                  userData ? navigate("/projects") : openAuth()
                 }
                 className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
               >
-                Dashboard
+                Projects
               </button>
               <button
                 type="button"
