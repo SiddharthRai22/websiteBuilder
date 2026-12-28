@@ -169,8 +169,9 @@ const Projects = () => {
                   </div>
                   <button
                     type="button"
-                    className={`projects-card-action ${website.deployed ? "is-share" : "is-deploy"}`}
+                    className={`projects-card-action ${website.deployed ? "is-share" : "is-deploy"}${deploying ? " is-deploying" : ""}`}
                     disabled={deploying}
+                    aria-busy={deploying}
                     onClick={(event) => {
                       event.stopPropagation();
                       if (website.deployed) handleCopy(website);

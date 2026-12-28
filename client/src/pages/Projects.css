@@ -172,6 +172,9 @@
   line-height: 1.35;
 }
 .projects-card-action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
   min-height: 36px;
   margin-top: 12px;
@@ -181,15 +184,49 @@
   gap: 8px;
   color: #fff;
   background: #121212;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 999px;
   font: inherit;
   font-size: 13px;
   font-weight: 550;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
-.projects-card-action:hover:not(:disabled) { background: #2b2b2b; }
+.projects-card-action > * { position: relative; z-index: 1; }
+.projects-card-action.is-deploy {
+  background: linear-gradient(110deg, #0b3fb8 0%, #0a6cff 42%, #5aa9ff 76%, #91c5ff 100%);
+  border-color: rgba(6, 73, 186, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 4px rgba(5, 44, 132, 0.2), 0 3px 8px rgba(10, 108, 255, 0.2);
+}
+.projects-card-action.is-deploy::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.3), transparent 48%);
+}
+.projects-card-action.is-deploy:hover:not(:disabled) {
+  background: linear-gradient(110deg, #08389f 0%, #075fe8 42%, #4d9cf5 76%, #84bbfa 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 5px 12px rgba(10, 108, 255, 0.28);
+  transform: translateY(-1px);
+}
+.projects-card-action.is-deploying::after {
+  position: absolute;
+  z-index: 0;
+  top: -40%;
+  bottom: -40%;
+  left: -45%;
+  width: 38%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(214, 233, 255, 0.66), transparent);
+  transform: skewX(-18deg);
+  animation: projects-deploy-sheen 1.1s ease-in-out infinite;
+}
+@keyframes projects-deploy-sheen {
+  to { left: 110%; }
+}
 .projects-card-action:disabled { opacity: .7; cursor: wait; }
 .projects-card-action.is-share {
   color: #25272b;
@@ -274,5 +311,5 @@
 @media (prefers-reduced-motion: reduce) {
   .projects-page *,
   .projects-page *::before,
-  .projects-page *::after { transition-duration: 0.01ms !important; }
+  .projects-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
