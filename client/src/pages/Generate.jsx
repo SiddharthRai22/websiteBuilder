@@ -146,7 +146,7 @@ const Generate = () => {
           <button
             type="button"
             onClick={() => navigate("/projects")}
-            className="generate-dashboard"
+            className="generate-projects"
           >
             Projects
           </button>

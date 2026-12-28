@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { serverUrl } from "../App";
 
-const Dashboard = () => {
+const Projects = () => {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const [websites, setWebsites] = useState(null);
@@ -95,7 +95,7 @@ const Dashboard = () => {
       </header>
 
       <main className="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="dashboard-heading mb-10 pb-8 border-b border-[#eaebee] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="projects-heading mb-10 pb-8 border-b border-[#eaebee] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-[14px] text-[#666666] mb-1">Welcome Back</p>
             <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-obsidian">
@@ -217,4 +217,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Projects;

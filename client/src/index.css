@@ -179,7 +179,7 @@
 .studio-message { border-radius: 12px; }
 .studio-composer { background: #fff; }
 .workspace-nav { background: rgba(250, 248, 253, .94); }
-.dashboard-heading h1 { font-weight: 700; letter-spacing: -.045em; }
+.projects-heading h1 { font-weight: 700; letter-spacing: -.045em; }
 .project-card, .feature-card {
   background: #fff;
   border: 1px solid #eaebee;

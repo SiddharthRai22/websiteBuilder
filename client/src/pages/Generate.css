@@ -52,7 +52,7 @@
 
 .generate-brand { display: flex; align-items: center; gap: 10px; }
 .generate-brand-name { font-size: 17px; font-weight: 650; letter-spacing: -.04em; }
-.generate-back, .generate-dashboard {
+.generate-back, .generate-projects {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,8 +61,8 @@
   border-radius: 10px;
 }
 .generate-back { width: 40px; height: 40px; }
-.generate-dashboard { min-height: 40px; padding: 0 12px; font-size: 14px; font-weight: 550; }
-.generate-back:hover, .generate-dashboard:hover { background: rgba(255, 255, 255, .32); }
+.generate-projects { min-height: 40px; padding: 0 12px; font-size: 14px; font-weight: 550; }
+.generate-back:hover, .generate-projects:hover { background: rgba(255, 255, 255, .32); }
 
 .generate-main {
   padding: clamp(48px, 12vh, 140px) 24px 48px;
