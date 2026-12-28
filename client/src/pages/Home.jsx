@@ -364,7 +364,7 @@ const Home = () => {
                 className="w-full bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none"
               />
 
-              <div className="mt-3 pt-3 border-t border-[#eaebee] flex items-center justify-between gap-3">
+              <div className="mt-3 flex items-center justify-end gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
