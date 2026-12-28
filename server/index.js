@@ -27,16 +27,7 @@ app.use("/api/user", userRouter);
 app.use("/api/website", websiteRouter);
 app.use("/api/billing", billingRouter);
 
-const startServer = async () => {
-  try {
-    await connectDb();
-    app.listen(port, () => {
-      console.log("server started");
-    });
-  } catch (error) {
-    console.error("server startup failed: database connection error:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+app.listen(port, () => {
+  console.log("server started");
+  connectDb();
+});
