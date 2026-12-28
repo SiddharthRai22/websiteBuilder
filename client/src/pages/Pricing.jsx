@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Check, ChevronDown, Coins, X } from "lucide-react";
+import React, { useId, useState } from "react";
+import { Check, Coins, UserRound, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
@@ -15,20 +15,26 @@ const plans = [
   { key: "enterprise", name: "Enterprise", credits: 1000, description: "Advanced features for teams, agencies, and power users.",
     features: ["Unlimited website iterations", "Highest priority generation", "Team collaboration tools", "Dedicated customer support", "Early access to new AI features"], button: "Contact Sales" },
 ];
-const faqs = [
-  ["What are credits?", "Credits are used each time you generate or update a website with AI."],
-  ["Can I start for free?", "Yes. The Free plan lets you try WebGen.ai."],
-  ["Monthly or Annual?", "Monthly is billed every month. Annual is billed once a year at a lower monthly price for paid plans."],
-  ["Can I change my plan later?", "Plan changes will be available when paid plans launch."],
-  ["Can I cancel anytime?", "Cancellation details will be shared when paid plans launch."],
-];
+function CardShape({ featured }) {
+  const pattern = useId().replace(/:/g, "");
+  const shape = "M 28 1 H 264 C 292 1 278 41 313 41 H 372 Q 399 41 399 68 V 652 Q 399 679 372 679 H 28 Q 1 679 1 652 V 28 Q 1 1 28 1 Z";
+  return <svg className="pricing-shape" viewBox="0 0 400 680" preserveAspectRatio="none" aria-hidden="true">
+    {featured && <>
+      <defs><pattern id={pattern} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="12" height="12" fill="#ffd334" /><rect width="5" height="12" fill="#efb91c" />
+      </pattern></defs>
+      <rect width="400" height="680" rx="28" fill={`url(#${pattern})`} />
+    </>}
+    <path d={shape} className="pricing-shape-fill" vectorEffect="non-scaling-stroke" />
+  </svg>;
+}
 
 export default function Pricing() {
   const navigate = useNavigate();
   const { userData } = useSelector((state) => state.user);
   const [annual, setAnnual] = useState(false);
   const [loading, setLoading] = useState(null);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [profileOpen, setProfileOpen] = useState(false);
   const handleBuy = async (plankey) => {
     if (!userData) { navigate("/"); return; }
     if (plankey === "free") { navigate("/projects"); return; }
@@ -49,7 +55,13 @@ export default function Pricing() {
           <button onClick={() => navigate("/")}>Home</button>
           <button onClick={() => navigate("/projects")}>Projects</button>
         </div>
-        <div className="pricing-profile">{userData?.name || "Guest"}</div>
+        <div className="pricing-profile-wrap">
+          <button className="pricing-profile" aria-label="Open profile menu" aria-expanded={profileOpen} onClick={() => setProfileOpen(!profileOpen)}><UserRound size={20} /></button>
+          {profileOpen && <div className="pricing-profile-menu">
+            <span>{userData?.name || "Guest"}</span>
+            <button onClick={() => navigate("/projects")}>Projects</button>
+          </div>}
+        </div>
       </nav>
       <main className="pricing-content">
         <div className="pricing-heading">
@@ -64,8 +76,9 @@ export default function Pricing() {
             const active = (userData?.plan || "free") === plan.key;
             const price = (annual ? [0, 15, 29] : [0, 19, 37])[index];
             return <article key={plan.key} className={`pricing-card ${plan.key}`}>
+              <CardShape featured={index === 1} />
               <div className="pricing-card-inner">
-                <div className="pricing-tab">{index === 0 ? (active ? "Active ●" : "") : index === 1 ? `Save ${annual ? 21 : 27}%` : "Popular ●"}</div>
+                <div className="pricing-tab">{index === 0 ? (active ? "Active" : "") : index === 1 ? `Save ${annual ? 21 : 27}%` : "Popular"}{(index !== 0 || active) && <i />}</div>
                 <h2>{plan.name}</h2>
                 <div className="pricing-price">
                   {index === 1 && <s>${annual ? 19 : 26}</s>}
@@ -90,15 +103,6 @@ export default function Pricing() {
             </article>;
           })}
         </div>
-        <section className="pricing-faq">
-          <h2>Frequently asked questions</h2>
-          {faqs.map(([q, a], i) => <div key={q} className="pricing-faq-item">
-            <button aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-              {q}<ChevronDown size={18} className={openFaq === i ? "rotated" : ""} />
-            </button>
-            {openFaq === i && <p>{a}</p>}
-          </div>)}
-        </section>
       </main>
     </div>
   );

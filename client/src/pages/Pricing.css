@@ -53,3 +53,44 @@
   .pricing-heading h1 { position: static; }
   .pricing-cards { grid-template-columns: 1fr; gap: 16px; }
 }
+
+.pricing-nav, .pricing-content { max-width: 1200px; padding-inline: 0; width: calc(100% - 48px); }
+.pricing-nav { min-height: 64px; }
+.pricing-profile-wrap { position: relative; }
+.pricing-profile { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.pricing-profile-menu { position: absolute; z-index: 5; right: 0; top: 50px; background: white; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px #0002; display: grid; gap: 8px; min-width: 130px; }
+.pricing-heading { margin: 16px 0 24px; }
+.pricing-heading h1 { font-size: 42px; }
+.pricing-cards { gap: 14px; }
+.pricing-card, .pricing-card.pro, .pricing-card.enterprise {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.pricing-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.pricing-shape-fill { fill: #fffaf0; stroke: #cbc9c0; stroke-width: 1; }
+.free .pricing-shape-fill { fill: #fff8e2; }
+.pro .pricing-shape-fill { fill: #252525; stroke: #f7c727; stroke-width: 4; }
+.pricing-card-inner, .pro .pricing-card-inner { background: transparent; border-radius: 0; padding: 42px 24px 24px; }
+.pricing-tab { top: 5px; right: 12px; padding: 0; display: flex; align-items: center; gap: 6px; border-radius: 0; font-size: 13px; }
+.pro .pricing-tab { background: transparent; color: #211c0b; }
+.pricing-tab i { width: 9px; height: 9px; border-radius: 50%; background: #eebd19; }
+.pro .pricing-tab i { background: #161616; }
+.enterprise .pricing-tab i { background: #72be10; }
+.pricing-card h2 { font-size: 22px; margin-bottom: 12px; }
+.pricing-price strong, .pricing-price s { font-size: 48px; }
+.pricing-description { font-size: 14px; margin: 12px 0 8px; min-height: 0; }
+.pricing-credits { margin-bottom: 10px; }
+.pricing-card ul { padding-top: 14px; }
+.pricing-card li { font-size: 13px; margin-bottom: 12px; gap: 8px; line-height: 1.3; }
+.pricing-check { width: 19px; height: 19px; }
+.pricing-action { height: 44px; margin-top: 8px; padding: 0 22px; }
+.pricing-content { padding-bottom: 24px; }
+@media (max-width: 767px) {
+  .pricing-nav, .pricing-content { width: calc(100% - 32px); }
+  .pricing-heading h1 { position: static; font-size: 34px; }
+  .pricing-card-inner, .pro .pricing-card-inner { padding: 42px 24px 24px; }
+}
