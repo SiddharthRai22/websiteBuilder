@@ -181,15 +181,15 @@
   gap: 8px;
   color: #fff;
   background: #121212;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 999px;
   font: inherit;
   font-size: 13px;
   font-weight: 550;
   cursor: pointer;
-  transition: background 150ms ease;
+  transition: background-color 150ms ease;
 }
-.projects-card-action.is-deploy:hover:not(:disabled) { background: #2b2b2b; }
+.projects-card-action:hover:not(:disabled) { background: #2b2b2b; }
 .projects-card-action:disabled { opacity: .7; cursor: wait; }
 .projects-card-action.is-share {
   color: #25272b;
@@ -274,5 +274,5 @@
 @media (prefers-reduced-motion: reduce) {
   .projects-page *,
   .projects-page *::before,
-  .projects-page *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .projects-page *::after { transition-duration: 0.01ms !important; }
 }

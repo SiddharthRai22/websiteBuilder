@@ -53,7 +53,7 @@ const Projects = () => {
       setWebsites((prev) => prev.map((website) => website._id === id
         ? { ...website, deployed: true, deployUrl: result.data.url }
         : website));
-      if (result.data.url) window.open(result.data.url, "_blank", "noopener,noreferrer");
+      window.open(result.data.url, "_blank", "noopener,noreferrer");
     } catch (requestError) {
       setActionError(requestError.response?.data?.message || "Could not deploy this project");
     } finally {
@@ -171,7 +171,6 @@ const Projects = () => {
                     type="button"
                     className={`projects-card-action ${website.deployed ? "is-share" : "is-deploy"}`}
                     disabled={deploying}
-                    aria-busy={deploying}
                     onClick={(event) => {
                       event.stopPropagation();
                       if (website.deployed) handleCopy(website);
@@ -179,7 +178,7 @@ const Projects = () => {
                     }}
                     onKeyDown={(event) => event.stopPropagation()}
                   >
-                    {deploying ? null : copied ? <Check size={15} /> : website.deployed ? <Share2 size={15} /> : <Rocket size={15} />}
+                    {copied ? <Check size={15} /> : website.deployed ? <Share2 size={15} /> : <Rocket size={15} />}
                     <span>{deploying ? "Deploying…" : copied ? "Link copied" : website.deployed ? "Share Link" : "Deploy"}</span>
                   </button>
                 </article>
