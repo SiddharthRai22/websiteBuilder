@@ -1,0 +1,55 @@
+.pricing-page {
+  min-height: 100dvh;
+  color: #202124;
+  font-family: Figtree, "Segoe UI", sans-serif;
+  background: radial-gradient(ellipse at 20% 30%, #f8e7d9, transparent 48%),
+    radial-gradient(ellipse at 95% 35%, #f9edb8, transparent 55%), #f4f3ee;
+}
+.pricing-nav, .pricing-content { max-width: 1400px; margin: auto; padding-inline: clamp(20px, 5vw, 72px); }
+.pricing-nav { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pricing-nav button, .pricing-toggle button, .pricing-action, .pricing-faq button { cursor: pointer; }
+.pricing-brand, .pricing-menu, .pricing-credits { display: flex; align-items: center; gap: 9px; }
+.pricing-brand { font-size: 21px; font-weight: 700; }
+.pricing-menu, .pricing-toggle, .pricing-profile { background: #ffffffa8; border-radius: 999px; padding: 4px; }
+.pricing-menu button, .pricing-toggle button, .pricing-profile { padding: 9px 18px; font-size: 14px; border-radius: 999px; }
+.pricing-heading { display: flex; align-items: center; justify-content: center; position: relative; margin: 26px 0 30px; }
+.pricing-heading h1 { position: absolute; left: 0; font-size: clamp(30px, 3.5vw, 48px); font-weight: 500; letter-spacing: -.04em; }
+.pricing-toggle { display: flex; }
+.pricing-toggle button[aria-pressed="true"] { background: #242424; color: white; }
+.pricing-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pricing-card { border: 1px solid #cbc9c0; border-radius: 26px; background: #ffffff66; padding: 3px; min-width: 0; }
+.pricing-card.pro { border: 0; padding: 5px; background: repeating-linear-gradient(135deg, #ffd134 0 6px, #f4b915 6px 10px); }
+.pricing-card.enterprise { border-color: #fff8e8; background: #fffaf0; }
+.pricing-card-inner { height: 100%; display: flex; flex-direction: column; position: relative; border-radius: 22px; padding: 38px clamp(18px, 2.5vw, 36px) 24px; }
+.pro .pricing-card-inner { background: #252525; color: #fff; }
+.pricing-tab { position: absolute; top: 0; right: 0; padding: 5px 12px; font-size: 12px; border-radius: 0 20px 0 16px; }
+.pro .pricing-tab { color: #241d08; background: #ffd134; }
+.enterprise .pricing-tab { color: #457c16; }
+.pricing-card h2 { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 16px; }
+.pricing-price { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pricing-price strong, .pricing-price s { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; font-weight: 500; }
+.pricing-price s { opacity: .5; }
+.pro .pricing-price { color: #ffd134; }
+.pricing-price span, .pricing-price small { font-size: 14px; display: block; }
+.pricing-description { text-align: center; font-size: 14px; line-height: 1.5; margin: 18px 0 10px; min-height: 44px; }
+.pricing-credits { justify-content: center; font-size: 13px; margin-bottom: 14px; }
+.pricing-card ul { border-top: 1px dashed #a9a69b; padding-top: 20px; flex: 1; }
+.pricing-card li { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 12px; }
+.pricing-check { display: grid; place-items: center; background: #87cc20; color: #182600; border-radius: 50%; width: 21px; height: 21px; flex: none; }
+.pricing-card li.excluded { opacity: .55; }
+.pricing-card li svg { flex: none; }
+.pricing-action { align-self: center; margin-top: 18px; border-radius: 999px; padding: 11px 22px; background: white; color: #202124; border: 1px solid #dedbd3; font-weight: 600; }
+.pricing-faq { max-width: 850px; margin: 48px auto 0; padding: 24px; border-radius: 24px; background: #ffffff75; }
+.pricing-faq h2 { font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+.pricing-faq-item { border-top: 1px solid #dedbd3; padding: 14px 0; }
+.pricing-faq button { display: flex; width: 100%; justify-content: space-between; text-align: left; }
+.pricing-faq p { color: #62615e; padding-top: 8px; font-size: 14px; }
+.pricing-faq .rotated { transform: rotate(180deg); }
+.pricing-content { padding-bottom: 60px; }
+@media (max-width: 767px) {
+  .pricing-nav { flex-wrap: wrap; padding-block: 12px; }
+  .pricing-profile { max-width: 42%; overflow: hidden; text-overflow: ellipsis; }
+  .pricing-heading { flex-direction: column; gap: 16px; }
+  .pricing-heading h1 { position: static; }
+  .pricing-cards { grid-template-columns: 1fr; gap: 16px; }
+}

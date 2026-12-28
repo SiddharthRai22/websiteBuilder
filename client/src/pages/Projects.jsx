@@ -88,7 +88,7 @@ const Projects = () => {
               onClick={() => navigate("/generate")}
             >
               <Plus size={15} />
-              <span>New Website</span>
+              <span>New project</span>
             </button>
           </div>
         </div>

@@ -1,258 +1,105 @@
-import { ArrowLeft, Coins, Check, ChevronDown } from "lucide-react";
 import React, { useState } from "react";
+import { Check, ChevronDown, Coins, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
+import BrandMark from "../components/BrandMark";
+import "./Pricing.css";
 
 const plans = [
-  {
-    key: "free",
-    name: "Free",
-    price: "₹0",
-    credits: 100,
-    description:
-      "Perfect for exploring WebGen.ai and building your first AI websites.",
-    features: [
-      "Generate AI-powered websites",
-      "Responsive HTML & CSS output",
-      "Basic animations and interactions",
-    ],
-    popular: false,
-    button: "Get Started",
-  },
-  {
-    key: "pro",
-    name: "Pro",
-    price: "₹499",
-    credits: 500,
-    description:
-      "Best for creators and freelancers who build websites regularly.",
-    features: [
-      "Everything in Free",
-      "Faster AI website generation",
-      "Edit and regenerate websites",
-    ],
-    popular: true,
-    button: "Upgrade to Pro",
-  },
-  {
-    key: "enterprise",
-    name: "Enterprise",
-    price: "₹1499",
-    credits: 1000,
-    description: "Advanced features for teams, agencies, and power users.",
-    features: [
-      "Unlimited website iterations",
-      "Highest priority generation",
-      "Team collaboration tools",
-      "Dedicated customer support",
-      "Early access to new AI features",
-    ],
-    popular: false,
-    button: "Contact Sales",
-  },
+  { key: "free", name: "Free", credits: 100, description: "Perfect for exploring WebGen.ai and building your first AI websites.",
+    features: ["Generate AI-powered websites", "Responsive HTML & CSS output", "Basic animations and interactions"], button: "Get Started" },
+  { key: "pro", name: "Pro", credits: 500, description: "Best for creators and freelancers who build websites regularly.",
+    features: ["Faster AI website generation", "Edit and regenerate websites"], button: "Upgrade to Pro" },
+  { key: "enterprise", name: "Enterprise", credits: 1000, description: "Advanced features for teams, agencies, and power users.",
+    features: ["Unlimited website iterations", "Highest priority generation", "Team collaboration tools", "Dedicated customer support", "Early access to new AI features"], button: "Contact Sales" },
+];
+const faqs = [
+  ["What are credits?", "Credits are used each time you generate or update a website with AI."],
+  ["Can I start for free?", "Yes. The Free plan lets you try WebGen.ai."],
+  ["Monthly or Annual?", "Monthly is billed every month. Annual is billed once a year at a lower monthly price for paid plans."],
+  ["Can I change my plan later?", "Plan changes will be available when paid plans launch."],
+  ["Can I cancel anytime?", "Cancellation details will be shared when paid plans launch."],
 ];
 
-const FAQS = [
-  {
-    q: "How do credits work?",
-    a: "Each website generation or major AI update uses credits from your balance. Credits are purchased once and never expire.",
-  },
-  {
-    q: "Can I edit and deploy websites built on the Free plan?",
-    a: "Yes. Every generated website can be previewed, edited in the code & chat studio, and deployed with a shareable live link.",
-  },
-  {
-    q: "Is this a recurring subscription?",
-    a: "No. All credit packs are one-time purchases—top up only when you need more credits.",
-  },
-];
-
-const Pricing = () => {
+export default function Pricing() {
   const navigate = useNavigate();
   const { userData } = useSelector((state) => state.user);
+  const [annual, setAnnual] = useState(false);
   const [loading, setLoading] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
-
   const handleBuy = async (plankey) => {
-    if (!userData) {
-      navigate("/");
-      return;
-    }
-    if (plankey == "free") {
-      navigate("/projects");
-      return;
-    }
+    if (!userData) { navigate("/"); return; }
+    if (plankey === "free") { navigate("/projects"); return; }
     setLoading(plankey);
     try {
-      const result = await axios.post(
-        `${serverUrl}/api/billing`,
-        { planType: plankey },
-        { withCredentials: true },
-      );
+      const result = await axios.post(`${serverUrl}/api/billing`, { planType: plankey }, { withCredentials: true });
       window.location.href = result.data.sessionUrl;
     } catch (error) {
       console.log(error);
       setLoading(null);
     }
   };
-
   return (
-    <div className="min-h-screen bg-[#faf8fd] text-obsidian">
-      <div className="hero-warm-wash px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-16">
-        <div className="max-w-[1200px] mx-auto">
-          <button
-            type="button"
-            className="mb-10 inline-flex items-center gap-2 text-[14px] text-[#666666] hover:text-obsidian transition-colors cursor-pointer"
-            onClick={() => navigate("/")}
-          >
-            <ArrowLeft size={16} />
-            <span>Back to Home</span>
-          </button>
-
-          <div className="max-w-[680px] mx-auto text-center">
-            <div className="hero-eyebrow">Credit packs</div>
-            <h1 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-obsidian mb-4">
-              Simple, transparent pricing
-            </h1>
-            <p className="text-[16px] sm:text-[18px] leading-[1.38] text-[#666666]">
-              Buy credits once, build websites anytime with AI.
-            </p>
+    <div className="pricing-page">
+      <nav className="pricing-nav">
+        <button className="pricing-brand" onClick={() => navigate("/")}><BrandMark size={28} /> WebGen.ai</button>
+        <div className="pricing-menu">
+          <button onClick={() => navigate("/")}>Home</button>
+          <button onClick={() => navigate("/projects")}>Projects</button>
+        </div>
+        <div className="pricing-profile">{userData?.name || "Guest"}</div>
+      </nav>
+      <main className="pricing-content">
+        <div className="pricing-heading">
+          <h1>Pricing</h1>
+          <div className="pricing-toggle" aria-label="Billing period">
+            <button aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
+            <button aria-pressed={annual} onClick={() => setAnnual(true)}>Annual</button>
           </div>
         </div>
-      </div>
-
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-20">
-        {/* Plan Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {plans.map((p) => (
-            <div
-              key={p.key}
-              className={`plan-card relative p-7 sm:p-8 flex flex-col transition-colors ${
-                p.popular
-                  ? "plan-card-featured"
-                  : "hover:border-fog"
-              }`}
-            >
-              {p.popular && (
-                <span className="absolute top-6 right-6 px-3 py-1 text-[12px] rounded-full bg-carbon text-[#ffffff]">
-                  Most Popular
-                </span>
-              )}
-
-              <h2 className="text-[20px] font-normal leading-[1.25] text-obsidian mb-2">
-                {p.name}
-              </h2>
-              <p className="text-[14px] text-[#666666] leading-[1.5] mb-6 min-h-[42px]">
-                {p.description}
-              </p>
-
-              <div className="flex items-baseline gap-1.5 mb-4">
-                <span className="text-[36px] sm:text-[42px] font-semibold leading-none tracking-[-0.9px] text-obsidian">
-                  {p.price}
-                </span>
-                <span className="text-[14px] text-[#666666]">/one-time</span>
-              </div>
-
-              <div className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-[8px] bg-bone border border-[#eaebee] w-fit text-[13px] text-obsidian">
-                <Coins size={14} className="text-[#666666]" />
-                <span>{p.credits} Credits</span>
-              </div>
-
-              <ul className="space-y-3 mb-9 flex-1">
-                {p.features.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-start gap-2.5 text-[14px] text-[rgba(0,0,0,0.82)]"
-                  >
-                    <Check size={16} className="text-obsidian mt-0.5 shrink-0" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleBuy(p.key)}
-                className={`w-full py-2.5 px-4 text-[14px] font-normal cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                  p.popular ? "btn-inset-dark" : "btn-ghost-warm"
-                }`}
-              >
-                {loading === p.key ? "Redirecting..." : p.button}
-              </button>
-            </div>
-          ))}
-        </div>
-
-        {/* One-time purchase container */}
-        <div className="mt-8 rounded-[8px] bg-[#ffffff] border border-[#eaebee] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <h3 className="text-[20px] font-normal text-obsidian mb-1">
-              Pay once, build at your own pace
-            </h3>
-            <p className="text-[14px] text-[#666666] leading-[1.5]">
-              No recurring subscriptions. Credits remain in your account until
-              you use them to generate or update a site.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate(userData ? "/projects" : "/")}
-            className="btn-inset-dark px-5 py-2.5 text-[14px] shrink-0 self-start sm:self-center cursor-pointer"
-          >
-            {userData ? "Open Projects" : "Start Building"}
-          </button>
-        </div>
-
-        {/* FAQ Block */}
-        <div className="mt-10 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] p-7 sm:p-8">
-          <h3 className="text-[28px] sm:text-[32px] font-semibold leading-[1.1] tracking-[-0.8px] text-obsidian mb-6">
-            Frequently asked questions
-          </h3>
-          <div className="divide-y divide-[#eaebee]">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="py-4 first:pt-0 last:pb-0">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left text-[16px] font-normal text-obsidian cursor-pointer"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      size={16}
-                      className={`text-[#666666] transition-transform duration-200 shrink-0 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pt-2.5 text-[14px] text-[#666666] leading-[1.5]">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+        <div className="pricing-cards">
+          {plans.map((plan, index) => {
+            const active = (userData?.plan || "free") === plan.key;
+            const price = (annual ? [0, 15, 29] : [0, 19, 37])[index];
+            return <article key={plan.key} className={`pricing-card ${plan.key}`}>
+              <div className="pricing-card-inner">
+                <div className="pricing-tab">{index === 0 ? (active ? "Active ●" : "") : index === 1 ? `Save ${annual ? 21 : 27}%` : "Popular ●"}</div>
+                <h2>{plan.name}</h2>
+                <div className="pricing-price">
+                  {index === 1 && <s>${annual ? 19 : 26}</s>}
+                  <strong>${price}</strong><span>/ month
+                    {annual && index > 0 && <small>${index === 1 ? 180 : 348} billed yearly</small>}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+                <p className="pricing-description">{plan.description}</p>
+                <div className="pricing-credits"><Coins size={15} /> {plan.credits} Credits</div>
+                <ul>
+                  {plans.flatMap((p, group) => p.features.map((feature) => ({ feature, included: group <= index }))).map(({ feature, included }) =>
+                    <li key={feature} className={included ? "" : "excluded"}>
+                      {included ? <span className="pricing-check"><Check size={13} /></span> : <X size={17} />}
+                      {feature}
+                    </li>
+                  )}
+                </ul>
+                <button className="pricing-action" disabled={Boolean(loading)} onClick={() => handleBuy(plan.key)}>
+                  {loading === plan.key ? "Redirecting..." : plan.button}
+                </button>
+              </div>
+            </article>;
+          })}
         </div>
-      </div>
+        <section className="pricing-faq">
+          <h2>Frequently asked questions</h2>
+          {faqs.map(([q, a], i) => <div key={q} className="pricing-faq-item">
+            <button aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+              {q}<ChevronDown size={18} className={openFaq === i ? "rotated" : ""} />
+            </button>
+            {openFaq === i && <p>{a}</p>}
+          </div>)}
+        </section>
+      </main>
     </div>
   );
-};
-
-export default Pricing;
+}
