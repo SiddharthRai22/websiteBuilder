@@ -247,7 +247,7 @@
   .projects-top-actions { gap: 7px; }
   .projects-credits,
   .projects-new-button { min-height: 38px; gap: 6px; font-size: 12px; }
-  .projects-credits { padding: 0 9px; border-radius: 12px; }
+  .projects-credits { padding: 0 9px; border-radius: 999px; }
   .projects-credits svg { width: 14px; height: 14px; }
   .projects-new-button { padding: 0 12px; }
   .projects-new-button svg { width: 15px; height: 15px; }
