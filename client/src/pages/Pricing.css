@@ -57,7 +57,6 @@
 .pricing-nav, .pricing-content { max-width: 1200px; padding-inline: 0; width: calc(100% - 48px); }
 .pricing-nav { min-height: 64px; }
 .pricing-profile-wrap { position: relative; }
-.pricing-mobile-menu { display: none; }
 .pricing-profile { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
 .pricing-profile-menu { position: absolute; z-index: 5; right: 0; top: 50px; background: white; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px #0002; display: grid; gap: 8px; min-width: 130px; }
 .pricing-heading { margin: 16px 0 24px; }
@@ -92,16 +91,6 @@
 .pricing-action { height: 44px; margin-top: 8px; padding: 0 22px; }
 .pricing-content { padding-bottom: 24px; }
 @media (max-width: 767px) {
-  .pricing-nav { flex-wrap: nowrap; }
-  .pricing-nav .pricing-menu, .pricing-profile-wrap { display: none; }
-  .pricing-mobile-menu { display: block; position: relative; }
-  .pricing-menu-trigger { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #d6d4cf; border-radius: 50%; background: #faf9f6; box-shadow: 0 2px 5px #00000012; }
-  .pricing-mobile-panel { position: absolute; right: 0; top: 52px; width: min(290px, calc(100vw - 32px)); padding: 14px; background: white; border-radius: 18px; box-shadow: 0 8px 24px #0002; z-index: 10; }
-  .pricing-mobile-panel > button { display: block; width: 100%; text-align: left; padding: 10px; }
-  .pricing-mobile-profile { border-top: 1px solid #e5e5e5; margin-top: 6px; padding: 14px 4px 2px; display: flex; align-items: center; gap: 12px; }
-  .pricing-user-icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; background: #f3f2ef; border-radius: 50%; }
-  .pricing-mobile-profile > div { display: grid; gap: 2px; min-width: 0; }
-  .pricing-mobile-profile > div span { color: #737373; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pricing-nav, .pricing-content { width: calc(100% - 32px); }
   .pricing-heading h1 { position: static; font-size: 34px; }
   .pricing-card-inner, .pro .pricing-card-inner { padding: 42px 24px 24px; }
