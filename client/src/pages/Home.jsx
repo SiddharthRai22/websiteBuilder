@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import LoginModal from "../components/LoginModal";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import {
   ArrowUp,
   Coins,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
-import { setUserData } from "../redux/userSlice";
+import useLogout from "../hooks/useLogout";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import PromptTextarea from "../components/PromptTextarea";
@@ -62,7 +62,10 @@ const Home = () => {
     document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [mobileMenuOpen]);
-  const dispatch = useDispatch();
+  const handleLogOut = useLogout(() => {
+    setOpenProfile(false);
+    setMobileMenuOpen(false);
+  });
   const navigate = useNavigate();
 
   const openAuth = () => {
@@ -79,16 +82,6 @@ const Home = () => {
     });
   }, []);
 
-  const handleLogOut = async () => {
-    try {
-      await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
-      dispatch(setUserData(null));
-      setOpenProfile(false);
-      setMobileMenuOpen(false);
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   useEffect(() => {
     if (!userData) return;

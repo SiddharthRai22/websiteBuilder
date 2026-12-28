@@ -3,7 +3,7 @@ import React from 'react'
 import { useEffect } from 'react'
 import { serverUrl } from "../App"
 import { useDispatch } from "react-redux"
-import { setUserData } from "../redux/userSlice"
+import { setUserData, setUserLoading } from "../redux/userSlice"
 
 const useGetCurrentUser = () => {
   const dispatch = useDispatch()
@@ -14,6 +14,8 @@ const useGetCurrentUser = () => {
             dispatch(setUserData(result.data))
         } catch (error) {
             console.log(error)
+        } finally {
+            dispatch(setUserLoading(false))
         }
     }
     getCurrentUser()

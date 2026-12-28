@@ -57,6 +57,8 @@
 .pricing-nav, .pricing-content { max-width: 1200px; padding-inline: 0; width: calc(100% - 48px); }
 .pricing-nav { min-height: 64px; }
 .pricing-profile-wrap { position: relative; }
+.pricing-menu-trigger, .pricing-full-menu { display: none; }
+.pricing-start { margin-left: auto; background: #171717; color: white; border-radius: 999px; padding: 11px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 5px #0002; }
 .pricing-profile { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
 .pricing-profile-menu { position: absolute; z-index: 5; right: 0; top: 50px; background: white; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px #0002; display: grid; gap: 8px; min-width: 130px; }
 .pricing-heading { margin: 16px 0 24px; }
@@ -91,6 +93,16 @@
 .pricing-action { height: 44px; margin-top: 8px; padding: 0 22px; }
 .pricing-content { padding-bottom: 24px; }
 @media (max-width: 767px) {
+  .pricing-nav { flex-wrap: nowrap; padding-block: 0; position: relative; z-index: 20; }
+  .pricing-nav .pricing-menu, .pricing-profile-wrap { display: none; }
+  .pricing-nav .pricing-menu-trigger { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d6d4cf; border-radius: 50%; background: #faf9f6; box-shadow: 0 2px 5px #0002; }
+  .pricing-menu-lines { width: 20px; height: 12px; border-block: 2px solid currentColor; }
+  .pricing-full-menu { position: fixed; inset: 64px 0 0; display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding: 28px 24px max(24px, env(safe-area-inset-bottom)); background: #f7f6f3; overflow-y: auto; }
+  .pricing-full-menu > button { text-align: left; font-size: 22px; font-weight: 600; padding: 6px 0; }
+  .pricing-menu-person { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .pricing-menu-person > span { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e9e7e2; }
+  .pricing-menu-person > div { min-width: 0; display: grid; gap: 2px; }
+  .pricing-menu-person small { color: #737373; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pricing-nav, .pricing-content { width: calc(100% - 32px); }
   .pricing-heading h1 { position: static; font-size: 34px; }
   .pricing-card-inner, .pro .pricing-card-inner { padding: 42px 24px 24px; }

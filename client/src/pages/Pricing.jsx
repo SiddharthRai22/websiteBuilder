@@ -1,10 +1,12 @@
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, Coins, UserRound, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
 import BrandMark from "../components/BrandMark";
+import LoginModal from "../components/LoginModal";
+import useLogout from "../hooks/useLogout";
 import "./Pricing.css";
 
 const plans = [
@@ -31,10 +33,27 @@ function CardShape({ featured }) {
 
 export default function Pricing() {
   const navigate = useNavigate();
-  const { userData } = useSelector((state) => state.user);
+  const { userData, userLoading } = useSelector((state) => state.user);
   const [annual, setAnnual] = useState(false);
   const [loading, setLoading] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const menuButton = useRef(null);
+  const getStarted = useRef(null);
+  const logout = useLogout(() => { setMenuOpen(false); setProfileOpen(false); });
+  useEffect(() => { if (userData) setLoginOpen(false); }, [userData]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const close = (e) => { if (e.key === "Escape") { setMenuOpen(false); menuButton.current?.focus(); } };
+    const resize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    window.addEventListener("resize", resize);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); window.removeEventListener("resize", resize); };
+  }, [menuOpen]);
+  const go = (path) => { setMenuOpen(false); setProfileOpen(false); navigate(path); };
   const handleBuy = async (plankey) => {
     if (!userData) { navigate("/"); return; }
     if (plankey === "free") { navigate("/projects"); return; }
@@ -51,7 +70,7 @@ export default function Pricing() {
     <div className="pricing-page">
       <nav className="pricing-nav">
         <button className="pricing-brand" onClick={() => navigate("/")}><BrandMark size={28} /> WebGen.ai</button>
-        <div className="pricing-menu">
+        {!userLoading && userData && <><div className="pricing-menu">
           <button onClick={() => navigate("/")}>Home</button>
           <button onClick={() => navigate("/projects")}>Projects</button>
         </div>
@@ -60,10 +79,23 @@ export default function Pricing() {
           {profileOpen && <div className="pricing-profile-menu">
             <span>{userData?.name || "Guest"}</span>
             <button onClick={() => navigate("/projects")}>Projects</button>
+            <button onClick={logout}>Log Out</button>
           </div>}
-        </div>
+        </div></>}
+        {!userLoading && !userData && <button ref={getStarted} className="pricing-start" onClick={() => setLoginOpen(true)}>Get Started</button>}
+        {!userLoading && userData && <button ref={menuButton} className="pricing-menu-trigger"
+          aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <span className="pricing-menu-lines" aria-hidden="true" />}</button>}
+        {menuOpen && userData && <div className="pricing-full-menu">
+          <button onClick={() => go("/")}>Home</button>
+          <button onClick={() => go("/projects")}>Projects</button>
+          <div className="pricing-menu-person"><span><UserRound size={21} /></span>
+            <div><strong>{userData.name}</strong><small>{userData.email}</small></div>
+          </div>
+          <button onClick={logout}>Logout</button>
+        </div>}
       </nav>
-      <main className="pricing-content">
+      <main className="pricing-content" inert={menuOpen || loginOpen ? true : undefined}>
         <div className="pricing-heading">
           <h1>Pricing</h1>
           <div className="pricing-toggle" aria-label="Billing period">
@@ -73,7 +105,7 @@ export default function Pricing() {
         </div>
         <div className="pricing-cards">
           {plans.map((plan, index) => {
-            const active = (userData?.plan || "free") === plan.key;
+            const active = Boolean(userData) && (userData.plan || "free") === plan.key;
             const price = (annual ? [0, 15, 29] : [0, 19, 37])[index];
             return <article key={plan.key} className={`pricing-card ${plan.key}`}>
               <CardShape featured={index === 1} />
@@ -104,6 +136,7 @@ export default function Pricing() {
           })}
         </div>
       </main>
+      {loginOpen && <LoginModal open onClose={() => { setLoginOpen(false); requestAnimationFrame(() => getStarted.current?.focus()); }} />}
     </div>
   );
 }
