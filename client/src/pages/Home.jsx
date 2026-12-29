@@ -368,7 +368,7 @@ const Home = () => {
                     type="submit"
                     className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
                   >
-                    <span>Get Started</span>
+                    <span>{userData ? "Start Building" : "Get Started"}</span>
                     <ArrowUp size={15} />
                   </button>
                 </div>
