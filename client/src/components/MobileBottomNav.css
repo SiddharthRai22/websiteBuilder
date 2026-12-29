@@ -6,8 +6,8 @@
     z-index: 45;
     left: 50%;
     bottom: calc(24px + env(safe-area-inset-bottom));
-    width: min(355px, calc(100vw - 32px));
-    height: max(56px, 15.2vw);
+    width: min(320px, calc(100vw - 48px));
+    height: 58px;
     box-sizing: border-box;
     display: flex;
     align-items: center;

@@ -5,16 +5,16 @@ import "./MobileBottomNav.css";
 const HomeIcon = ({ selected }) => (
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
     <path
-      d="M3.5 11.4 11.15 4.8a2.8 2.8 0 0 1 3.7 0l7.65 6.6v9.1a2 2 0 0 1-2 2h-4.9v-5.9h-5.2v5.9H5.5a2 2 0 0 1-2-2z"
+      d="M3.2 12.1 11.55 4.4a2.1 2.1 0 0 1 2.9 0l8.35 7.7a1.65 1.65 0 0 1-2.24 2.42l-.76-.7v5.68a3 3 0 0 1-3 3h-7.6a3 3 0 0 1-3-3v-5.68l-.76.7A1.65 1.65 0 0 1 3.2 12.1Z"
       fill={selected ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth="2"
       strokeLinejoin="round"
     />
     <path
-      d="M9.2 15.2h7.6"
+      d="M8.3 18.2h9.4"
       stroke={selected ? "#fff" : "currentColor"}
-      strokeWidth="1.8"
+      strokeWidth="2.1"
       strokeLinecap="round"
     />
   </svg>
