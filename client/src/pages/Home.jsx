@@ -14,7 +14,7 @@ import {
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import PromptTextarea from "../components/PromptTextarea";
 import MobileBottomNav from "../components/MobileBottomNav";
@@ -84,13 +84,6 @@ const Home = () => {
     setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
-  const handleOpenPricing = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setOpenProfile(false);
-    setMobileProfileOpen(false);
-    navigate("/pricing");
-  };
   const handleProfileLogout = (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -228,6 +221,8 @@ const Home = () => {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
                       className="home-desktop-profile-menu"
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onClick={(event) => event.stopPropagation()}
                     >
                       <div className="home-mobile-profile-identity">
                         <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
@@ -237,10 +232,14 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="home-mobile-profile-actions">
-                        <button type="button" className="home-mobile-credits" onClick={handleOpenPricing}>
+                        <Link
+                          to="/pricing"
+                          onClick={() => setOpenProfile(false)}
+                          className="home-mobile-credits"
+                        >
                           <Coins size={17} />
                           <span>{userData.credits ?? 0} credits</span>
-                        </button>
+                        </Link>
                         <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
                           <LogOut size={16} />
                           <span>Logout</span>
@@ -281,6 +280,8 @@ const Home = () => {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
                       className="home-mobile-profile-menu"
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onClick={(event) => event.stopPropagation()}
                     >
                       <div className="home-mobile-profile-identity">
                         <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
@@ -290,10 +291,14 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="home-mobile-profile-actions">
-                        <button type="button" className="home-mobile-credits" onClick={handleOpenPricing}>
+                        <Link
+                          to="/pricing"
+                          onClick={() => setMobileProfileOpen(false)}
+                          className="home-mobile-credits"
+                        >
                           <Coins size={17} />
                           <span>{userData.credits ?? 0} credits</span>
-                        </button>
+                        </Link>
                         <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
                           <LogOut size={16} />
                           <span>Logout</span>

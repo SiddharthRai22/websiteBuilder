@@ -352,7 +352,7 @@
     line-height: 1; white-space: nowrap; box-shadow: 0 2px 5px rgba(17, 17, 17, 0.1); cursor: pointer;
   }
   .home-mobile-credits {
-    color: #111; background: #fff; border: 1px solid #111;
+    color: #111; background: #fff; border: 1px solid #111; text-decoration: none;
   }
   .home-mobile-credits svg { flex: none; }
   .home-mobile-logout {
@@ -414,7 +414,7 @@
     line-height: 1; white-space: nowrap; box-shadow: 0 2px 5px rgba(17, 17, 17, 0.1); cursor: pointer;
   }
   .home-desktop-profile-menu .home-mobile-credits {
-    color: #111; background: #fff; border: 1px solid #111;
+    color: #111; background: #fff; border: 1px solid #111; text-decoration: none;
   }
   .home-desktop-profile-menu .home-mobile-credits svg { flex: none; }
   .home-desktop-profile-menu .home-mobile-logout {
