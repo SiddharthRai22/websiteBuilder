@@ -1,18 +1,28 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../firebase";
 import axios from "axios";
 import { serverUrl } from "../App";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice";
 import { Link2, Sparkles, X } from "lucide-react";
 import "./LoginModal.css";
 
+const MotionDiv = motion.div;
+
 const LoginModal = ({ open, onClose }) => {
   const dispatch = useDispatch();
+  const userData = useSelector((state) => state.user.userData);
   const dialogRef = useRef(null);
+  const googleLoadingRef = useRef(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [loginReady, setLoginReady] = useState(false);
+
+  useEffect(() => {
+    if (open && loginReady && userData) onClose();
+  }, [open, loginReady, userData, onClose]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -38,7 +48,7 @@ const LoginModal = ({ open, onClose }) => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        if (!googleLoadingRef.current) onClose();
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
@@ -65,6 +75,9 @@ const LoginModal = ({ open, onClose }) => {
   }, [open, onClose]);
 
   const handleGoogleAuth = async () => {
+    if (googleLoadingRef.current) return;
+    googleLoadingRef.current = true;
+    setGoogleLoading(true);
     try {
       const result = await signInWithPopup(auth, provider);
       const { data } = await axios.post(
@@ -76,24 +89,28 @@ const LoginModal = ({ open, onClose }) => {
         },
         { withCredentials: true },
       );
+      if (!data?.email) throw new Error("Google login did not return user data.");
       dispatch(setUserData(data));
-      onClose();
+      setLoginReady(true);
     } catch (error) {
       console.log(error);
+      googleLoadingRef.current = false;
+      setLoginReady(false);
+      setGoogleLoading(false);
     }
   };
 
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <MotionDiv
           className="auth-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={() => { if (!googleLoadingRef.current) onClose(); }}
         >
-          <motion.div
+          <MotionDiv
             ref={dialogRef}
             className="auth-card"
             role="dialog"
@@ -106,7 +123,7 @@ const LoginModal = ({ open, onClose }) => {
             transition={{ duration: 0.22, ease: "easeOut" }}
             onClick={(event) => event.stopPropagation()}
           >
-            <button type="button" className="auth-close" aria-label="Close sign in" onClick={onClose}>
+            <button type="button" className="auth-close" aria-label="Close sign in" onClick={() => { if (!googleLoadingRef.current) onClose(); }} disabled={googleLoading}>
               <X size={19} />
             </button>
 
@@ -116,9 +133,11 @@ const LoginModal = ({ open, onClose }) => {
                 <h2 id="auth-title" className="auth-title">Log in</h2>
                 <p className="auth-subtitle">Welcome back to WebGen.ai.</p>
 
-                <button type="button" className="auth-google" onClick={handleGoogleAuth}>
-                  <img src="/images/Google_logo.svg.png" alt="" />
-                  Continue with Google
+                <button type="button" className="auth-google" onClick={handleGoogleAuth} disabled={googleLoading} aria-busy={googleLoading}>
+                  <span className="auth-google-icon" aria-hidden="true">
+                    {googleLoading ? <span className="auth-google-spinner" /> : <img src="/images/Google_logo.svg.png" alt="" />}
+                  </span>
+                  <span className="auth-google-label">Continue with Google</span>
                 </button>
 
                 <p className="auth-terms">
@@ -136,8 +155,8 @@ const LoginModal = ({ open, onClose }) => {
                 <small>WEBGEN STUDIO</small>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </MotionDiv>
+        </MotionDiv>
       )}
     </AnimatePresence>,
     document.body,
