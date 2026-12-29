@@ -14,7 +14,7 @@ import {
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import PromptTextarea from "../components/PromptTextarea";
 import MobileBottomNav from "../components/MobileBottomNav";
@@ -55,40 +55,19 @@ const Home = () => {
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
   const mobileProfileRef = useRef(null);
-  const desktopProfileRef = useRef(null);
-  useEffect(() => {
-    if (!openProfile) return;
-    const outside = (event) => {
-      if (!desktopProfileRef.current?.contains(event.target)) setOpenProfile(false);
-    };
-    const escape = (event) => {
-      if (event.key === "Escape") setOpenProfile(false);
-    };
-    document.addEventListener("click", outside);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("click", outside);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [openProfile]);
   useEffect(() => {
     if (!mobileProfileOpen) return;
     const outside = (e) => { if (!mobileProfileRef.current?.contains(e.target)) setMobileProfileOpen(false); };
     const escape = (e) => { if (e.key === "Escape") setMobileProfileOpen(false); };
-    document.addEventListener("click", outside);
+    document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("click", outside); document.removeEventListener("keydown", escape); };
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [mobileProfileOpen]);
   const handleLogOut = useLogout(() => {
     setOpenProfile(false);
     setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
-  const handleProfileLogout = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    void handleLogOut();
-  };
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
 
   const openAuth = () => {
@@ -172,6 +151,17 @@ const Home = () => {
           </div>
 
           <div className="flex items-center gap-3">
+            {userData && (
+              <button
+                type="button"
+                onClick={() => navigate("/pricing")}
+                className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-bone border border-[#eaebee] text-[14px] font-normal text-obsidian hover:border-[rgba(0,0,0,0.4)] transition-colors cursor-pointer"
+              >
+                <Coins size={14} className="text-[#666666]" />
+                <span>{userData.credits} credits</span>
+              </button>
+            )}
+
             {!userData ? (
               <div className="hidden md:flex items-center gap-3">
                 <button
@@ -190,14 +180,12 @@ const Home = () => {
                 </button>
               </div>
             ) : (
-              <div className="relative hidden md:block" ref={desktopProfileRef}>
+              <div className="relative hidden md:block">
                 <button
                   type="button"
                   onClick={() => setOpenProfile(!openProfile)}
-                  className="flex items-center gap-2 rounded-full p-0.5 hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 rounded-[8px] p-0.5 hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
                   aria-label="Account menu"
-                  aria-expanded={openProfile}
-                  aria-controls="home-desktop-profile-menu"
                 >
                   <img
                     src={
@@ -208,43 +196,54 @@ const Home = () => {
                     }
                     alt={userData?.name || "Profile"}
                     referrerPolicy="no-referrer"
-                    className="w-8 h-8 rounded-full border border-[#eaebee] object-cover"
+                    className="w-8 h-8 rounded-[8px] border border-[#eaebee] object-cover"
                   />
                 </button>
 
                 <AnimatePresence>
                   {openProfile && (
                     <motion.div
-                      id="home-desktop-profile-menu"
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
-                      className="home-desktop-profile-menu"
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={(event) => event.stopPropagation()}
+                      className="absolute right-0 mt-2 w-60 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] shadow-control overflow-hidden z-50"
                     >
-                      <div className="home-mobile-profile-identity">
-                        <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
-                        <div className="min-w-0">
-                          <p>{userData.name}</p>
-                          <span>{userData.email}</span>
-                        </div>
+                      <div className="px-4 py-3 border-b border-[#eaebee]">
+                        <p className="text-[14px] font-semibold text-obsidian truncate">
+                          {userData.name}
+                        </p>
+                        <p className="text-[12px] text-[#666666] truncate">
+                          {userData.email}
+                        </p>
                       </div>
-                      <div className="home-mobile-profile-actions">
-                        <Link
-                          to="/pricing"
-                          onClick={() => setOpenProfile(false)}
-                          className="home-mobile-credits"
-                        >
-                          <Coins size={17} />
-                          <span>{userData.credits ?? 0} credits</span>
-                        </Link>
-                        <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
-                          <LogOut size={16} />
-                          <span>Logout</span>
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenProfile(false);
+                          navigate("/projects");
+                        }}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
+                      >
+                        Projects
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenProfile(false);
+                          navigate("/generate");
+                        }}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
+                      >
+                        New Website
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleLogOut}
+                        className="w-full px-4 py-2.5 text-left text-[14px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] border-t border-[#eaebee] transition-colors cursor-pointer"
+                      >
+                        Log Out
+                      </button>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -280,8 +279,6 @@ const Home = () => {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
                       className="home-mobile-profile-menu"
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={(event) => event.stopPropagation()}
                     >
                       <div className="home-mobile-profile-identity">
                         <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
@@ -291,15 +288,11 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="home-mobile-profile-actions">
-                        <Link
-                          to="/pricing"
-                          onClick={() => setMobileProfileOpen(false)}
-                          className="home-mobile-credits"
-                        >
+                        <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
                           <Coins size={17} />
                           <span>{userData.credits ?? 0} credits</span>
-                        </Link>
-                        <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
+                        </button>
+                        <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
                           <LogOut size={16} />
                           <span>Logout</span>
                         </button>
