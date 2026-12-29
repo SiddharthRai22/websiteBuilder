@@ -1,58 +1,81 @@
-# Pixso — Style Reference
-> pristine designer's canvas flooded with morning light
+# Statamic — Style Reference
+> Warm editorial sunset over floating islands
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Pixso's marketing surface is a near-monochrome gallery: a warm-white canvas, hairline borders, and black headline type let the colorful product work and design kit thumbnails do the visual talking. Figtree carries the entire voice in a wide weight range — whispers at 400, confident at 600, and a wall of presence at 700 for the hero statement. The only chromatic punctuation is a single pale-blue wash and a purple-to-blue logo gradient; everything else earns its color by showing real product, not decoration. Components sit flat with very soft shadows and modest radii, so the page feels like a designer's tool laid out on a marble desk — the tools are quiet, the work is loud.
+Statamic pairs a warm, editorial display serif with a clean geometric sans for a CMS that feels like a publication rather than a dashboard. The visual system lives in a sunlit peach-to-pink gradient world decorated with floating tropical islands — the brand leans into warmth, softness, and a slightly handcrafted sensibility. Color is used sparingly against an off-white canvas: olive-green electric lime as the brand spark, muted lavender for outlined actions, and near-black for the filled primary button. Surfaces are soft with minimal elevation, radii stay modest (8px dominates), and shadows whisper rather than shout. Typography carries most of the personality — a thin serif at 60-96px for headlines with tight tracking, and Lexend in its lighter weights for body and UI text.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Obsidian | `#000000` | `--color-obsidian` | Primary text, heading type, dark icons, and the strongest foreground layer |
-| Carbon | `#121212` | `--color-carbon` | Filled primary buttons, active nav state, dark surface fill |
-| Graphite | `#333333` | `--color-graphite` | Secondary headings, button labels on light surfaces, heavy icon strokes |
-| Slate | `#666666` | `--color-slate` | Body secondary text, helper copy, muted metadata |
-| Ash | `#808080` | `--color-ash` | Tertiary text, disabled states, placeholder copy, subtle borders |
-| Fog | `#999999` | `--color-fog` | Inactive icons, low-emphasis dividers, shadow tinting |
-| Pebble | `#8b8c8f` | `--color-pebble` | Icon strokes on neutral surfaces, muted glyph color |
-| Smoke | `#4d4d4d` | `--color-smoke` | Heavy body text where Obsidian feels too sharp, small caption emphasis |
-| Charcoal Veil | `#3d3d3d` | `--color-charcoal-veil` | Navigation bar text and borders — the dark nav strip registers as a separate layer |
-| Dusk | `#292929` | `--color-dusk` | Deep surface fill for elevated dark blocks and image overlays |
-| Paper | `#faf8fd` | `--color-paper` | Page canvas — barely-there warm/lavender tint that separates the site from pure white |
-| Bone | `#f9f9fa` | `--color-bone` | Card surfaces, secondary panels, subtle raised containers |
-| Mist | `#eaebee` | `--color-mist` | Hairline borders, divider rules, button outlines, input borders |
-| Ice Wash | `#cfe7ed` | `--color-ice-wash` | Pale cool-blue background tint for highlighted cards and feature panels |
-| Iris Sweep | `linear-gradient(88deg, #ee7cff 1.37%, #4e6fff 45.72%, #559cff 106.06%)` | `--color-iris-sweep` | Brand logo gradient midpoint — the wordmark's signature purple-to-blue sweep |
-| Orchid Edge | `#ee7cff` | `--color-orchid-edge` | Brand logo gradient start — warm violet anchor of the wordmark sweep |
-| Sky Drift | `#559cff` | `--color-sky-drift` | Brand logo gradient end — cool blue terminus of the wordmark sweep |
+| Ink | `#191a1b` | `--color-ink` | Dark borders and separators for elevated surfaces and inverted UI. Do not promote it to the primary CTA color |
+| Paper White | `#ffffff` | `--color-paper-white` | Page canvas, card surfaces, button text on dark fills, list backgrounds |
+| Warm Shell | `#fdf1ef` | `--color-warm-shell` | Hero gradient base, secondary surfaces — the warm cream that gives the whole site its sunset atmosphere |
+| Driftwood | `#beb9b3` | `--color-driftwood` | Muted body text, subtle borders, image shadows — warm gray that harmonizes with the peach canvas |
+| Smoke | `#5e5a5a` | `--color-smoke` | Nav text, icon strokes, list borders, secondary text |
+| Graphite | `#4e5154` | `--color-graphite` | Body text at reduced contrast, fine borders in content blocks |
+| Iron | `#3f3f46` | `--color-iron` | Deeper secondary text, fine separator borders |
+| Mist | `#cbd5e0` | `--color-mist` | Hairline borders, light dividers between sections and cards |
+| Electric Lime | `#d4ff4c` | `--color-electric-lime` | Green accent for outlined action borders, linked labels, and lightweight interactive emphasis. Do not promote it to the primary CTA color |
+| Lavender Whisper | `#cbc2ea` | `--color-lavender-whisper` | Outlined action borders, ghost button strokes, soft decorative accents — a desaturated violet that signals interactivity without shouting |
+| Lilac Mist | `#d7e5fe` | `--color-lilac-mist` | Decorative pastel wash, soft card accents, illustration tints |
+| Blossom | `#f5ddee` | `--color-blossom` | Decorative pastel wash, hero gradient highlight, soft illustration tint |
+| Plum Shadow | `#4c305a` | `--color-plum-shadow` | Deep accent in image shadows and illustration depth — gives floating islands their grounded dimensionality |
+| Dusk Gradient | `linear-gradient(to right bottom, rgb(51, 65, 85), rgb(25, 26, 27))` | `--color-dusk-gradient` | Gradient endpoint for dark image overlays |
+| Aurora Wash | `linear-gradient(233deg, rgba(50, 197, 255, 0.08), rgba(182, 32, 224, 0.08) 51%, rgba(247, 181, 0, 0.08))` | `--color-aurora-wash` | Subtle multi-hue gradient wash on feature sections — used at 0.08 opacity for atmospheric backgrounds |
 
 ## Tokens — Typography
 
-### Figtree — Single-family system: 700 carries the hero and section headlines at 48–60px with tight tracking, 600 handles subheadings and prominent labels at 24–34px, 500 covers button labels and emphasized body at 16–18px, 400 runs body and caption copy at 13–16px. The geometric, low-contrast character of Figtree keeps the all-black type from feeling oppressive. · `--font-figtree`
-- **Substitute:** Inter, DM Sans, Manrope
-- **Weights:** 400, 500, 600, 700
-- **Sizes:** 12px, 13px, 14px, 16px, 18px, 24px, 28px, 30px, 34px, 48px, 50px, 60px
-- **Line height:** 1.10–1.61 (display tight at 1.10–1.17, body generous at 1.50–1.61)
-- **Role:** Single-family system: 700 carries the hero and section headlines at 48–60px with tight tracking, 600 handles subheadings and prominent labels at 24–34px, 500 covers button labels and emphasized body at 16–18px, 400 runs body and caption copy at 13–16px. The geometric, low-contrast character of Figtree keeps the all-black type from feeling oppressive.
+### p22-mackinac-pro — Display headlines and editorial accents. Weight 300-400 at 60-96px creates the signature warm, literary feel — the serif whispers rather than commands. Italic variant used for emphasis words in headlines ('actually', 'Statamic'). · `--font-p22-mackinac-pro`
+- **Substitute:** Fraunces, Source Serif Pro, or Lora
+- **Weights:** 100, 300, 400, 700
+- **Sizes:** 20, 24, 30, 60, 80, 96
+- **Line height:** 1.0–1.5
+- **Letter spacing:** -0.05em at display sizes
+- **Role:** Display headlines and editorial accents. Weight 300-400 at 60-96px creates the signature warm, literary feel — the serif whispers rather than commands. Italic variant used for emphasis words in headlines ('actually', 'Statamic').
+
+### Lexend — Primary UI and body typeface. Nav, buttons, body text, card titles, footer. Weight 300 for nav and secondary text keeps the interface light; 500-600 for buttons and labels. The wide weight range lets it carry both quiet metadata and confident CTAs. · `--font-lexend`
+- **Substitute:** Inter, DM Sans, or Plus Jakarta Sans
+- **Weights:** 300, 400, 500, 600, 700
+- **Sizes:** 12, 14, 16, 18, 20, 36
+- **Line height:** 1.0–2.0
+- **Letter spacing:** -0.025em, 0.05em
+- **Role:** Primary UI and body typeface. Nav, buttons, body text, card titles, footer. Weight 300 for nav and secondary text keeps the interface light; 500-600 for buttons and labels. The wide weight range lets it carry both quiet metadata and confident CTAs.
+
+### code-saver — Monospace for code blocks, file tree, technical content, input fields. Weight 700 for syntax emphasis, 300 for ambient code display. · `--font-code-saver`
+- **Substitute:** JetBrains Mono, Fira Code, or IBM Plex Mono
+- **Weights:** 300, 700
+- **Sizes:** 12, 14, 16, 20
+- **Line height:** 1.33–2.0
+- **Letter spacing:** normal
+- **Role:** Monospace for code blocks, file tree, technical content, input fields. Weight 700 for syntax emphasis, 300 for ambient code display.
+
+### Lore — Icon font — single weight at 14px for UI iconography · `--font-lore`
+- **Substitute:** Phosphor Icons or Lucide
+- **Weights:** 300
+- **Sizes:** 14
+- **Line height:** 1.43
+- **Letter spacing:** normal
+- **Role:** Icon font — single weight at 14px for UI iconography
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 12px | 1.5 | — | `--text-caption` |
-| body | — | — | 14px | 1.6 | — | `--text-body` |
-| body-lg | — | — | 16px | 1.55 | — | `--text-body-lg` |
-| subheading | — | — | 18px | 1.5 | — | `--text-subheading` |
-| heading-sm | — | — | 24px | 1.3 | — | `--text-heading-sm` |
-| heading | — | — | 30px | 1.21 | — | `--text-heading` |
-| heading-lg | — | — | 34px | 1.21 | — | `--text-heading-lg` |
-| display | — | — | 48px | 1.17 | — | `--text-display` |
-| display-lg | — | — | 60px | 1.1 | — | `--text-display-lg` |
+| caption | — | — | 12px | 1.5 | 0.05px | `--text-caption` |
+| body-sm | — | — | 14px | 1.43 | — | `--text-body-sm` |
+| body | — | — | 16px | 1.5 | — | `--text-body` |
+| subheading | — | — | 20px | 1.4 | -0.025px | `--text-subheading` |
+| heading | — | — | 36px | 1.25 | -0.025px | `--text-heading` |
+| display | — | — | 60px | 1.2 | -0.05px | `--text-display` |
+| display-lg | — | — | 96px | 1 | -0.05px | `--text-display-lg` |
 
 ## Tokens — Spacing & Shapes
+
+**Base unit:** 8px
 
 **Density:** comfortable
 
@@ -60,164 +83,183 @@ Pixso's marketing surface is a near-monochrome gallery: a warm-white canvas, hai
 
 | Name | Value | Token |
 |------|-------|-------|
-| 4 | 4px | `--spacing-4` |
-| 5 | 5px | `--spacing-5` |
-| 6 | 6px | `--spacing-6` |
-| 7 | 7px | `--spacing-7` |
 | 8 | 8px | `--spacing-8` |
-| 10 | 10px | `--spacing-10` |
-| 12 | 12px | `--spacing-12` |
-| 14 | 14px | `--spacing-14` |
 | 16 | 16px | `--spacing-16` |
-| 17 | 17px | `--spacing-17` |
-| 18 | 18px | `--spacing-18` |
-| 20 | 20px | `--spacing-20` |
-| 26 | 26px | `--spacing-26` |
-| 30 | 30px | `--spacing-30` |
+| 24 | 24px | `--spacing-24` |
 | 32 | 32px | `--spacing-32` |
-| 50 | 50px | `--spacing-50` |
+| 40 | 40px | `--spacing-40` |
+| 48 | 48px | `--spacing-48` |
+| 64 | 64px | `--spacing-64` |
+| 96 | 96px | `--spacing-96` |
+| 128 | 128px | `--spacing-128` |
+| 208 | 208px | `--spacing-208` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| nav | 8px |
 | cards | 8px |
-| inputs | 8px |
-| buttons | 12px |
-| buttons-prominent | 18px |
+| pills | 9999px |
+| images | 12px |
+| buttons | 8px |
+| largeCards | 16px |
 
 ### Shadows
 
 | Name | Value | Token |
 |------|-------|-------|
-| sm | `rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, rgba(0, 0, 0, 0.3) 0...` | `--shadow-sm` |
-| subtle | `rgba(0, 0, 0, 0.1) 0px 1px 1px 0px, rgba(0, 0, 0, 0.4) 0p...` | `--shadow-subtle` |
+| sm | `rgba(0, 0, 0, 0.05) 0px 2px 6px -16px, rgba(0, 0, 0, 0.25...` | `--shadow-sm` |
+| subtle | `rgba(0, 0, 0, 0.15) 0px 2px 3px -2px` | `--shadow-subtle` |
+| subtle-2 | `rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1)...` | `--shadow-subtle-2` |
+| subtle-3 | `rgba(0, 0, 0, 0.05) 0px 1px 2px 0px` | `--shadow-subtle-3` |
+| sm-2 | `rgba(0, 0, 0, 0.07) 0px 2px 8px 0px, rgba(0, 0, 0, 0.05) ...` | `--shadow-sm-2` |
+| xl | `rgb(76, 48, 90) 0px 11px 37px -18px` | `--shadow-xl` |
+| subtle-4 | `rgb(113, 113, 122) 0px 0px 0px 1px` | `--shadow-subtle-4` |
+| xl-2 | `rgb(190, 185, 179) 0px 24px 64px -12px` | `--shadow-xl-2` |
+| subtle-5 | `rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgb(190, 185, 179)...` | `--shadow-subtle-5` |
 
 ### Layout
 
 - **Page max-width:** 1200px
-- **Section gap:** 80px
-- **Card padding:** 20px
-- **Element gap:** 10px
+- **Section gap:** 64px
+- **Card padding:** 16px
+- **Element gap:** 16px
 
 ## Components
 
 ### Filled Primary Button
-**Role:** Main conversion action — the loudest UI element on the page
+**Role:** Primary call-to-action for conversion (Get Pro Now)
 
-#121212 background, #ffffff text, Figtree 500 at 14–16px, 12px horizontal / 8px vertical padding, 12px radius. Whisper-soft shadow stack. White hover invert or subtle darken. Used for "Get started" and similar conversion moments.
+Background #191a1b, text #d4ff4c (Electric Lime), Lexend 16px weight 500, 8px radius, 12px 24px padding, subtle shadow (rgba(0,0,0,0.05) 0px 1px 2px). The dark fill with lime text creates the brand's signature contrast point — the only place this color combo appears, making it unmistakable as the primary action.
 
-### Outlined Secondary Button
-**Role:** Companion action — same row, lower weight
+### Ghost Outlined Button
+**Role:** Secondary action (Try the Demo)
 
-Transparent background, 1px #eaebee border (darker on hover, ~#999999), #000000 text, Figtree 500, 12px radius, same padding as primary. The pairing of filled + outlined on the same row is the signature CTA pattern.
+Transparent background, 1.5px border in #cbc2ea (Lavender Whisper), text #191a1b, Lexend 16px weight 500, 8px radius, 12px 24px padding. The muted lavender border signals interactivity without competing with the filled primary.
 
-### Ghost Nav Link
-**Role:** Top navigation items and in-content links
+### Navigation Bar
+**Role:** Top-level site navigation
 
-Transparent background, #3d3d3d text at 14px Figtree 500, no underline, 8px hover background wash. Dropdowns indicated by chevron, no decoration.
+Transparent over hero gradient, white on scroll. Lexend 14px weight 400, #191a1b text. Logo: Statamic S-mark in #d4ff4c lime block. Nav items with 16px gap, dropdown indicators as carets. Right side: user icon in circle. Sticky behavior expected.
 
-### Design Kit Card
-**Role:** Gallery tile in the design kit grid (4-column layout)
+### Display Headline
+**Role:** Hero and section headlines
 
-#ffffff surface, 8px radius, full-bleed colorful product mockup image filling the card body, 16–20px padding below image for title block. Title in Figtree 600 at 16px Obsidian, category label in 13px Slate. No visible border, relies on the 1px shadow for separation from the Paper canvas.
+p22-mackinac-pro weight 300-400, 60-96px, line-height 1.0-1.2, letter-spacing -0.05em, color #191a1b. Italic variant for emphasis words within the line. The thin weight at large size with tight tracking is the signature editorial choice.
 
-### Product Showcase Frame
-**Role:** Large framed mockup in the product section
+### Hero Section
+**Role:** Full-width above-the-fold area
 
-#ffffff card containing device-frame mockups at full width, 18px radius on outer container, landscape gradient backdrop (#7cb86a green/grass) visible behind the cards. Internal UI cards use 12–18px radius.
+Background: linear gradient from #fdf1ef (top) through peach tones to soft pink. Floating island illustrations (palm trees, toucan, clouds) positioned at left and right edges, partially clipped. Centered text block with max-width ~800px. Two CTA buttons side by side, then a small developer note link below.
 
-### Floating Feature Card
-**Role:** Callout card floating over hero or product imagery
+### Product UI Card
+**Role:** Embedded screenshot/mockup of the CMS interface
 
-#ffffff surface, 12–18px radius, soft drop shadow, small device thumbnail on the left (40–60px), title at Figtree 600 16px Obsidian, description at Figtree 400 13–14px Slate. Sits offset from its parent, creating the layered look.
+Large card with 16px radius, white background, subtle dual shadow (rgba(94,90,90,0.1) 0px 0px 0px 1px + rgba(0,0,0,0.1) 0px 16px 40px -8px). Contains a simulated dark toolbar (#191a1b) with tab-like elements, white content area with sidebar + editor layout. The 1px border + large diffuse shadow is the signature card elevation.
 
-### Top Navigation Bar
-**Role:** Persistent site header
+### Code/File Editor Mockup
+**Role:** Technical demonstration block
 
-White/transparent background flush with the page canvas, no bottom border, 64–72px tall. Logo (colorful Iris Sweep gradient mark + Obsidian wordmark) on the left, horizontal nav items centered, "Log in" ghost link + filled "Get started" button on the right. 8px radius on the CTA button.
+Split panel: left shows file tree (folders, .md files) in #fdf1ef tinted background, right shows YAML/code content with syntax highlighting (blue #0444ac keys, pink #a44185 values, dark navy #002339 text). Code-saver monospace 14px. 8px radius outer container, subtle shadow.
 
-### Section Divider
-**Role:** Vertical separation between content sections
+### Feature Section Layout
+**Role:** Content sections between hero and footer
 
-No visible rule — sections are separated by ~80px of whitespace on the Paper canvas. Occasionally a 1px #eaebee hairline marks a transition.
+Centered headline at 36-60px display, max-width text block, then visual element (screenshot/code mockup) at full container width. 64px section gap. Alternating between white and warm-shell backgrounds.
 
-### Decorative Icon Scatter
-**Role:** Atmospheric floating icons in the hero margins
+### Badge/Tag
+**Role:** Status indicators, topic labels
 
-Small (24–40px) flat colorful icons positioned absolutely around the hero. Each rendered in a single brand-adjacent color (pinks, purples, blues, greens, oranges). No animation implied, but placement feels intentionally asymmetric — they exist to soften the otherwise empty white space.
+Small pill-shaped labels, 9999px radius, Lexend 12px weight 500, 4px 12px padding. Background varies by topic (light tints of lavender, pink, blue). Used in product UI mockup sidebar.
+
+### Icon Circle
+**Role:** Nav avatar, decorative circular elements
+
+Round container, 9999px radius, 1px border in #191a1b or fill in #d4ff4c. Contains Lore icon font glyphs at 14px. 32-40px diameter.
+
+### Ghost Link
+**Role:** Inline links in body text and developer notes
+
+Lexend 16px weight 400, #191a1b text, underline on hover only. No background or border. Minimal — links blend into prose until interaction.
+
+### Input Field
+**Role:** Form inputs in product UI
+
+White background, 1px border in #cbd5e0 (Mist), 8px radius, 8px 12px padding. Code-saver monospace 14px for technical inputs. Focus ring: lavender #cbc2ea at 2px.
 
 ## Do's and Don'ts
 
 ### Do
-- Use Figtree for everything — no secondary font family, no system fallbacks in production output
-- Let the page background be #faf8fd, never pure #ffffff, so cards visibly lift
-- Pair a Filled Primary Button (Carbon #121212) with an Outlined Secondary Button (Mist border) in the same action row
-- Reserve 8px radius for cards and nav, 12px for buttons, 18px only for prominent product frames
-- Keep shadows to the signature two-layer stack: 1px hairline dark + 2–4px soft blur
-- Use the Iris Sweep gradient only on the wordmark and brand-identity surfaces — never on buttons or functional UI
-- Let product mockups and design kit thumbnails carry all the color; keep chrome grayscale
+- Use p22-mackinac-pro weight 300-400 at 60-96px for display headlines with -0.05em letter-spacing
+- Pair the filled dark button (#191a1b bg, #d4ff4c text, 8px radius) as the single primary action on any page
+- Use Lavender Whisper (#cbc2ea) for outlined/ghost action borders — never as a filled background
+- Maintain 16px element gaps and 64px section gaps as the base rhythm
+- Let the warm-shell (#fdf1ef) background appear in at least one section per page to establish atmosphere
+- Use 8px radius for buttons and small cards, 12px for images, 16px for large content cards, 9999px for pills and icon circles
+- Apply the dual shadow (1px border + 40px diffuse) to large elevated content cards
 
 ### Don't
-- Don't introduce a chromatic CTA color — the primary action is always Carbon #121212
-- Don't use heavy drop shadows or colored shadows; elevation must stay hairline
-- Don't set body type below 13px or use Figtree below weight 400
-- Don't add gradient backgrounds to UI surfaces; gradients belong to the logo and decorative imagery
-- Don't center-align body paragraphs — the system uses left-aligned running text below the hero
-- Don't use #0000ee or browser-default link blue for any interactive element
-- Don't round buttons to pill (9999px); the system uses 8/12/18px radii only
+- Don't use weight 600+ for display headlines — the signature is whisper-thin serif at large size
+- Don't place #d4ff4c lime on a light background — it loses contrast; reserve it for dark fills or small accent marks
+- Don't use heavy drop shadows on buttons — the system uses barely-there 1-2px elevation
+- Don't use #cbc2ea lavender as a background fill — it's an outline color only
+- Don't break the serif/sans pairing — don't set body text in p22-mackinac-pro or headlines in Lexend
+- Don't add more than one vivid color to any single surface — the palette is disciplined
+- Don't use sharp 0px or 4px radii on cards — the system is consistently 8px+
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Canvas | `#faf8fd` | Page background — warm-white with a whisper of lavender so cards float above rather than blending in |
-| 1 | Card | `#ffffff` | Elevated card surface for product mockup frames, design kit thumbnails, feature tiles |
-| 2 | Panel | `#f9f9fa` | Subtle raised panels and secondary containers |
-| 3 | Cool Wash | `#cfe7ed` | Soft cool-tinted highlight surface for featured callouts |
+| 0 | Canvas | `#ffffff` | Base page background |
+| 1 | Warm Shell | `#fdf1ef` | Hero gradient base, warm section backgrounds |
+| 2 | Card | `#ffffff` | Product UI mockup cards, elevated content blocks with subtle 1px border + 40px shadow |
+| 3 | Dark Surface | `#191a1b` | Filled primary button, dark code editor panels |
 
 ## Elevation
 
-- **Primary button:** `rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, rgba(0, 0, 0, 0.3) 0px 0px 1px 0px`
-- **Secondary outlined button:** `rgba(0, 0, 0, 0.1) 0px 1px 1px 0px, rgba(0, 0, 0, 0.4) 0px 0px 1px 0px`
+- **Product UI Card / Large Content Card:** `rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 16px 40px -8px`
+- **Image with elevation:** `rgba(0, 0, 0, 0.05) 0px 2px 6px -16px, rgba(0, 0, 0, 0.25) 0px 7px 10px -4px`
+- **Filled Button:** `rgba(0, 0, 0, 0.05) 0px 1px 2px 0px`
+- **Outlined/Interactive Element:** `rgba(0, 0, 0, 0.15) 0px 2px 3px -2px`
 
 ## Imagery
 
-Imagery is the only source of color in this system. The product showcase uses full-width landscape photography (green grass field with wildflowers) as a backdrop for floating device-frame mockups. The design kit gallery is a 4-column grid of vibrant product screenshots — Apple CarPlay, Material 3, HarmonyOS, iPadOS, 3D avatar sets, fitness apps, finance apps — each thumbnail a different vivid color story. The hero is decorated with small flat icons (24–40px) in pink, purple, blue, green, and orange scattered asymmetrically around the white space. No photography of people, no lifestyle imagery, no abstract 3D renders — it's all real product work presented as visual evidence. Icon style is flat, single-color, geometric, with a slight chunky quality that matches Figtree's character.
+The site uses a distinctive illustrated world of floating tropical islands with palm trees, toucans, and clouds set against warm sunset gradients. These are not decorative afterthoughts — they're a signature brand element positioned at hero edges as partial silhouettes. Product visuals are large, detailed UI mockups (CMS control panel, code editor) shown at full container width with generous shadows, letting the interface speak for itself. Photography does not appear; the visual language is entirely illustration + product UI. Icons use the custom Lore font at weight 300. Imagery density is moderate — illustrations frame content rather than dominate it.
 
 ## Layout
 
-Full-bleed page structure with a 1200px max-width content rail. The hero is centered: oversized headline (48–60px, Figtree 700, tight 1.10 line-height) over a 16–18px subtitle, then a horizontally paired button row, then a floating product card. Product showcase sections use a 4-up row of device-frame mockups over a landscape photo background, framed by a 1200px container. The design kit gallery is a strict 4-column grid with 20px gaps, equal-height cards. Navigation is a flat 64–72px top bar, transparent over the canvas, with the logo left, links center, and CTA right. Section rhythm is generous — 80px vertical gaps between major sections on the Paper canvas, with no alternating dark/light bands. Everything is left-aligned or center-aligned; there are no asymmetric or magazine-style compositions.
+Max-width 1200px centered container with generous outer padding. Hero is full-bleed with a warm gradient background, centered headline stack, and floating island illustrations anchored to the left and right edges. Below the hero, sections alternate between white and warm-shell (#fdf1ef) backgrounds with 64px vertical gaps. Content arrangement is primarily centered/stacked with full-width visual elements (product screenshots, code mockups) breaking up the text. The code/file demo section uses a two-panel split (file tree left, code right). Navigation is a clean top bar with centered logo, left-aligned nav items, and right-aligned user icon. The overall rhythm is spacious and editorial — breathing room between sections, single-column text blocks, and one large visual per section.
 
 ## Agent Prompt Guide
 
-## Quick Color Reference
-- Page background: #faf8fd (Paper)
-- Card surface: #ffffff
-- Border / divider: #eaebee (Mist)
-- Primary text: #000000 (Obsidian)
-- Muted text: #666666 (Slate)
-- Brand accent: #ee7cff → #4e6fff → #559cff (Iris Sweep gradient — logo only)
-- primary action: no distinct CTA color
+**Quick Color Reference**
+- text: #191a1b (Ink)
+- background: #ffffff (Paper White)
+- hero/warm surface: #fdf1ef (Warm Shell)
+- border: #cbd5e0 (Mist) or #beb9b3 (Driftwood)
+- accent: #d4ff4c (Electric Lime) — logo, CTA text on dark
+- primary action: #cbc2ea (outlined action border)
 
-## Example Component Prompts
-1. **Hero Headline + Action Row**: Center a 56px Figtree 700 headline in #000000 with 1.15 line-height. Below, place a Carbon #121212 filled button (Figtree 500 14px, #ffffff text, 12px radius, 12px 24px padding) next to an outlined button (1px #eaebee border, #000000 text, same padding and radius). Page background #faf8fd.
+**Example Component Prompts**
 
-2. **Design Kit Gallery Card**: 4-column grid with 20px gap. Each card: #ffffff surface, 8px radius, full-bleed colorful product screenshot filling the body, 16px padding below for a Figtree 600 16px #000000 title and Figtree 400 13px #666666 category label. No border, rely on the whisper shadow.
+1. **Hero Section**: Full-bleed background with gradient from #fdf1ef (top) to soft pink (bottom). Centered headline at 80px p22-mackinac-pro weight 300, color #191a1b, letter-spacing -4px. Italic emphasis on one word. Subtext at 18px Lexend weight 400, #191a1b. Two buttons centered: filled dark button (12px 24px padding, 8px radius, #191a1b bg, #d4ff4c text, Lexend 16px weight 500) and ghost outlined button (12px 24px padding, 1.5px border #cbc2ea, 8px radius, #191a1b text). Floating island illustrations at left and right edges, partially clipped.
 
-3. **Floating Feature Callout**: #ffffff card with 12px radius and the standard two-layer shadow, ~60px device thumbnail on the left, Figtree 600 16px #000000 title and Figtree 400 14px #666666 description to its right. Sits offset 24px from its parent container.
+2. **Display Headline Block**: p22-mackinac-pro weight 300, 60px, line-height 1.2, letter-spacing -3px, color #191a1b. Max-width 800px centered. Second line can use weight 400 italic for emphasis.
 
-4. **Section Divider (no rule)**: No visible line. Just 80px of #faf8fd background between content blocks, with a 1px #eaebee hairline only if marking a list or table boundary.
+3. **Product UI Card**: White card, 16px radius, dual shadow (1px border rgba(94,90,90,0.1) + 40px diffuse rgba(0,0,0,0.1)). Contains a dark toolbar (#191a1b) with Lexend 12px weight 500 white text, and a white content body with sidebar + editor layout using 8px 12px padding in content cells.
 
-5. **Top Navigation**: 64px tall, transparent over #faf8fd. Left: Iris Sweep gradient mark + Obsidian wordmark. Center: Figtree 500 14px #3d3d3d nav links with 8px hover wash. Right: ghost "Log in" text link + Carbon #121212 filled "Get started" button (Figtree 500 14px, #ffffff, 8px radius, 8px 16px padding).
+4. **Code/Editor Mockup**: Two-panel split in a card with 8px radius. Left panel: #fdf1ef background with file tree (folder icons + .md filenames in code-saver 14px weight 400). Right panel: white background with YAML code, code-saver 14px, syntax colors — keys in #0444ac, values in #a44185, structure in #002339. Subtle outer shadow.
+
+5. **Section Divider**: 64px vertical gap between sections. Alternate backgrounds between #ffffff and #fdf1ef. No visible divider line — the background change creates separation.
 
 ## Similar Brands
 
-- **Figma** — Same near-monochrome marketing canvas with a single-color brand gradient, and design kit gallery rows of colorful product thumbnails doing the visual work
-- **Framer** — Same quiet off-white page with oversized centered headlines, paired filled + outlined CTA buttons, and product mockups as the primary color source
-- **Notion** — Same restrained neutral palette and hairline-border card aesthetic, letting user content and screenshots supply all the color
-- **Linear** — Same single-family geometric sans (Figtree/Inter) carrying the entire voice and same near-black filled button as the only foreground accent
+- **Linear** — Same discipline of dark filled primary action against a light canvas, with minimal color and strong typographic personality
+- **Vercel** — Shared approach of generous whitespace, centered content stacks, and letting product UI screenshots serve as the primary visual content
+- **Stripe** — Similar warm gradient hero treatments and serif-meets-sans headline pairing for editorial warmth
+- **Sanity** — Same CMS-tool positioning with large product mockups, developer-focused code blocks, and restrained accent color
+- **Craft CMS** — Shared editorial sensibility with serif display type, warm backgrounds, and illustration-driven hero sections
 
 ## Quick Start
 
@@ -226,100 +268,107 @@ Full-bleed page structure with a 1200px max-width content rail. The hero is cent
 ```css
 :root {
   /* Colors */
-  --color-obsidian: #000000;
-  --color-carbon: #121212;
-  --color-graphite: #333333;
-  --color-slate: #666666;
-  --color-ash: #808080;
-  --color-fog: #999999;
-  --color-pebble: #8b8c8f;
-  --color-smoke: #4d4d4d;
-  --color-charcoal-veil: #3d3d3d;
-  --color-dusk: #292929;
-  --color-paper: #faf8fd;
-  --color-bone: #f9f9fa;
-  --color-mist: #eaebee;
-  --color-ice-wash: #cfe7ed;
-  --color-iris-sweep: #4e6fff;
-  --gradient-iris-sweep: linear-gradient(88deg, #ee7cff 1.37%, #4e6fff 45.72%, #559cff 106.06%);
-  --color-orchid-edge: #ee7cff;
-  --color-sky-drift: #559cff;
+  --color-ink: #191a1b;
+  --color-paper-white: #ffffff;
+  --color-warm-shell: #fdf1ef;
+  --color-driftwood: #beb9b3;
+  --color-smoke: #5e5a5a;
+  --color-graphite: #4e5154;
+  --color-iron: #3f3f46;
+  --color-mist: #cbd5e0;
+  --color-electric-lime: #d4ff4c;
+  --color-lavender-whisper: #cbc2ea;
+  --color-lilac-mist: #d7e5fe;
+  --color-blossom: #f5ddee;
+  --color-plum-shadow: #4c305a;
+  --color-dusk-gradient: #334155;
+  --gradient-dusk-gradient: linear-gradient(to right bottom, rgb(51, 65, 85), rgb(25, 26, 27));
+  --color-aurora-wash: #32c5ff;
+  --gradient-aurora-wash: linear-gradient(233deg, rgba(50, 197, 255, 0.08), rgba(182, 32, 224, 0.08) 51%, rgba(247, 181, 0, 0.08));
 
   /* Typography — Font Families */
-  --font-figtree: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-p22-mackinac-pro: 'p22-mackinac-pro', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-lexend: 'Lexend', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-code-saver: 'code-saver', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-lore: 'Lore', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
   --text-caption: 12px;
   --leading-caption: 1.5;
-  --text-body: 14px;
-  --leading-body: 1.6;
-  --text-body-lg: 16px;
-  --leading-body-lg: 1.55;
-  --text-subheading: 18px;
-  --leading-subheading: 1.5;
-  --text-heading-sm: 24px;
-  --leading-heading-sm: 1.3;
-  --text-heading: 30px;
-  --leading-heading: 1.21;
-  --text-heading-lg: 34px;
-  --leading-heading-lg: 1.21;
-  --text-display: 48px;
-  --leading-display: 1.17;
-  --text-display-lg: 60px;
-  --leading-display-lg: 1.1;
+  --tracking-caption: 0.05px;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.43;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-subheading: 20px;
+  --leading-subheading: 1.4;
+  --tracking-subheading: -0.025px;
+  --text-heading: 36px;
+  --leading-heading: 1.25;
+  --tracking-heading: -0.025px;
+  --text-display: 60px;
+  --leading-display: 1.2;
+  --tracking-display: -0.05px;
+  --text-display-lg: 96px;
+  --leading-display-lg: 1;
+  --tracking-display-lg: -0.05px;
 
   /* Typography — Weights */
+  --font-weight-thin: 100;
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   /* Spacing */
-  --spacing-4: 4px;
-  --spacing-5: 5px;
-  --spacing-6: 6px;
-  --spacing-7: 7px;
+  --spacing-unit: 8px;
   --spacing-8: 8px;
-  --spacing-10: 10px;
-  --spacing-12: 12px;
-  --spacing-14: 14px;
   --spacing-16: 16px;
-  --spacing-17: 17px;
-  --spacing-18: 18px;
-  --spacing-20: 20px;
-  --spacing-26: 26px;
-  --spacing-30: 30px;
+  --spacing-24: 24px;
   --spacing-32: 32px;
-  --spacing-50: 50px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+  --spacing-128: 128px;
+  --spacing-208: 208px;
 
   /* Layout */
   --page-max-width: 1200px;
-  --section-gap: 80px;
-  --card-padding: 20px;
-  --element-gap: 10px;
+  --section-gap: 64px;
+  --card-padding: 16px;
+  --element-gap: 16px;
 
   /* Border Radius */
   --radius-lg: 8px;
   --radius-xl: 12px;
-  --radius-2xl: 18px;
-  --radius-3xl: 25px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
 
   /* Named Radii */
-  --radius-nav: 8px;
   --radius-cards: 8px;
-  --radius-inputs: 8px;
-  --radius-buttons: 12px;
-  --radius-buttons-prominent: 18px;
+  --radius-pills: 9999px;
+  --radius-images: 12px;
+  --radius-buttons: 8px;
+  --radius-largecards: 16px;
 
   /* Shadows */
-  --shadow-sm: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, rgba(0, 0, 0, 0.3) 0px 0px 1px 0px;
-  --shadow-subtle: rgba(0, 0, 0, 0.1) 0px 1px 1px 0px, rgba(0, 0, 0, 0.4) 0px 0px 1px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.05) 0px 2px 6px -16px, rgba(0, 0, 0, 0.25) 0px 7px 10px -4px;
+  --shadow-subtle: rgba(0, 0, 0, 0.15) 0px 2px 3px -2px;
+  --shadow-subtle-2: rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 16px 40px -8px;
+  --shadow-subtle-3: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  --shadow-sm-2: rgba(0, 0, 0, 0.07) 0px 2px 8px 0px, rgba(0, 0, 0, 0.05) 0px 3px 5px -4px;
+  --shadow-xl: rgb(76, 48, 90) 0px 11px 37px -18px;
+  --shadow-subtle-4: rgb(113, 113, 122) 0px 0px 0px 1px;
+  --shadow-xl-2: rgb(190, 185, 179) 0px 24px 64px -12px;
+  --shadow-subtle-5: rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgb(190, 185, 179) 0px 24px 64px -12px;
 
   /* Surfaces */
-  --surface-canvas: #faf8fd;
+  --surface-canvas: #ffffff;
+  --surface-warm-shell: #fdf1ef;
   --surface-card: #ffffff;
-  --surface-panel: #f9f9fa;
-  --surface-cool-wash: #cfe7ed;
+  --surface-dark-surface: #191a1b;
 }
 ```
 
@@ -328,73 +377,76 @@ Full-bleed page structure with a 1200px max-width content rail. The hero is cent
 ```css
 @theme {
   /* Colors */
-  --color-obsidian: #000000;
-  --color-carbon: #121212;
-  --color-graphite: #333333;
-  --color-slate: #666666;
-  --color-ash: #808080;
-  --color-fog: #999999;
-  --color-pebble: #8b8c8f;
-  --color-smoke: #4d4d4d;
-  --color-charcoal-veil: #3d3d3d;
-  --color-dusk: #292929;
-  --color-paper: #faf8fd;
-  --color-bone: #f9f9fa;
-  --color-mist: #eaebee;
-  --color-ice-wash: #cfe7ed;
-  --color-iris-sweep: #4e6fff;
-  --color-orchid-edge: #ee7cff;
-  --color-sky-drift: #559cff;
+  --color-ink: #191a1b;
+  --color-paper-white: #ffffff;
+  --color-warm-shell: #fdf1ef;
+  --color-driftwood: #beb9b3;
+  --color-smoke: #5e5a5a;
+  --color-graphite: #4e5154;
+  --color-iron: #3f3f46;
+  --color-mist: #cbd5e0;
+  --color-electric-lime: #d4ff4c;
+  --color-lavender-whisper: #cbc2ea;
+  --color-lilac-mist: #d7e5fe;
+  --color-blossom: #f5ddee;
+  --color-plum-shadow: #4c305a;
+  --color-dusk-gradient: #334155;
+  --color-aurora-wash: #32c5ff;
 
   /* Typography */
-  --font-figtree: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-p22-mackinac-pro: 'p22-mackinac-pro', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-lexend: 'Lexend', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-code-saver: 'code-saver', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-lore: 'Lore', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
   --text-caption: 12px;
   --leading-caption: 1.5;
-  --text-body: 14px;
-  --leading-body: 1.6;
-  --text-body-lg: 16px;
-  --leading-body-lg: 1.55;
-  --text-subheading: 18px;
-  --leading-subheading: 1.5;
-  --text-heading-sm: 24px;
-  --leading-heading-sm: 1.3;
-  --text-heading: 30px;
-  --leading-heading: 1.21;
-  --text-heading-lg: 34px;
-  --leading-heading-lg: 1.21;
-  --text-display: 48px;
-  --leading-display: 1.17;
-  --text-display-lg: 60px;
-  --leading-display-lg: 1.1;
+  --tracking-caption: 0.05px;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.43;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-subheading: 20px;
+  --leading-subheading: 1.4;
+  --tracking-subheading: -0.025px;
+  --text-heading: 36px;
+  --leading-heading: 1.25;
+  --tracking-heading: -0.025px;
+  --text-display: 60px;
+  --leading-display: 1.2;
+  --tracking-display: -0.05px;
+  --text-display-lg: 96px;
+  --leading-display-lg: 1;
+  --tracking-display-lg: -0.05px;
 
   /* Spacing */
-  --spacing-4: 4px;
-  --spacing-5: 5px;
-  --spacing-6: 6px;
-  --spacing-7: 7px;
   --spacing-8: 8px;
-  --spacing-10: 10px;
-  --spacing-12: 12px;
-  --spacing-14: 14px;
   --spacing-16: 16px;
-  --spacing-17: 17px;
-  --spacing-18: 18px;
-  --spacing-20: 20px;
-  --spacing-26: 26px;
-  --spacing-30: 30px;
+  --spacing-24: 24px;
   --spacing-32: 32px;
-  --spacing-50: 50px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+  --spacing-128: 128px;
+  --spacing-208: 208px;
 
   /* Border Radius */
   --radius-lg: 8px;
   --radius-xl: 12px;
-  --radius-2xl: 18px;
-  --radius-3xl: 25px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, rgba(0, 0, 0, 0.3) 0px 0px 1px 0px;
-  --shadow-subtle: rgba(0, 0, 0, 0.1) 0px 1px 1px 0px, rgba(0, 0, 0, 0.4) 0px 0px 1px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.05) 0px 2px 6px -16px, rgba(0, 0, 0, 0.25) 0px 7px 10px -4px;
+  --shadow-subtle: rgba(0, 0, 0, 0.15) 0px 2px 3px -2px;
+  --shadow-subtle-2: rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 16px 40px -8px;
+  --shadow-subtle-3: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  --shadow-sm-2: rgba(0, 0, 0, 0.07) 0px 2px 8px 0px, rgba(0, 0, 0, 0.05) 0px 3px 5px -4px;
+  --shadow-xl: rgb(76, 48, 90) 0px 11px 37px -18px;
+  --shadow-subtle-4: rgb(113, 113, 122) 0px 0px 0px 1px;
+  --shadow-xl-2: rgb(190, 185, 179) 0px 24px 64px -12px;
+  --shadow-subtle-5: rgba(94, 90, 90, 0.1) 0px 0px 0px 1px, rgb(190, 185, 179) 0px 24px 64px -12px;
 }
 ```
