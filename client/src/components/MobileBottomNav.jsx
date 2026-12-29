@@ -5,14 +5,14 @@ import "./MobileBottomNav.css";
 const HomeIcon = ({ selected }) => (
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
     <path
-      d="M3.2 12.1 11.55 4.4a2.1 2.1 0 0 1 2.9 0l8.35 7.7a1.65 1.65 0 0 1-2.24 2.42l-.76-.7v5.68a3 3 0 0 1-3 3h-7.6a3 3 0 0 1-3-3v-5.68l-.76.7A1.65 1.65 0 0 1 3.2 12.1Z"
+      d="M3.35 11.55 11.8 3.9a1.8 1.8 0 0 1 2.4 0l8.45 7.65a1.55 1.55 0 0 1-2.08 2.3l-.87-.78v6.55a3.1 3.1 0 0 1-3.1 3.1H9.2a3.1 3.1 0 0 1-3.1-3.1v-6.55l-.87.78a1.55 1.55 0 0 1-2.08-2.3Z"
       fill={selected ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth="2"
       strokeLinejoin="round"
     />
     <path
-      d="M8.3 18.2h9.4"
+      d="M8.2 18h9.6"
       stroke={selected ? "#fff" : "currentColor"}
       strokeWidth="2.1"
       strokeLinecap="round"
