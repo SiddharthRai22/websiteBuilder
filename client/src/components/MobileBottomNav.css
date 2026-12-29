@@ -40,14 +40,3 @@
   }
   .mobile-bottom-nav button.is-active .mobile-bottom-nav-highlight { background: #f0f0f2; }
 }
-
-@media (max-width: 767px) {
-  .mobile-bottom-nav {
-    border-color: rgba(94, 90, 90, .16);
-    background: rgba(255, 255, 255, .94);
-    box-shadow: 0 12px 32px rgba(25, 26, 27, .12), 0 2px 6px rgba(25, 26, 27, .05);
-    backdrop-filter: blur(16px);
-  }
-  .mobile-bottom-nav button { color: #191a1b; }
-  .mobile-bottom-nav button.is-active .mobile-bottom-nav-highlight { background: #fdf1ef; }
-}
