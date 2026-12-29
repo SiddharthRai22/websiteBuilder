@@ -6,10 +6,11 @@ import { setUserData } from "../redux/userSlice";
 export default function useLogout(onComplete) {
   const dispatch = useDispatch();
   return async () => {
+    const logoutRequest = axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
+    dispatch(setUserData(null));
+    onComplete?.();
     try {
-      await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
-      dispatch(setUserData(null));
-      onComplete?.();
+      await logoutRequest;
     } catch (error) {
       console.log(error);
     }

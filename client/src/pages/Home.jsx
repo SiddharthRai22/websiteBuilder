@@ -84,6 +84,17 @@ const Home = () => {
     setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
+  const handleOpenPricing = (event) => {
+    event.preventDefault();
+    setOpenProfile(false);
+    setMobileProfileOpen(false);
+    navigate("/pricing");
+  };
+  const handleProfileLogout = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    void handleLogOut();
+  };
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
 
   const openAuth = () => {
@@ -225,11 +236,11 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="home-mobile-profile-actions">
-                        <button type="button" className="home-mobile-credits" onClick={() => { setOpenProfile(false); navigate("/pricing"); }}>
+                        <button type="button" className="home-mobile-credits" onClick={handleOpenPricing}>
                           <Coins size={17} />
                           <span>{userData.credits ?? 0} credits</span>
                         </button>
-                        <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
+                        <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
                           <LogOut size={16} />
                           <span>Logout</span>
                         </button>
@@ -278,11 +289,11 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="home-mobile-profile-actions">
-                        <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
+                        <button type="button" className="home-mobile-credits" onClick={handleOpenPricing}>
                           <Coins size={17} />
                           <span>{userData.credits ?? 0} credits</span>
                         </button>
-                        <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
+                        <button type="button" className="home-mobile-logout" onClick={handleProfileLogout}>
                           <LogOut size={16} />
                           <span>Logout</span>
                         </button>
