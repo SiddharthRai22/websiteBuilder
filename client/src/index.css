@@ -385,6 +385,42 @@
     height: clamp(32px, 8.5vw, 38px); padding: 0 16px; border-radius: 999px; font-size: 14px;
   }
 }
+@media (min-width: 768px) {
+  .home-desktop-profile-menu {
+    position: absolute; z-index: 60; top: calc(100% + 10px); right: 0;
+    box-sizing: border-box; width: min(420px, calc(100vw - 32px)); padding: 14px;
+    border: 1px solid #eceaf3; border-radius: 20px; background: #fff;
+    box-shadow: 0 10px 30px rgba(31, 24, 51, 0.14), 0 2px 6px rgba(31, 24, 51, 0.06);
+  }
+  .home-desktop-profile-menu .home-mobile-profile-identity {
+    min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px;
+  }
+  .home-desktop-profile-menu .home-mobile-profile-icon {
+    width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+    border-radius: 50%; color: #45328f; background: #f0ecfb;
+  }
+  .home-desktop-profile-menu .home-mobile-profile-identity p {
+    margin: 0; color: #202027; font-size: 14px; font-weight: 700; line-height: 1.2;
+  }
+  .home-desktop-profile-menu .home-mobile-profile-identity span:not(.home-mobile-profile-icon) {
+    display: block; overflow: hidden; color: #777683; font-size: 12px; line-height: 1.2;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .home-desktop-profile-menu .home-mobile-profile-actions { display: flex; gap: 12px; }
+  .home-desktop-profile-menu .home-mobile-credits,
+  .home-desktop-profile-menu .home-mobile-logout {
+    min-width: 0; height: 46px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 0 8px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500;
+    line-height: 1; white-space: nowrap; box-shadow: 0 2px 5px rgba(17, 17, 17, 0.1); cursor: pointer;
+  }
+  .home-desktop-profile-menu .home-mobile-credits {
+    color: #111; background: #fff; border: 1px solid #111;
+  }
+  .home-desktop-profile-menu .home-mobile-credits svg { flex: none; }
+  .home-desktop-profile-menu .home-mobile-logout {
+    color: #fff; background: #111; border: 1px solid #111;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
