@@ -4,17 +4,20 @@ import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
   ArrowUp,
+  ChevronRight,
   Coins,
+  House,
+  LayoutGrid,
+  LogOut,
   UserRound,
   Sparkles,
-  X,
   Smartphone,
   Rocket,
 } from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import PromptTextarea from "../components/PromptTextarea";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
@@ -50,23 +53,25 @@ const Home = () => {
   const loginTrigger = useRef(null);
   const { userData } = useSelector((state) => state.user);
   const [openProfile, setOpenProfile] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
-  const navRef = useRef(null);
+  const mobileProfileRef = useRef(null);
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const outside = (e) => { if (!navRef.current?.contains(e.target)) setMobileMenuOpen(false); };
-    const escape = (e) => { if (e.key === "Escape") setMobileMenuOpen(false); };
+    if (!mobileProfileOpen) return;
+    const outside = (e) => { if (!mobileProfileRef.current?.contains(e.target)) setMobileProfileOpen(false); };
+    const escape = (e) => { if (e.key === "Escape") setMobileProfileOpen(false); };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
-  }, [mobileMenuOpen]);
+  }, [mobileProfileOpen]);
   const handleLogOut = useLogout(() => {
     setOpenProfile(false);
-    setMobileMenuOpen(false);
+    setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
+  const location = useLocation();
+  const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
 
   const openAuth = () => {
     loginTrigger.current = document.activeElement;
@@ -112,9 +117,9 @@ const Home = () => {
 
   return (
     <>
-    <div className="min-h-screen bg-[#faf8fd] text-obsidian flex flex-col" inert={Boolean(openLogin)}>
+    <div className={`home-page min-h-screen bg-[#faf8fd] text-obsidian flex flex-col${userData ? " home-page-logged-in" : ""}`} inert={Boolean(openLogin)}>
       {/* Sticky Navigation on Cream */}
-      <header ref={navRef} className={`home-nav sticky top-0 z-50${userData ? "" : " home-nav-logged-out"}`}>
+      <header className={`home-nav sticky top-0 z-50${userData ? " home-nav-logged-in" : " home-nav-logged-out"}`}>
         <div className="home-nav-inner max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <button
@@ -257,47 +262,59 @@ const Home = () => {
                 Get Started
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#d8d8d8] bg-white shadow-sm text-obsidian cursor-pointer"
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="home-mobile-menu"
-              >
-                {mobileMenuOpen ? <X size={20} /> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
-              </button>
+              <div className="home-mobile-profile md:hidden" ref={mobileProfileRef}>
+                <button
+                  type="button"
+                  onClick={() => setMobileProfileOpen((open) => !open)}
+                  className="home-mobile-avatar"
+                  aria-label="Open profile menu"
+                  aria-expanded={mobileProfileOpen}
+                  aria-controls="home-mobile-profile-menu"
+                >
+                  <img
+                    src={userData?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name || "User")}`}
+                    alt={userData?.name || "Profile"}
+                    referrerPolicy="no-referrer"
+                  />
+                </button>
+                <AnimatePresence>
+                  {mobileProfileOpen && (
+                    <motion.div
+                      id="home-mobile-profile-menu"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.15 }}
+                      className="home-mobile-profile-menu"
+                    >
+                      <div className="home-mobile-profile-identity">
+                        <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
+                        <div className="min-w-0">
+                          <p>{userData.name}</p>
+                          <span>{userData.email}</span>
+                        </div>
+                      </div>
+                      <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
+                        <Coins size={17} />
+                        <span>{userData.credits ?? 0} credits</span>
+                        <ChevronRight size={16} />
+                      </button>
+                      <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
+                        <LogOut size={16} />
+                        <span>Logout</span>
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             )}
           </div>
         </div>
 
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div id="home-mobile-menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }} transition={{ duration: .15 }}
-              className="md:hidden absolute right-5 left-5 top-[calc(100%+4px)] rounded-2xl bg-white border border-[#e5e5e5] shadow-lg p-4">
-              <button className="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#f5f5f5]" onClick={() => { setMobileMenuOpen(false); navigate("/"); }}>Home</button>
-              <button className="block w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#f5f5f5]" onClick={() => { setMobileMenuOpen(false); navigate("/projects"); }}>Projects</button>
-              <div className="border-t border-[#e5e5e5] mt-2 pt-3">
-                {userData ? <>
-                  <div className="flex items-center gap-3 px-2">
-                    <span className="w-10 h-10 shrink-0 rounded-full bg-[#f1f1f1] grid place-items-center"><UserRound size={20} /></span>
-                    <div className="min-w-0">
-                      <p className="font-semibold truncate">{userData.name}</p>
-                      <p className="text-sm text-[#737373] truncate mt-0.5">{userData.email}</p>
-                    </div>
-                  </div>
-                  <button className="block w-full text-left px-3 py-2.5 mt-2" onClick={() => { setMobileMenuOpen(false); navigate("/generate"); }}>New project</button>
-                  <button className="block w-full text-left px-3 py-2.5" onClick={handleLogOut}>Log Out</button>
-                </> : <button className="btn-inset-dark w-full py-2.5" onClick={() => { setMobileMenuOpen(false); openAuth(); }}>Login</button>}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Website builder introduction */}
-      <section className={`home-hero px-5 sm:px-8${userData ? "" : " home-hero-logged-out"}`}>
+      <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
         <div className="relative max-w-[880px] mx-auto text-center">
           <motion.div
@@ -313,7 +330,10 @@ const Home = () => {
                   <span className="home-hero-mobile-copy">Build something<br />you love</span>
                 </>
               ) : (
-                <>Build something you love,<br />just by describing it.</>
+                <>
+                  <span className="home-hero-desktop-copy">Build something you love,<br />just by describing it.</span>
+                  <span className="home-hero-mobile-copy">Got an idea, {firstName}?</span>
+                </>
               )}
             </h1>
 
@@ -364,6 +384,29 @@ const Home = () => {
 
         </div>
       </section>
+
+      {userData && (
+        <nav className="home-bottom-nav md:hidden" aria-label="Main navigation">
+          <button
+            type="button"
+            className={location.pathname === "/" ? "is-active" : ""}
+            aria-current={location.pathname === "/" ? "page" : undefined}
+            onClick={() => navigate("/")}
+          >
+            <House size={20} strokeWidth={2} />
+            <span>Home</span>
+          </button>
+          <button
+            type="button"
+            className={location.pathname === "/projects" ? "is-active" : ""}
+            aria-current={location.pathname === "/projects" ? "page" : undefined}
+            onClick={() => navigate("/projects")}
+          >
+            <LayoutGrid size={20} strokeWidth={2} />
+            <span>Projects</span>
+          </button>
+        </nav>
+      )}
 
       {!userData && <StudioShowcase />}
 

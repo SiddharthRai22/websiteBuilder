@@ -316,6 +316,87 @@
     font-size: 14px;
   }
 }
+@media (max-width: 767px) {
+  .home-page-logged-in { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .home-mobile-profile { position: relative; }
+  .home-mobile-avatar {
+    width: 52px; height: 52px; display: grid; place-items: center; overflow: hidden;
+    padding: 0; border: 0; border-radius: 50%; background: #5b35b5; cursor: pointer;
+  }
+  .home-mobile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .home-mobile-profile-menu {
+    position: absolute; z-index: 60; top: calc(100% + 10px); right: 0;
+    box-sizing: border-box; width: min(270px, calc(100vw - 28px)); padding: 12px;
+    border: 1px solid #eceaf3; border-radius: 20px; background: #fff;
+    box-shadow: 0 10px 30px rgba(31, 24, 51, 0.14), 0 2px 6px rgba(31, 24, 51, 0.06);
+  }
+  .home-mobile-profile-identity {
+    min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px;
+  }
+  .home-mobile-profile-icon {
+    width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+    border-radius: 50%; color: #45328f; background: #f0ecfb;
+  }
+  .home-mobile-profile-identity p {
+    margin: 0; color: #202027; font-size: 14px; font-weight: 700; line-height: 1.2;
+  }
+  .home-mobile-profile-identity span:not(.home-mobile-profile-icon) {
+    display: block; overflow: hidden; color: #777683; font-size: 12px; line-height: 1.2;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .home-mobile-credits, .home-mobile-logout {
+    width: 100%; min-height: 42px; display: flex; align-items: center; gap: 9px;
+    padding: 0 12px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .home-mobile-credits {
+    color: #403586; background: linear-gradient(110deg, #f0eaff, #eaf1ff); border: 1px solid #e1dcfb;
+  }
+  .home-mobile-credits span { flex: 1; text-align: left; }
+  .home-mobile-logout {
+    margin-top: 8px; color: #b33b46; background: #fff; border: 1px solid #f1d9dc;
+  }
+  .home-hero-logged-in {
+    box-sizing: border-box; min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px);
+    padding: max(100px, calc(66vw - 64px)) 13px 20px;
+  }
+  .home-hero-logged-in .hero-eyebrow, .home-hero-logged-in p { display: none; }
+  .home-hero-logged-in h1 {
+    font-size: clamp(22.5px, 6.26vw, 28px); line-height: 1.2; letter-spacing: -0.035em;
+  }
+  .home-hero-logged-in .home-hero-desktop-copy { display: none; }
+  .home-hero-logged-in .home-hero-mobile-copy { display: inline; }
+  .home-hero-logged-in .home-hero-form {
+    width: 100%; max-width: none; margin-top: 6.71vw;
+  }
+  .home-hero-logged-in .hero-composer {
+    box-sizing: border-box; height: 32.66vw; min-height: 116px; padding: 16px 5.43vw;
+    display: flex; flex-direction: column; justify-content: space-between; border-radius: 32px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.28);
+  }
+  .home-hero-logged-in .home-prompt-textarea {
+    box-sizing: border-box; height: 2.8em; min-height: 0; padding: 0;
+    font-size: clamp(14.5px, 4.03vw, 18px); line-height: 1.4;
+  }
+  .home-hero-logged-in .hero-composer > div { flex: none; margin-top: 0; }
+  .home-hero-logged-in .home-hero-submit {
+    height: clamp(32px, 8.5vw, 38px); padding: 0 16px; border-radius: 999px; font-size: 14px;
+  }
+  .home-bottom-nav {
+    position: fixed; z-index: 45; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    width: min(355px, 79.4vw); height: max(54px, 15.2vw); box-sizing: border-box;
+    display: flex; align-items: center; gap: 4px; padding: 6px; transform: translateX(-50%);
+    border: 1px solid rgba(93, 77, 129, 0.15); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 24px rgba(31, 24, 51, 0.14), 0 2px 5px rgba(31, 24, 51, 0.08);
+    backdrop-filter: blur(14px);
+  }
+  .home-bottom-nav button {
+    flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0 12px; border: 0; border-radius: 999px; color: #30303a; background: transparent;
+    font: inherit; font-size: clamp(13px, 3.58vw, 16px); cursor: pointer;
+  }
+  .home-bottom-nav button.is-active { color: #3e3187; background: #f0ecfb; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
