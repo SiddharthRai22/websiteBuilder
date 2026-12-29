@@ -114,8 +114,8 @@ const Home = () => {
     <>
     <div className="min-h-screen bg-[#faf8fd] text-obsidian flex flex-col" inert={Boolean(openLogin)}>
       {/* Sticky Navigation on Cream */}
-      <header ref={navRef} className="home-nav sticky top-0 z-50">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <header ref={navRef} className={`home-nav sticky top-0 z-50${userData ? "" : " home-nav-logged-out"}`}>
+        <div className="home-nav-inner max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <button
               type="button"
@@ -248,17 +248,26 @@ const Home = () => {
               </div>
             )}
 
-            {/* Mobile Hamburger Button (6px radius) */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#d8d8d8] bg-white shadow-sm text-obsidian cursor-pointer"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="home-mobile-menu"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
-            </button>
+            {!userData ? (
+              <button
+                type="button"
+                onClick={openAuth}
+                className="home-mobile-get-started md:hidden btn-inset-dark"
+              >
+                Get Started
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#d8d8d8] bg-white shadow-sm text-obsidian cursor-pointer"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="home-mobile-menu"
+              >
+                {mobileMenuOpen ? <X size={20} /> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
+              </button>
+            )}
           </div>
         </div>
 
@@ -288,7 +297,7 @@ const Home = () => {
       </header>
 
       {/* Website builder introduction */}
-      <section className="home-hero px-5 sm:px-8">
+      <section className={`home-hero px-5 sm:px-8${userData ? "" : " home-hero-logged-out"}`}>
         <HeroScatter />
         <div className="relative max-w-[880px] mx-auto text-center">
           <motion.div
@@ -298,14 +307,25 @@ const Home = () => {
           >
             <div className="hero-eyebrow">AI Website Studio</div>
             <h1 className="text-obsidian">
-              Build something you love,
-              <br />
-              just by describing it.
+              {!userData ? (
+                <>
+                  <span className="home-hero-desktop-copy">Build something you love,<br />just by describing it.</span>
+                  <span className="home-hero-mobile-copy">Build something<br />you love</span>
+                </>
+              ) : (
+                <>Build something you love,<br />just by describing it.</>
+              )}
             </h1>
 
             <p className="mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate">
-              Share your vision, and let AI craft a modern, responsive website
-              ready to refine in the editor and launch.
+              {!userData ? (
+                <>
+                  <span className="home-hero-desktop-copy">Share your vision, and let AI craft a modern, responsive website ready to refine in the editor and launch.</span>
+                  <span className="home-hero-mobile-copy">Dream it, describe it, launch it.</span>
+                </>
+              ) : (
+                <>Share your vision, and let AI craft a modern, responsive website ready to refine in the editor and launch.</>
+              )}
             </p>
           </motion.div>
 
@@ -315,7 +335,7 @@ const Home = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="mt-10 max-w-[740px] mx-auto text-left"
+            className="home-hero-form mt-10 max-w-[740px] mx-auto text-left"
           >
             <div className="hero-composer">
               <PromptTextarea
@@ -325,14 +345,14 @@ const Home = () => {
                   setHeroPrompt(e.target.value);
                   }}
                 placeholder="Ask WebGen.ai to create a website for..."
-                className="w-full bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none"
+                className="home-prompt-textarea w-full bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none"
               />
 
               <div className="mt-3 flex items-center justify-end gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
-                    className="btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
+                    className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
                   >
                     <span>{userData ? "Start Building" : "Get Started"}</span>
                     <ArrowUp size={15} />

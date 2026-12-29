@@ -67,6 +67,7 @@
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(16px);
 }
+.home-hero-mobile-copy { display: none; }
 .home-hero {
   position: relative;
   overflow: hidden;
@@ -247,6 +248,70 @@
   .sample-site { min-height: 190px; }
   .studio-canvas { width: calc(100% - 16px); margin: 8px; }
   .hero-composer > div { gap: 8px; }
+}
+@media (max-width: 767px) {
+  .home-nav-logged-out .home-nav-inner {
+    padding-left: 5.43vw;
+    padding-right: 5.43vw;
+  }
+  .home-mobile-get-started {
+    width: 120px;
+    height: 38px;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .home-hero-logged-out {
+    padding: max(72px, calc(43vw - 64px)) 13px calc(54.3vw);
+  }
+  .home-hero-logged-out .hero-eyebrow { display: none; }
+  .home-hero-logged-out h1 {
+    font-size: clamp(32px, 9.05vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .home-hero-logged-out .home-hero-desktop-copy { display: none; }
+  .home-hero-logged-out .home-hero-mobile-copy { display: inline; }
+  .home-hero-logged-out p {
+    margin-top: 5.43vw;
+    font-size: clamp(14.5px, 4.07vw, 18px);
+    line-height: 1.35;
+  }
+  .home-hero-logged-out .home-hero-form {
+    width: 100%;
+    max-width: none;
+    margin-top: 9.05vw;
+  }
+  .home-hero-logged-out .hero-composer {
+    box-sizing: border-box;
+    height: 33vw;
+    min-height: 116px;
+    padding: 16px 5.43vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 32px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.28);
+  }
+  .home-hero-logged-out .home-prompt-textarea {
+    box-sizing: border-box;
+    height: 2.8em;
+    min-height: 0;
+    padding: 0;
+    font-size: clamp(14.5px, 4.07vw, 18px);
+    line-height: 1.4;
+  }
+  .home-hero-logged-out .hero-composer > div {
+    flex: none;
+    margin-top: 0;
+  }
+  .home-hero-logged-out .home-hero-submit {
+    height: clamp(32px, 8.6vw, 38px);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
