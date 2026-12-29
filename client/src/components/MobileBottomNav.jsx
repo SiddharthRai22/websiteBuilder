@@ -6,14 +6,14 @@ const HomeIcon = ({ selected }) => (
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
     <path
       d="M3.35 11.55 11.8 3.9a1.8 1.8 0 0 1 2.4 0l8.45 7.65a1.55 1.55 0 0 1-2.08 2.3l-.87-.78v6.55a3.1 3.1 0 0 1-3.1 3.1H9.2a3.1 3.1 0 0 1-3.1-3.1v-6.55l-.87.78a1.55 1.55 0 0 1-2.08-2.3Z"
-      fill={selected ? "#fff" : "none"}
-      stroke={selected ? "#111" : "currentColor"}
-      strokeWidth={selected ? "1.2" : "2"}
+      fill={selected ? "#111" : "#fff"}
+      stroke="#111"
+      strokeWidth="1.2"
       strokeLinejoin="round"
     />
     <path
       d="M8.2 18h9.6"
-      stroke={selected ? "#111" : "currentColor"}
+      stroke={selected ? "#fff" : "#111"}
       strokeWidth="2.1"
       strokeLinecap="round"
     />
