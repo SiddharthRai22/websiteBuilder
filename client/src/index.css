@@ -263,6 +263,9 @@
     line-height: 1;
   }
   .home-hero-logged-out {
+    box-sizing: border-box;
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
     padding: max(72px, calc(43vw - 64px)) 13px calc(54.3vw);
   }
   .home-hero-logged-out .hero-eyebrow { display: none; }
