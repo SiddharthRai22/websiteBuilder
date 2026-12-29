@@ -4,10 +4,7 @@ import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
   ArrowUp,
-  ChevronRight,
   Coins,
-  House,
-  LayoutGrid,
   LogOut,
   UserRound,
   Sparkles,
@@ -17,9 +14,10 @@ import {
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import PromptTextarea from "../components/PromptTextarea";
+import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
 
 
@@ -70,7 +68,6 @@ const Home = () => {
     setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
-  const location = useLocation();
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
 
   const openAuth = () => {
@@ -271,11 +268,7 @@ const Home = () => {
                   aria-expanded={mobileProfileOpen}
                   aria-controls="home-mobile-profile-menu"
                 >
-                  <img
-                    src={userData?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name || "User")}`}
-                    alt={userData?.name || "Profile"}
-                    referrerPolicy="no-referrer"
-                  />
+                  <span aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
                 </button>
                 <AnimatePresence>
                   {mobileProfileOpen && (
@@ -294,15 +287,16 @@ const Home = () => {
                           <span>{userData.email}</span>
                         </div>
                       </div>
-                      <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
-                        <Coins size={17} />
-                        <span>{userData.credits ?? 0} credits</span>
-                        <ChevronRight size={16} />
-                      </button>
-                      <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
-                        <LogOut size={16} />
-                        <span>Logout</span>
-                      </button>
+                      <div className="home-mobile-profile-actions">
+                        <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
+                          <Coins size={17} />
+                          <span>{userData.credits ?? 0} credits</span>
+                        </button>
+                        <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
+                          <LogOut size={16} />
+                          <span>Logout</span>
+                        </button>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -385,28 +379,7 @@ const Home = () => {
         </div>
       </section>
 
-      {userData && (
-        <nav className="home-bottom-nav md:hidden" aria-label="Main navigation">
-          <button
-            type="button"
-            className={location.pathname === "/" ? "is-active" : ""}
-            aria-current={location.pathname === "/" ? "page" : undefined}
-            onClick={() => navigate("/")}
-          >
-            <House size={20} strokeWidth={2} />
-            <span>Home</span>
-          </button>
-          <button
-            type="button"
-            className={location.pathname === "/projects" ? "is-active" : ""}
-            aria-current={location.pathname === "/projects" ? "page" : undefined}
-            onClick={() => navigate("/projects")}
-          >
-            <LayoutGrid size={20} strokeWidth={2} />
-            <span>Projects</span>
-          </button>
-        </nav>
-      )}
+      {userData && <MobileBottomNav />}
 
       {!userData && <StudioShowcase />}
 

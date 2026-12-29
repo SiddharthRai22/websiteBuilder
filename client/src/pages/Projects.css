@@ -251,7 +251,7 @@
   .projects-credits svg { width: 14px; height: 14px; }
   .projects-new-button { padding: 0 12px; }
   .projects-new-button svg { width: 15px; height: 15px; }
-  .projects-main { width: calc(100% - 28px); padding-top: 18px; }
+  .projects-main { width: calc(100% - 28px); padding-top: 18px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
   .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .projects-card { padding: 8px; border-radius: 17px; }
   .projects-card-meta { padding-top: 11px; }

@@ -11,6 +11,7 @@ import {
   Share2,
 } from "lucide-react";
 import { serverUrl } from "../App";
+import MobileBottomNav from "../components/MobileBottomNav";
 import "./Projects.css";
 
 const Projects = () => {
@@ -187,6 +188,8 @@ const Projects = () => {
           </div>
         )}
       </main>
+
+      {userData && <MobileBottomNav />}
 
     </div>
   );
