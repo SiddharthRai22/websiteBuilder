@@ -64,10 +64,10 @@ const Home = () => {
     const escape = (event) => {
       if (event.key === "Escape") setOpenProfile(false);
     };
-    document.addEventListener("pointerdown", outside);
+    document.addEventListener("click", outside);
     document.addEventListener("keydown", escape);
     return () => {
-      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("click", outside);
       document.removeEventListener("keydown", escape);
     };
   }, [openProfile]);
@@ -75,9 +75,9 @@ const Home = () => {
     if (!mobileProfileOpen) return;
     const outside = (e) => { if (!mobileProfileRef.current?.contains(e.target)) setMobileProfileOpen(false); };
     const escape = (e) => { if (e.key === "Escape") setMobileProfileOpen(false); };
-    document.addEventListener("pointerdown", outside);
+    document.addEventListener("click", outside);
     document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+    return () => { document.removeEventListener("click", outside); document.removeEventListener("keydown", escape); };
   }, [mobileProfileOpen]);
   const handleLogOut = useLogout(() => {
     setOpenProfile(false);
@@ -86,6 +86,7 @@ const Home = () => {
   const navigate = useNavigate();
   const handleOpenPricing = (event) => {
     event.preventDefault();
+    event.stopPropagation();
     setOpenProfile(false);
     setMobileProfileOpen(false);
     navigate("/pricing");
