@@ -272,10 +272,8 @@
   padding: 72px 0 24px;
 }
 .home-footer-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: clamp(36px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
 }
 .home-footer-logo {
   display: flex;
@@ -299,7 +297,10 @@
 .home-footer-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 5vw, 72px);
+  width: 100%;
+  max-width: 760px;
+  gap: clamp(32px, 8vw, 112px);
+  margin-top: 48px;
 }
 .home-footer-link-group {
   min-width: 0;
@@ -334,18 +335,29 @@
   text-underline-offset: 4px;
 }
 .home-footer-bottom {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
-  margin-top: 38px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(26, 26, 29, 0.12);
 }
+.home-footer-copyright,
+.home-footer-tagline {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.home-footer-copyright { justify-self: start; }
+.home-footer-tagline { justify-self: center; }
 .home-footer-social {
   display: flex;
   align-items: center;
   gap: 24px;
   color: #252427;
   pointer-events: none;
+  justify-self: end;
 }
 .home-footer-social svg {
   display: block;
@@ -353,16 +365,6 @@
   height: 22px;
   flex: none;
   fill: currentColor;
-}
-.home-footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 24px;
-  color: #666;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: right;
 }
 .home-footer-art-wrap {
   position: relative;
@@ -405,28 +407,27 @@
   }
   .home-footer-inner {
     width: 100%;
-    padding: 48px 24px 28px;
-  }
-  .home-footer-columns {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    padding: 48px 24px 16px;
   }
   .home-footer-logo { margin-bottom: 15px; }
-  .home-footer-links { gap: 24px; }
+  .home-footer-links {
+    max-width: none;
+    gap: 24px;
+    margin-top: 32px;
+  }
   .home-footer-link-group { gap: 10px; }
   .home-footer-bottom {
-    align-items: flex-start;
+    display: flex;
+    align-items: center;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 30px;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 20px;
+    text-align: center;
   }
-  .home-footer-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 7px;
-    text-align: left;
-  }
+  .home-footer-social { order: 0; }
+  .home-footer-copyright { order: 1; }
+  .home-footer-tagline { order: 2; }
   .home-footer-art-wrap { height: 180px; margin-top: 0; }
 }
 
