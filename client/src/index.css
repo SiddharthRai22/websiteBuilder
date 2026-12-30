@@ -443,11 +443,33 @@
   .home-nav nav button {
     padding: 8px 12px;
     border-radius: 8px;
-    color: #3d3d3d;
+    color: #6b5a52;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    outline: none;
+    text-decoration: none;
     font-size: 14px;
     font-weight: 500;
+    transition: color 200ms ease;
   }
-  .home-nav nav button:hover { background: #f0eef3; }
+  .home-nav nav button:hover,
+  .home-nav nav button:active,
+  .home-nav nav button[aria-current="page"] {
+    color: #1f1612;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-decoration: none;
+  }
+  .home-nav nav button:focus:not(:focus-visible) { outline: none; }
+  .home-nav nav button:focus-visible {
+    color: #1f1612;
+    outline: 1px solid #1f1612;
+    outline-offset: 3px;
+    box-shadow: none;
+    text-decoration: none;
+  }
 }
 
 .projects-desktop-header { display: none; }
