@@ -370,7 +370,7 @@ const Home = () => {
               <nav className="home-footer-link-group" aria-label="Product">
                 <span>Product</span>
                 <button type="button" onClick={() => navigate("/")}>Home</button>
-                <button type="button" onClick={() => navigate("/pricing")}>Pricing</button>
+                <button type="button" onClick={() => { navigate("/pricing"); window.scrollTo(0, 0); }}>Pricing</button>
               </nav>
 
               <nav className="home-footer-link-group" aria-label="Workspace">
