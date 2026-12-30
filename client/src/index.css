@@ -271,7 +271,6 @@
   .home-nav nav button:hover { background: #f0eef3; }
 }
 
-.shared-home-nav { display: none; }
 .projects-desktop-header { display: none; }
 @media (min-width: 768px) {
   .pricing-nav { display: none; }
