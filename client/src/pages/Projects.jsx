@@ -5,7 +5,6 @@ import axios from "axios";
 import {
   ArrowLeft,
   Check,
-  Coins,
   Plus,
   Rocket,
   Share2,
@@ -13,6 +12,7 @@ import {
 import { serverUrl } from "../App";
 import MobileBottomNav from "../components/MobileBottomNav";
 import HomeNavbar from "../components/HomeNavbar";
+import CreditIcon from "../components/CreditIcon";
 import "./Projects.css";
 
 const Projects = () => {
@@ -100,7 +100,7 @@ const Projects = () => {
               className="projects-credits"
               aria-label={`${userData?.credits ?? 0} credits. View pricing`}
             >
-              <Coins size={16} />
+              <CreditIcon size={16} />
               <span>{userData?.credits ?? 0} credits</span>
             </button>
             <button

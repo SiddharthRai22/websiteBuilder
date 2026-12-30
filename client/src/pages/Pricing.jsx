@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Check, Coins, UserRound, X, House, LayoutGrid } from "lucide-react";
+import { Check, UserRound, X, House, LayoutGrid } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
@@ -8,6 +8,7 @@ import useLogout from "../hooks/useLogout";
 import BrandMark from "../components/BrandMark";
 import HomeNavbar from "../components/HomeNavbar";
 import LoginModal from "../components/LoginModal";
+import CreditIcon from "../components/CreditIcon";
 import "./Pricing.css";
 
 const plans = [
@@ -123,7 +124,7 @@ export default function Pricing() {
                   </span>
                 </div>
                 <p className="pricing-description">{plan.description}</p>
-                <div className="pricing-credits"><Coins size={15} /> {plan.credits} Credits</div>
+                <div className="pricing-credits"><CreditIcon size={15} /> {plan.credits} Credits</div>
                 <ul>
                   {plans.flatMap((p, group) => p.features.map((feature) => ({ feature, included: group <= index }))).map(({ feature, included }) =>
                     <li key={feature} className={included ? "" : "excluded"}>

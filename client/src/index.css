@@ -440,6 +440,7 @@
   .home-mobile-logout {
     color: #fff; background: #111; border: 1px solid #111;
   }
+  .account-menu-desktop { display: none; }
   .home-hero-logged-in {
     box-sizing: border-box; min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px);
     padding: 28px 13px;
@@ -465,6 +466,109 @@
   .home-hero-logged-in .hero-composer > div { flex: none; margin-top: 0; }
   .home-hero-logged-in .home-hero-submit {
     height: clamp(32px, 8.5vw, 38px); padding: 0 16px; border-radius: 999px; font-size: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .account-menu-desktop {
+    position: relative;
+    display: block;
+    flex: none;
+  }
+  .desktop-account-avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #5b35b5;
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .account-menu-desktop .home-mobile-profile-menu {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    box-sizing: border-box;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #eceaf3;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(31, 24, 51, 0.14), 0 2px 6px rgba(31, 24, 51, 0.06);
+  }
+  .account-menu-desktop .home-mobile-profile-identity {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 2px 10px;
+  }
+  .account-menu-desktop .home-mobile-profile-icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #45328f;
+    background: #f0ecfb;
+  }
+  .account-menu-desktop .home-mobile-profile-identity p {
+    margin: 0;
+    color: #202027;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .account-menu-desktop .home-mobile-profile-identity span:not(.home-mobile-profile-icon) {
+    display: block;
+    overflow: hidden;
+    color: #777683;
+    font-size: 12px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .account-menu-desktop .home-mobile-profile-actions { display: flex; gap: 12px; }
+  .account-menu-desktop .home-mobile-credits,
+  .account-menu-desktop .home-mobile-logout {
+    min-width: 0;
+    height: 46px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(17, 17, 17, 0.1);
+    cursor: pointer;
+  }
+  .account-menu-desktop .home-mobile-credits {
+    color: #111;
+    background: #fff;
+    border: 1px solid #111;
+  }
+  .account-menu-desktop .home-mobile-credits svg { flex: none; }
+  .account-menu-desktop .home-mobile-logout {
+    color: #fff;
+    background: #111;
+    border: 1px solid #111;
   }
 }
 @media (prefers-reduced-motion: reduce) {

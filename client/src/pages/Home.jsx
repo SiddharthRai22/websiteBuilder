@@ -1,12 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
   ArrowUp,
-  Coins,
-  LogOut,
-  UserRound,
   Sparkles,
   Smartphone,
   Rocket,
@@ -16,6 +12,7 @@ import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
 import { useLocation, useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
+import AvatarMenu from "../components/AvatarMenu";
 import HomeNavbar from "../components/HomeNavbar";
 import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
@@ -50,11 +47,8 @@ const Home = () => {
   const [openLogin, setOpenLogin] = useState(false);
   const loginTrigger = useRef(null);
   const { userData, userLoading } = useSelector((state) => state.user);
-  const [openProfile, setOpenProfile] = useState(false);
-  const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
-  const mobileProfileRef = useRef(null);
   useEffect(() => {
     const nav = document.querySelector(".home-nav");
     if (!nav) return;
@@ -63,18 +57,7 @@ const Home = () => {
     window.addEventListener("scroll", updateScrolledState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrolledState);
   }, []);
-  useEffect(() => {
-    if (!mobileProfileOpen) return;
-    const outside = (e) => { if (!mobileProfileRef.current?.contains(e.target)) setMobileProfileOpen(false); };
-    const escape = (e) => { if (e.key === "Escape") setMobileProfileOpen(false); };
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
-  }, [mobileProfileOpen]);
-  const handleLogOut = useLogout(() => {
-    setOpenProfile(false);
-    setMobileProfileOpen(false);
-  });
+  const handleLogOut = useLogout();
   const navigate = useNavigate();
   const location = useLocation();
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
@@ -179,18 +162,8 @@ const Home = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            {userData && (
-              <button
-                type="button"
-                onClick={() => navigate("/pricing")}
-                className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-bone border border-[#eaebee] text-[14px] font-normal text-obsidian hover:border-[rgba(0,0,0,0.4)] transition-colors cursor-pointer"
-              >
-                <Coins size={14} className="text-[#666666]" />
-                <span>{userData.credits} credits</span>
-              </button>
-            )}
-
             {!userData ? (
+              <>
               <div className="hidden md:flex items-center gap-3">
                 <button
                   type="button"
@@ -207,78 +180,6 @@ const Home = () => {
                   Get Started
                 </button>
               </div>
-            ) : (
-              <div className="relative hidden md:block">
-                <button
-                  type="button"
-                  onClick={() => setOpenProfile(!openProfile)}
-                  className="flex items-center gap-2 rounded-[8px] p-0.5 hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
-                  aria-label="Account menu"
-                >
-                  <img
-                    src={
-                      userData?.avatar ||
-                      `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        userData.name || "User",
-                      )}`
-                    }
-                    alt={userData?.name || "Profile"}
-                    referrerPolicy="no-referrer"
-                    className="w-8 h-8 rounded-[8px] border border-[#eaebee] object-cover"
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {openProfile && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-60 rounded-[8px] bg-[#faf8fd] border border-[#eaebee] shadow-control overflow-hidden z-50"
-                    >
-                      <div className="px-4 py-3 border-b border-[#eaebee]">
-                        <p className="text-[14px] font-semibold text-obsidian truncate">
-                          {userData.name}
-                        </p>
-                        <p className="text-[12px] text-[#666666] truncate">
-                          {userData.email}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpenProfile(false);
-                          navigate("/projects");
-                        }}
-                        className="w-full px-4 py-2.5 text-left text-[14px] text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
-                      >
-                        Projects
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpenProfile(false);
-                          navigate("/generate");
-                        }}
-                        className="w-full px-4 py-2.5 text-left text-[14px] text-obsidian hover:bg-[rgba(0,0,0,0.04)] transition-colors cursor-pointer"
-                      >
-                        New Website
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleLogOut}
-                        className="w-full px-4 py-2.5 text-left text-[14px] text-[#666666] hover:text-obsidian hover:bg-[rgba(0,0,0,0.04)] border-t border-[#eaebee] transition-colors cursor-pointer"
-                      >
-                        Log Out
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )}
-
-            {!userData ? (
               <button
                 type="button"
                 onClick={openAuth}
@@ -286,50 +187,8 @@ const Home = () => {
               >
                 Get Started
               </button>
-            ) : (
-              <div className="home-mobile-profile md:hidden" ref={mobileProfileRef}>
-                <button
-                  type="button"
-                  onClick={() => setMobileProfileOpen((open) => !open)}
-                  className="home-mobile-avatar"
-                  aria-label="Open profile menu"
-                  aria-expanded={mobileProfileOpen}
-                  aria-controls="home-mobile-profile-menu"
-                >
-                  <span aria-hidden="true">{firstName.charAt(0).toUpperCase()}</span>
-                </button>
-                <AnimatePresence>
-                  {mobileProfileOpen && (
-                    <motion.div
-                      id="home-mobile-profile-menu"
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.15 }}
-                      className="home-mobile-profile-menu"
-                    >
-                      <div className="home-mobile-profile-identity">
-                        <span className="home-mobile-profile-icon"><UserRound size={19} /></span>
-                        <div className="min-w-0">
-                          <p>{userData.name}</p>
-                          <span>{userData.email}</span>
-                        </div>
-                      </div>
-                      <div className="home-mobile-profile-actions">
-                        <button type="button" className="home-mobile-credits" onClick={() => { setMobileProfileOpen(false); navigate("/pricing"); }}>
-                          <Coins size={17} />
-                          <span>{userData.credits ?? 0} credits</span>
-                        </button>
-                        <button type="button" className="home-mobile-logout" onClick={handleLogOut}>
-                          <LogOut size={16} />
-                          <span>Logout</span>
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )}
+              </>
+            ) : <AvatarMenu userData={userData} variant="mobile" onCredits={() => navigate("/pricing")} onLogout={handleLogOut} />}
           </div>
         </div>
 
