@@ -306,7 +306,8 @@ const Home = () => {
 
       </header>
 
-      {/* Website builder introduction */}
+      {/* Shared hero and studio preview scene */}
+      <div className="home-hero-scene">
       <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
         <div className="relative max-w-[880px] mx-auto text-center">
@@ -362,9 +363,14 @@ const Home = () => {
         </div>
       </section>
 
-      {userData && <MobileBottomNav />}
+      <svg className="home-hero-torn-edge" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#faf8fd" d="M0 20 22 18 39 22 56 15 74 18 91 13 107 19 124 16 143 22 163 17 180 21 198 14 217 19 234 16 252 22 271 18 292 21 310 15 329 20 349 16 369 22 389 17 408 20 428 14 447 19 468 16 487 22 507 18 527 21 546 14 565 20 584 16 605 22 624 18 645 20 665 15 685 20 704 17 724 23 744 18 764 21 784 14 804 20 824 16 844 22 863 18 884 21 904 15 924 20 944 17 964 23 984 18 1004 20 1024 14 1044 19 1064 16 1084 22 1104 18 1124 21 1144 15 1164 20 1184 17 1204 23 1224 18 1244 21 1264 14 1284 20 1304 16 1324 22 1344 18 1364 21 1384 15 1404 20 1422 17 1440 21V50H0Z" />
+        <g fill="#d9d5df" opacity=".72"><circle cx="42" cy="31" r="1.2"/><circle cx="91" cy="26" r=".9"/><circle cx="151" cy="34" r="1.1"/><circle cx="218" cy="27" r=".8"/><circle cx="281" cy="33" r="1.2"/><circle cx="344" cy="27" r=".8"/><circle cx="412" cy="34" r="1"/><circle cx="480" cy="28" r="1.2"/><circle cx="548" cy="34" r=".9"/><circle cx="616" cy="27" r="1.1"/><circle cx="682" cy="33" r=".8"/><circle cx="752" cy="28" r="1.2"/><circle cx="818" cy="34" r=".9"/><circle cx="886" cy="27" r="1.1"/><circle cx="954" cy="33" r=".8"/><circle cx="1021" cy="28" r="1.2"/><circle cx="1088" cy="34" r=".9"/><circle cx="1156" cy="27" r="1.1"/><circle cx="1224" cy="33" r=".8"/><circle cx="1292" cy="28" r="1.2"/><circle cx="1360" cy="34" r=".9"/></g>
+      </svg>
+      <StudioShowcase />
+      </div>
 
-      {!userData && <StudioShowcase />}
+      {userData && <MobileBottomNav />}
 
       {/* Stats Bar & Feature Cards (Logged Out View) */}
       {!userData && (
