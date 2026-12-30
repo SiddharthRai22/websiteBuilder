@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
+import footerField from "../assets/footer-field.webp";
 import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
@@ -354,73 +355,47 @@ const Home = () => {
         </section>
       )}
 
-      {/* Footer Container with Warm Wash */}
-      <footer className="mt-auto max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-10 pt-8">
-        <div className="rounded-[8px] border border-[#eaebee] footer-warm-wash p-8 sm:p-10">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pb-8 border-b border-[#eaebee]">
-            <div className="sm:col-span-6">
-              <div className="flex items-center gap-2 mb-3">
+      <footer className="home-footer mt-auto">
+        <div className="home-footer-inner">
+          <div className="home-footer-columns">
+            <div className="home-footer-brand">
+              <div className="home-footer-logo">
                 <BrandMark size={30} />
-                <span className="text-[18px] font-semibold tracking-[-0.03em] text-obsidian">
-                  WebGen.ai
-                </span>
+                <span>WebGen.ai</span>
               </div>
-              <p className="text-[14px] text-[#666666] max-w-xs leading-[1.5]">
-                Turn ideas into responsive, production-ready websites with AI.
-              </p>
+              <p>Turn ideas into responsive, production-ready websites with AI.</p>
             </div>
 
-            <div className="sm:col-span-3 flex flex-col gap-2.5">
-              <span className="text-[14px] font-semibold text-obsidian mb-1">
-                Product
-              </span>
-              <button
-                type="button"
-                onClick={() => navigate("/")}
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Home
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/pricing")}
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Pricing
-              </button>
-            </div>
+            <div className="home-footer-links">
+              <nav className="home-footer-link-group" aria-label="Product">
+                <span>Product</span>
+                <button type="button" onClick={() => navigate("/")}>Home</button>
+                <button type="button" onClick={() => navigate("/pricing")}>Pricing</button>
+              </nav>
 
-            <div className="sm:col-span-3 flex flex-col gap-2.5">
-              <span className="text-[14px] font-semibold text-obsidian mb-1">
-                Workspace
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  userData ? navigate("/projects") : openAuth()
-                }
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Projects
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  userData ? navigate("/generate") : openAuth()
-                }
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                New Website
-              </button>
+              <nav className="home-footer-link-group" aria-label="Workspace">
+                <span>Workspace</span>
+                <button type="button" onClick={() => userData ? navigate("/projects") : openAuth()}>Projects</button>
+                <button type="button" onClick={() => userData ? navigate("/generate") : openAuth()}>New Website</button>
+              </nav>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#666666]">
-            <span>
-              &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
-            </span>
-            <span>Designed for effortless creation.</span>
+          <div className="home-footer-bottom">
+            <div className="home-footer-social" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.8V8.2l6.5 3.8-6.5 3.8Z" /></svg>
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" /></svg>
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.5 1.6-1.5h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4Z" /></svg>
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M7.1 2h9.8A5.1 5.1 0 0 1 22 7.1v9.8a5.1 5.1 0 0 1-5.1 5.1H7.1A5.1 5.1 0 0 1 2 16.9V7.1A5.1 5.1 0 0 1 7.1 2Zm0 2A3.1 3.1 0 0 0 4 7.1v9.8A3.1 3.1 0 0 0 7.1 20h9.8a3.1 3.1 0 0 0 3.1-3.1V7.1A3.1 3.1 0 0 0 16.9 4H7.1Zm4.9 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" /></svg>
+            </div>
+            <div className="home-footer-meta">
+              <span>&copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.</span>
+              <span>Designed for effortless creation.</span>
+            </div>
           </div>
+        </div>
+        <div className="home-footer-art-wrap" aria-hidden="true">
+          <img src={footerField} alt="" loading="lazy" />
         </div>
       </footer>
 
