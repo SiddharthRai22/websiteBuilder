@@ -65,7 +65,7 @@
 .home-nav {
   background: transparent;
   border-bottom: 1px solid transparent;
-  backdrop-filter: blur(16px);
+  backdrop-filter: none;
 }
 .home-hero-mobile-copy { display: none; }
 .home-hero {
@@ -116,7 +116,7 @@
   font-weight: 700;
   letter-spacing: -0.055em;
 }
-.hero-scatter { position: absolute; inset: 0; pointer-events: none; }
+.hero-scatter { display: none; }
 .hero-scatter svg { position: absolute; stroke-width: 1.8; }
 .hero-scatter .scatter-one { top: 24%; left: 12%; color: #a85de0; transform: rotate(-18deg); }
 .hero-scatter .scatter-two { top: 48%; left: 6%; color: #ee9459; transform: rotate(15deg); }
