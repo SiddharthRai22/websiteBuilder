@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
