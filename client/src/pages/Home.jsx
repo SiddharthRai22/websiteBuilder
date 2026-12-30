@@ -363,7 +363,7 @@ const Home = () => {
       </section>
 
       {userData && <MobileBottomNav />}
-      {!userData && <StudioShowcase />}
+      <StudioShowcase />
 
       {/* Stats Bar & Feature Cards (Logged Out View) */}
       {!userData && (
