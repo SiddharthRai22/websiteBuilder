@@ -354,71 +354,51 @@ const Home = () => {
         </section>
       )}
 
-      {/* Footer Container with Warm Wash */}
-      <footer className="mt-auto max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-10 pt-8">
-        <div className="rounded-[8px] border border-[#eaebee] footer-warm-wash p-8 sm:p-10">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pb-8 border-b border-[#eaebee]">
-            <div className="sm:col-span-6">
-              <div className="flex items-center gap-2 mb-3">
-                <BrandMark size={30} />
-                <span className="text-[18px] font-semibold tracking-[-0.03em] text-obsidian">
-                  WebGen.ai
-                </span>
+      <footer className="site-footer mt-auto">
+        <svg className="site-footer-contours" viewBox="0 0 1600 500" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.25" vectorEffect="non-scaling-stroke">
+            <path d="M-40 132 C120 82 176 205 328 160 S550 112 692 175 942 234 1090 174 1340 92 1640 160" />
+            <path d="M-40 154 C112 103 178 224 330 180 S552 132 693 197 944 255 1092 195 1344 114 1640 181" />
+            <path d="M-40 178 C108 128 180 246 332 203 S554 156 694 220 946 279 1094 219 1346 139 1640 206" />
+            <path d="M-40 204 C104 154 182 270 334 229 S556 182 696 247 948 305 1096 245 1348 165 1640 234" />
+            <path d="M-40 230 C100 180 184 294 336 255 S558 208 698 274 950 332 1098 272 1350 192 1640 262" />
+            <path d="M-40 257 C96 207 186 320 338 282 S560 236 700 301 952 359 1100 300 1352 220 1640 291" />
+            <path d="M-40 285 C92 235 188 346 340 309 S562 264 702 329 954 387 1102 329 1354 248 1640 321" />
+            <path d="M-40 313 C88 263 190 373 342 337 S564 292 704 358 956 415 1104 357 1356 276 1640 351" />
+            <path d="M-40 342 C84 292 192 401 344 366 S566 322 706 387 958 444 1106 386 1358 305 1640 381" />
+            <path d="M-40 371 C80 321 194 430 346 396 S568 351 708 417 960 474 1108 416 1360 334 1640 412" />
+            <path d="M-40 400 C76 350 196 458 348 425 S570 381 710 446 962 503 1110 445 1362 363 1640 442" />
+            <path d="M-40 430 C72 380 198 486 350 454 S572 411 712 476 964 532 1112 474 1364 392 1640 472" />
+            <path d="M-40 460 C68 410 200 514 352 483 S574 440 714 506 966 561 1114 503 1366 420 1640 502" />
+          </g>
+        </svg>
+        <div className="site-footer-inner">
+          <div className="site-footer-main">
+            <div className="site-footer-brand">
+              <div className="site-footer-logo">
+                <BrandMark size={34} />
+                <span>WebGen.ai</span>
               </div>
-              <p className="text-[14px] text-[#666666] max-w-xs leading-[1.5]">
-                Turn ideas into responsive, production-ready websites with AI.
-              </p>
+              <p>Turn ideas into responsive, production-ready websites with AI.</p>
             </div>
 
-            <div className="sm:col-span-3 flex flex-col gap-2.5">
-              <span className="text-[14px] font-semibold text-obsidian mb-1">
-                Product
-              </span>
-              <button
-                type="button"
-                onClick={() => navigate("/")}
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Home
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/pricing")}
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Pricing
-              </button>
-            </div>
+            <div className="site-footer-link-groups">
+              <nav className="site-footer-link-group" aria-label="Product">
+                <span>Product</span>
+                <button type="button" onClick={() => navigate("/")}>Home</button>
+                <button type="button" onClick={() => navigate("/pricing")}>Pricing</button>
+              </nav>
 
-            <div className="sm:col-span-3 flex flex-col gap-2.5">
-              <span className="text-[14px] font-semibold text-obsidian mb-1">
-                Workspace
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  userData ? navigate("/projects") : openAuth()
-                }
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                Projects
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  userData ? navigate("/generate") : openAuth()
-                }
-                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-              >
-                New Website
-              </button>
+              <nav className="site-footer-link-group" aria-label="Workspace">
+                <span>Workspace</span>
+                <button type="button" onClick={() => userData ? navigate("/projects") : openAuth()}>Projects</button>
+                <button type="button" onClick={() => userData ? navigate("/generate") : openAuth()}>New Website</button>
+              </nav>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#666666]">
-            <span>
-              &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
-            </span>
+          <div className="site-footer-bottom">
+            <span>&copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.</span>
             <span>Designed for effortless creation.</span>
           </div>
         </div>
