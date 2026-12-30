@@ -424,3 +424,30 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Floating warm-glass home navigation */
+.home-nav,
+.home-nav.is-scrolled {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 1420px;
+  height: 68px;
+  margin: 16px auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 88% 50%, rgba(255, 198, 151, 0.18), transparent 38%), rgba(255, 244, 232, 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 30px rgba(120, 70, 30, 0.12);
+}
+.home-nav-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding-left: 24px;
+  padding-right: 12px;
+}
