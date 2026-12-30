@@ -4,7 +4,7 @@ import footerField from "../assets/footer-field.webp";
 import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
-  ArrowUp,
+  ArrowRight,
   Sparkles,
   Smartphone,
   Rocket,
@@ -240,7 +240,7 @@ const Home = () => {
               className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{userData ? "Start Building" : "Get Started"}</span>
-              <ArrowUp size={15} />
+              <ArrowRight size={15} />
             </button>
           </motion.form>
 
