@@ -425,9 +425,9 @@
     padding-top: 20px;
     text-align: center;
   }
-  .home-footer-social { order: 0; }
-  .home-footer-copyright { order: 1; }
-  .home-footer-tagline { order: 2; }
+  .home-footer-tagline { order: 0; }
+  .home-footer-social { order: 1; }
+  .home-footer-copyright { order: 2; }
   .home-footer-art-wrap { height: 180px; margin-top: 0; }
 }
 
