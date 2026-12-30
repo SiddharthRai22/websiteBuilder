@@ -55,6 +55,14 @@ const Home = () => {
   const [heroPrompt, setHeroPrompt] = useState("");
   const mobileProfileRef = useRef(null);
   useEffect(() => {
+    const nav = document.querySelector(".home-nav");
+    if (!nav) return;
+    const updateScrolledState = () => nav.classList.toggle("is-scrolled", window.scrollY > 10);
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolledState);
+  }, []);
+  useEffect(() => {
     if (!mobileProfileOpen) return;
     const outside = (e) => { if (!mobileProfileRef.current?.contains(e.target)) setMobileProfileOpen(false); };
     const escape = (e) => { if (e.key === "Escape") setMobileProfileOpen(false); };

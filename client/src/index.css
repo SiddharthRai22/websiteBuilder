@@ -66,6 +66,13 @@
   background: transparent;
   border-bottom: 1px solid transparent;
   backdrop-filter: none;
+  box-shadow: 0 0 0 rgba(30, 26, 35, 0);
+  transition: background-color 200ms ease, backdrop-filter 200ms ease, box-shadow 200ms ease;
+}
+.home-nav.is-scrolled {
+  background: rgba(250, 248, 252, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(30, 26, 35, 0.08);
 }
 .home-hero-mobile-copy { display: none; }
 .home-hero {
