@@ -14,7 +14,7 @@ import {
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
 import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
@@ -75,7 +75,16 @@ const Home = () => {
     setMobileProfileOpen(false);
   });
   const navigate = useNavigate();
+  const location = useLocation();
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
+
+  const handleHomeNavClick = () => {
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    navigate("/");
+  };
 
   const openAuth = () => {
     loginTrigger.current = document.activeElement;
@@ -140,20 +149,30 @@ const Home = () => {
             <nav className="hidden md:flex items-center gap-6">
               <button
                 type="button"
-                onClick={() => navigate("/pricing")}
+                onClick={handleHomeNavClick}
+                aria-current={location.pathname === "/" ? "page" : undefined}
                 className="text-[16px] font-normal text-obsidian hover:opacity-70 transition-opacity cursor-pointer"
               >
-                Pricing
+                Home
               </button>
               {userData && (
                 <button
                   type="button"
                   onClick={() => navigate("/projects")}
+                  aria-current={location.pathname === "/projects" ? "page" : undefined}
                   className="text-[16px] font-normal text-obsidian hover:opacity-70 transition-opacity cursor-pointer"
                 >
                   Projects
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => navigate("/pricing")}
+                aria-current={location.pathname === "/pricing" ? "page" : undefined}
+                className="text-[16px] font-normal text-obsidian hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                Pricing
+              </button>
             </nav>
           </div>
 
