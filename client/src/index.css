@@ -479,7 +479,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   margin-inline: auto;
-  padding-top: 160px;
+  padding-top: clamp(220px, 32vh, 320px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -489,6 +489,7 @@
 .home-hero-content > form { width: 100%; }
 .home-hero-content.is-loading { visibility: hidden; }
 .home-hero h1 { overflow-wrap: anywhere; }
+.home-hero h1 > span { display: block; }
 @media (min-width: 768px) {
   .home-hero { min-height: max(100vh, 66.445vw); min-height: max(100dvh, 66.445vw); }
 }
@@ -506,16 +507,10 @@
   .home-hero-content {
     min-height: 100vh;
     min-height: 100dvh;
-    padding-top: 130px;
+    padding-top: clamp(170px, 28vh, 240px);
   }
+  .home-hero-logged-out h1 > span { display: inline; }
   .home-hero-logged-in p { display: block; }
   .home-hero-logged-out,
   .home-hero-logged-in { min-height: max(100vh, 150.48vw); min-height: max(100dvh, 150.48vw); }
-}
-@media (max-height: 700px) {
-  .home-hero-content p { margin-top: 12px; }
-  .home-hero-content .home-hero-form { margin-top: 24px; }
-}
-@media (max-width: 767px) and (max-height: 700px) {
-  .home-hero-content .home-hero-form { margin-top: 18px; }
 }

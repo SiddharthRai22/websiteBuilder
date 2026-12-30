@@ -324,9 +324,17 @@ const Home = () => {
             transition={{ duration: 0.45 }}
           >
             <h1 className="text-obsidian">
-              {userData
-                ? `What are we building today, ${firstName}?`
-                : "Build something you love, just by describing it."}
+              {userData ? (
+                <>
+                  <span>What are we building</span>
+                  <span>today, {firstName}?</span>
+                </>
+              ) : (
+                <>
+                  <span>Build something you love,</span>{" "}
+                  <span>just by describing it.</span>
+                </>
+              )}
             </h1>
 
             <p className="mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate">
