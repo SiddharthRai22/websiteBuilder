@@ -16,7 +16,6 @@ import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
-import PromptTextarea from "../components/PromptTextarea";
 import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
 
@@ -343,37 +342,21 @@ const Home = () => {
             </p>
           </motion.div>
 
-          {/* AI Chat Input Box */}
+          {/* Hero call to action */}
           <motion.form
             onSubmit={handlePromptAction}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="home-hero-form mt-10 max-w-[740px] mx-auto text-left"
+            className="home-hero-form mt-10 mx-auto flex justify-center"
           >
-            <div className="hero-composer">
-              <PromptTextarea
-                rows={3}
-                value={heroPrompt}
-                onChange={(e) => {
-                  setHeroPrompt(e.target.value);
-                  }}
-                placeholder="Ask WebGen.ai to create a website for..."
-                className="home-prompt-textarea w-full bg-transparent text-[16px] leading-[1.5] text-obsidian placeholder-[#666666] outline-none resize-none"
-              />
-
-              <div className="mt-3 flex items-center justify-end gap-3">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="submit"
-                    className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>{userData ? "Start Building" : "Get Started"}</span>
-                    <ArrowUp size={15} />
-                  </button>
-                </div>
-              </div>
-            </div>
+            <button
+              type="submit"
+              className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>{userData ? "Start Building" : "Get Started"}</span>
+              <ArrowUp size={15} />
+            </button>
           </motion.form>
 
         </div>
