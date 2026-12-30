@@ -451,3 +451,37 @@
   padding-left: 24px;
   padding-right: 12px;
 }
+
+/* Keep the floating pill over the hero without shifting the page flow. */
+.home-nav,
+.home-nav.is-scrolled {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  height: 56px;
+  margin: 0;
+}
+.home-nav-inner { height: 100%; }
+.home-hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(clamp(48px, 7vw, 100px) + 64px);
+}
+.home-hero::before { inset: 0; }
+@media (max-width: 767px) {
+  .home-nav,
+  .home-nav.is-scrolled {
+    top: 12px;
+    height: 52px;
+  }
+  .home-hero-logged-out,
+  .home-hero-logged-in {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .home-hero-logged-out { padding-top: 28px; }
+  .home-hero-logged-in { padding-top: 28px; }
+}
