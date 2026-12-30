@@ -385,7 +385,7 @@ const Home = () => {
             <span className="home-footer-copyright">
               &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
             </span>
-            <span className="home-footer-tagline">Designed for effortless creation.</span>
+            <span className="home-footer-tagline">Privacy policy&nbsp; | &nbsp;Terms of Service</span>
             <div className="home-footer-social" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.8V8.2l6.5 3.8-6.5 3.8Z" /></svg>
               <svg viewBox="0 0 24 24" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" /></svg>
