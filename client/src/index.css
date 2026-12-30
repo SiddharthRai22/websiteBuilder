@@ -510,10 +510,11 @@
 }
 .home-hero .home-hero-content > form { margin-top: 32px; }
 .home-hero .home-hero-submit {
-  height: 64px;
-  padding: 0 36px;
+  height: 58px;
+  padding: 0 30px;
+  border-radius: 999px;
   font-family: "Lexend", ui-sans-serif, system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500;
 }
 @media (min-width: 768px) {
@@ -547,9 +548,9 @@
   }
   .home-hero .home-hero-content > form { margin-top: 18px; }
   .home-hero .home-hero-submit {
-    height: 56px;
-    padding: 0 28px;
-    font-size: 18px;
+    height: 52px;
+    padding: 0 24px;
+    font-size: 17px;
   }
   .home-hero-logged-out,
   .home-hero-logged-in { min-height: max(100vh, 150.48vw); min-height: max(100dvh, 150.48vw); }
