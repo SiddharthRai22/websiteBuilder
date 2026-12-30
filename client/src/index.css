@@ -63,16 +63,33 @@
 
 .brand-mark { display: block; flex: none; }
 .home-nav {
-  background: rgba(250, 248, 253, 0.94);
+  background: transparent;
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(16px);
 }
 .home-hero-mobile-copy { display: none; }
 .home-hero {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
+  overflow: visible;
   padding-top: clamp(48px, 7vw, 100px);
   padding-bottom: 36px;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -64px 0 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+}
+@media (min-width: 768px) {
+  .home-hero::before { background-image: url("./assets/hero-desktop.webp"); }
+}
+@media (max-width: 767px) {
+  .home-hero::before { background-image: url("./assets/hero-mobile.webp.png"); }
 }
 .hero-eyebrow {
   display: inline-flex;
