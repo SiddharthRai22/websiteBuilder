@@ -48,7 +48,7 @@ const Home = () => {
 
   const [openLogin, setOpenLogin] = useState(false);
   const loginTrigger = useRef(null);
-  const { userData } = useSelector((state) => state.user);
+  const { userData, userLoading } = useSelector((state) => state.user);
   const [openProfile, setOpenProfile] = useState(false);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [websites, setWebsites] = useState(null);
@@ -317,36 +317,20 @@ const Home = () => {
       {/* Website builder introduction */}
       <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
-        <div className="relative max-w-[880px] mx-auto text-center">
+        <div className={`home-hero-content relative max-w-[880px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-hidden={userLoading}>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
           >
-            <div className="hero-eyebrow">AI Website Studio</div>
             <h1 className="text-obsidian">
-              {!userData ? (
-                <>
-                  <span className="home-hero-desktop-copy">Build something you love,<br />just by describing it.</span>
-                  <span className="home-hero-mobile-copy">Build something<br />you love</span>
-                </>
-              ) : (
-                <>
-                  <span className="home-hero-desktop-copy">Build something you love,<br />just by describing it.</span>
-                  <span className="home-hero-mobile-copy">Got an idea, {firstName}?</span>
-                </>
-              )}
+              {userData
+                ? `What are we building today, ${firstName}?`
+                : "Build something you love, just by describing it."}
             </h1>
 
             <p className="mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate">
-              {!userData ? (
-                <>
-                  <span className="home-hero-desktop-copy">Share your vision, and let AI craft a modern, responsive website ready to refine in the editor and launch.</span>
-                  <span className="home-hero-mobile-copy">Dream it, describe it, launch it.</span>
-                </>
-              ) : (
-                <>Share your vision, and let AI craft a modern, responsive website ready to refine in the editor and launch.</>
-              )}
+              Dream it, describe it, launch it.
             </p>
           </motion.div>
 
