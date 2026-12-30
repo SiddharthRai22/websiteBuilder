@@ -257,7 +257,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 680px;
+  min-height: 600px;
   overflow: hidden;
   background: #f9f9f9;
   color: #1a1a1d;
@@ -396,6 +396,9 @@
   object-position: center bottom;
 }
 @media (max-width: 767px) {
+  .home-page-logged-in .home-footer {
+    margin-bottom: calc(-96px - env(safe-area-inset-bottom));
+  }
   .home-footer {
     min-height: 0;
     display: block;
