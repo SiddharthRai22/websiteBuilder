@@ -92,7 +92,10 @@
   background-size: cover;
 }
 @media (min-width: 768px) {
-  .home-hero::before { background-image: url("./assets/hero-desktop.webp"); }
+  .home-hero::before {
+    background-image: url("./assets/hero-desktop.webp");
+    background-position: center 20%;
+  }
 }
 @media (max-width: 767px) {
   .home-hero::before { background-image: url("./assets/hero-mobile.webp.png"); }
