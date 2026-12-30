@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import footerField from "../assets/footer-field.webp";
 import LoginModal from "../components/LoginModal";
 import { useSelector } from "react-redux";
 import {
@@ -356,82 +355,73 @@ const Home = () => {
       )}
 
       {/* Footer Container with Warm Wash */}
-      <footer className="home-footer mt-auto w-full">
-        <div className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-8 pt-8">
-          <div className="rounded-[8px] border border-[#eaebee] footer-warm-wash p-8 sm:p-10">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pb-8 border-b border-[#eaebee]">
-              <div className="sm:col-span-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <BrandMark size={30} />
-                  <span className="text-[18px] font-semibold tracking-[-0.03em] text-obsidian">
-                    WebGen.ai
-                  </span>
-                </div>
-                <p className="text-[14px] text-[#666666] max-w-xs leading-[1.5]">
-                  Turn ideas into responsive, production-ready websites with AI.
-                </p>
-              </div>
-
-              <div className="sm:col-span-3 flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-obsidian mb-1">
-                  Product
+      <footer className="mt-auto max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-10 pt-8">
+        <div className="rounded-[8px] border border-[#eaebee] footer-warm-wash p-8 sm:p-10">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pb-8 border-b border-[#eaebee]">
+            <div className="sm:col-span-6">
+              <div className="flex items-center gap-2 mb-3">
+                <BrandMark size={30} />
+                <span className="text-[18px] font-semibold tracking-[-0.03em] text-obsidian">
+                  WebGen.ai
                 </span>
-                <button
-                  type="button"
-                  onClick={() => navigate("/")}
-                  className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-                >
-                  Home
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate("/pricing")}
-                  className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-                >
-                  Pricing
-                </button>
               </div>
-
-              <div className="sm:col-span-3 flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-obsidian mb-1">
-                  Workspace
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    userData ? navigate("/projects") : openAuth()
-                  }
-                  className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-                >
-                  Projects
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    userData ? navigate("/generate") : openAuth()
-                  }
-                  className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
-                >
-                  New Website
-                </button>
-              </div>
+              <p className="text-[14px] text-[#666666] max-w-xs leading-[1.5]">
+                Turn ideas into responsive, production-ready websites with AI.
+              </p>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#666666]">
-              <span>
-                &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
+            <div className="sm:col-span-3 flex flex-col gap-2.5">
+              <span className="text-[14px] font-semibold text-obsidian mb-1">
+                Product
               </span>
-              <span>Designed for effortless creation.</span>
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
+              >
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/pricing")}
+                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
+              >
+                Pricing
+              </button>
+            </div>
+
+            <div className="sm:col-span-3 flex flex-col gap-2.5">
+              <span className="text-[14px] font-semibold text-obsidian mb-1">
+                Workspace
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  userData ? navigate("/projects") : openAuth()
+                }
+                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
+              >
+                Projects
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  userData ? navigate("/generate") : openAuth()
+                }
+                className="text-left text-[14px] text-[#666666] hover:text-obsidian underline underline-offset-4 cursor-pointer w-fit"
+              >
+                New Website
+              </button>
             </div>
           </div>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-[#666666]">
+            <span>
+              &copy; {new Date().getFullYear()} WebGen.ai. All rights reserved.
+            </span>
+            <span>Designed for effortless creation.</span>
+          </div>
         </div>
-        <img
-          className="home-footer-art"
-          src={footerField}
-          alt=""
-          loading="lazy"
-          aria-hidden="true"
-        />
       </footer>
 
     </div>

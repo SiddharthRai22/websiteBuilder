@@ -251,15 +251,6 @@
   border-radius: 12px;
 }
 .footer-warm-wash { background: #fff; }
-.home-footer { background: #F9F9F9; }
-.home-footer-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1440 / 878;
-  object-fit: contain;
-  object-position: center;
-}
 
 @media (min-width: 768px) {
   .shared-home-nav { display: block; }
@@ -680,11 +671,6 @@
   .home-hero { min-height: max(100vh, 66.445vw); min-height: max(100dvh, 66.445vw); }
 }
 @media (max-width: 767px) {
-  .home-footer-art {
-    height: max(220px, 95vw);
-    object-fit: cover;
-    object-position: right 42%;
-  }
   .home-nav,
   .home-nav.is-scrolled {
     top: 12px;
