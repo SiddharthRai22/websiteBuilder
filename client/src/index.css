@@ -95,17 +95,17 @@
   inset: -64px 0 0;
   pointer-events: none;
   background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: cover;
+  background-position: center top;
+  background-size: 100% auto;
 }
 @media (min-width: 768px) {
   .home-hero::before {
     background-image: url("./assets/hero-desktop.webp");
-    background-position: center 20%;
+    background-position: center top;
   }
 }
 @media (max-width: 767px) {
-  .home-hero::before { background-image: url("./assets/hero-mobile.webp.png"); }
+  .home-hero::before { background-image: url("./assets/hero-mobile.webp"); }
 }
 .hero-eyebrow {
   display: inline-flex;
@@ -471,6 +471,9 @@
   padding-top: calc(clamp(48px, 7vw, 100px) + 64px);
 }
 .home-hero::before { inset: 0; }
+@media (min-width: 768px) {
+  .home-hero { min-height: max(100vh, 66.445vw); min-height: max(100dvh, 66.445vw); }
+}
 @media (max-width: 767px) {
   .home-nav,
   .home-nav.is-scrolled {
@@ -484,4 +487,6 @@
   }
   .home-hero-logged-out { padding-top: 28px; }
   .home-hero-logged-in { padding-top: 28px; }
+  .home-hero-logged-out,
+  .home-hero-logged-in { min-height: max(100vh, 150.48vw); min-height: max(100dvh, 150.48vw); }
 }
