@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { serverUrl } from "../App";
 import MobileBottomNav from "../components/MobileBottomNav";
+import HomeNavbar from "../components/HomeNavbar";
 import "./Projects.css";
 
 const Projects = () => {
@@ -78,6 +79,7 @@ const Projects = () => {
 
   return (
     <div className="projects-page">
+      <HomeNavbar />
       <header className="projects-topbar">
         <div className="projects-topbar-inner">
           <div className="projects-heading-row">
@@ -114,6 +116,13 @@ const Projects = () => {
       </header>
 
       <main className="projects-main">
+        <div className="projects-desktop-header">
+          <h1>Projects</h1>
+          <button type="button" onClick={() => navigate("/generate")}>
+            <Plus size={18} />
+            <span>New project</span>
+          </button>
+        </div>
         {error && <p className="projects-error" role="status">{error}</p>}
         {actionError && <p className="projects-action-error" role="status">{actionError}</p>}
 

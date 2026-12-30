@@ -16,6 +16,7 @@ import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
 import { useLocation, useNavigate } from "react-router-dom";
 import BrandMark from "../components/BrandMark";
+import HomeNavbar from "../components/HomeNavbar";
 import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
 
@@ -131,8 +132,9 @@ const Home = () => {
   return (
     <>
     <div className={`home-page min-h-screen bg-[#faf8fd] text-obsidian flex flex-col${userData ? " home-page-logged-in" : ""}`} inert={Boolean(openLogin)}>
+      <HomeNavbar onOpenAuth={openAuth} />
       {/* Sticky Navigation on Cream */}
-      <header className={`home-nav sticky top-0 z-50${userData ? " home-nav-logged-in" : " home-nav-logged-out"}`}>
+      <header className={`home-nav legacy-home-nav sticky top-0 z-50${userData ? " home-nav-logged-in" : " home-nav-logged-out"}`}>
         <div className="home-nav-inner max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <button

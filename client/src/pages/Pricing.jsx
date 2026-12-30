@@ -6,6 +6,7 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
 import BrandMark from "../components/BrandMark";
+import HomeNavbar from "../components/HomeNavbar";
 import LoginModal from "../components/LoginModal";
 import "./Pricing.css";
 
@@ -69,6 +70,7 @@ export default function Pricing() {
   };
   return (
     <div className="pricing-page">
+      <HomeNavbar onOpenAuth={() => setLoginOpen(true)} />
       <nav className="pricing-nav">
         <button className="pricing-brand" onClick={() => navigate("/")}><BrandMark size={28} /> WebGen.ai</button>
         {!userLoading && userData && <><div className="pricing-menu">

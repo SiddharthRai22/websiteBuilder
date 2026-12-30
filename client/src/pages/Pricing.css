@@ -92,6 +92,15 @@
 .pricing-check { width: 19px; height: 19px; }
 .pricing-action { height: 44px; margin-top: 8px; padding: 0 22px; }
 .pricing-content { padding-bottom: 24px; }
+@media (min-width: 768px) {
+  .pricing-heading h1 {
+    color: #1a1a1a;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
 @media (max-width: 767px) {
   .pricing-nav { flex-wrap: nowrap; padding-block: 0; position: relative; z-index: 20; }
   .pricing-nav .pricing-menu, .pricing-profile-wrap { display: none; }
