@@ -273,10 +273,10 @@
 
 .projects-desktop-header { display: none; }
 @media (min-width: 768px) {
-  .pricing-nav { display: none; }
+  .pricing-page .pricing-nav { display: none; }
   .pricing-content { padding-top: 100px; }
   .projects-topbar { display: none; }
-  .projects-main { padding-top: 104px; }
+  .projects-page .projects-main { padding-top: 104px; }
   .projects-desktop-header {
     display: flex;
     align-items: center;
