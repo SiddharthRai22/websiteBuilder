@@ -62,6 +62,41 @@
 .hero-warm-wash, .footer-warm-wash { background: transparent; }
 
 .brand-mark { display: block; flex: none; }
+.navbar-auth-button {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.navbar-auth-button:active { transform: none; }
+.navbar-auth-login {
+  color: #1f1612;
+  background: #fff1e6;
+  border-color: #e3bda6;
+}
+.navbar-auth-login:hover {
+  color: #1f1612;
+  background: #ffe4d1;
+  border-color: #d49f82;
+}
+.navbar-auth-start {
+  color: #fff;
+  background: #1f1612;
+  border-color: #1f1612;
+}
+.navbar-auth-start:hover {
+  color: #fff;
+  background: #3a2a22;
+  border-color: #3a2a22;
+}
 .home-nav {
   background: transparent;
   border-bottom: 1px solid transparent;

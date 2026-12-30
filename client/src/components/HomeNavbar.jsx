@@ -42,7 +42,7 @@ export default function HomeNavbar({ onOpenAuth }) {
         <div className="flex items-center gap-3">
           {userData ? (
             <AvatarMenu userData={userData} variant="desktop" onCredits={() => navigate("/pricing")} onLogout={handleLogout} />
-          ) : <div className="hidden md:flex items-center gap-3"><button type="button" onClick={onOpenAuth} className="btn-ghost-warm px-4 py-2 text-[14px] font-normal cursor-pointer">Log In</button><button type="button" onClick={onOpenAuth} className="btn-inset-dark px-4 py-2 text-[14px] font-normal cursor-pointer">Get Started</button></div>}
+          ) : <div className="hidden md:flex items-center gap-3"><button type="button" onClick={onOpenAuth} className="navbar-auth-button navbar-auth-login">Log In</button><button type="button" onClick={onOpenAuth} className="navbar-auth-button navbar-auth-start">Get Started</button></div>}
         </div>
       </div>
     </header>
