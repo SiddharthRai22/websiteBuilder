@@ -317,7 +317,7 @@ const Home = () => {
       {/* Website builder introduction */}
       <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
-        <div className={`home-hero-content relative max-w-[880px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-hidden={userLoading}>
+        <div className={`home-hero-content relative max-w-[1280px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-hidden={userLoading}>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -327,12 +327,15 @@ const Home = () => {
               {userData ? (
                 <>
                   <span>What are we building</span>
-                  <span>today, {firstName}?</span>
+                  <span><em>today</em>, {firstName}?</span>
                 </>
               ) : (
                 <>
-                  <span>Build something you love,</span>{" "}
-                  <span>just by describing it.</span>
+                  <span className="home-hero-desktop-line">Build something you <em>love</em>,</span>
+                  <span className="home-hero-desktop-line">just by describing it.</span>
+                  <span className="home-hero-mobile-line">Build something</span>
+                  <span className="home-hero-mobile-line">you <em>love</em>, just by</span>
+                  <span className="home-hero-mobile-line">describing it.</span>
                 </>
               )}
             </h1>
