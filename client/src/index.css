@@ -282,7 +282,7 @@
   margin-bottom: 18px;
 }
 .home-footer-logo span {
-  color: #111;
+  color: #1f1612;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -290,7 +290,7 @@
 .home-footer-brand p {
   max-width: 460px;
   margin: 0;
-  color: #666;
+  color: #4a3b33;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -311,9 +311,9 @@
 }
 .home-footer-link-group > span {
   margin-bottom: 4px;
-  color: #858287;
-  font-size: 11px;
-  font-weight: 500;
+  color: #1f1612;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: 0.1em;
 }
 .home-footer-link-group button {
@@ -321,16 +321,16 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #302f32;
+  color: #4a3b33;
   font-size: 14px;
   line-height: 1.4;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
 }
 .home-footer-link-group button:hover {
-  color: #111;
+  color: #1f1612;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -345,7 +345,7 @@
 }
 .home-footer-copyright,
 .home-footer-tagline {
-  color: #666;
+  color: #6b5a52;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -355,7 +355,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  color: #252427;
+  color: #1f1612;
   pointer-events: none;
   justify-self: end;
 }
