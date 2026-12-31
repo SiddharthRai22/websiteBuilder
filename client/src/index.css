@@ -128,7 +128,7 @@
   isolation: isolate;
   overflow: visible;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #E3AEA6 0%, #F2BE92 52%, #FBE7B0 100%);
+  background: #faf8fd;
   min-height: calc(100vh - 64px);
   min-height: calc(100dvh - 64px);
   display: flex;
@@ -147,6 +147,17 @@
   background-position: center top;
   background-size: 100% auto;
 }
+.home-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 49.834vw;
+  pointer-events: none;
+  background: linear-gradient(180deg, #E3AEA6 0%, #F2BE92 52%, #FBE7B0 88%, #faf8fd 100%);
+}
 @media (min-width: 768px) {
   .home-hero::before {
     background-image: url("/assets/hero-desktop.webp");
@@ -155,6 +166,7 @@
 }
 @media (max-width: 767px) {
   .home-hero::before { background-image: url("/assets/hero-mobile.webp"); }
+  .home-hero::after { height: 112.858vw; }
 }
 .hero-eyebrow {
   display: inline-flex;
