@@ -886,8 +886,6 @@
 }
 .home-hero-content > div:first-child,
 .home-hero-content > form { width: 100%; }
-.home-hero-content.is-loading { visibility: visible; }
-.home-hero-content.is-loading h1 { visibility: hidden; }
 .home-hero-typing-caret {
   display: inline-block;
   width: 1px;
@@ -913,7 +911,7 @@
 .home-hero h1 > span { display: block; }
 .home-hero .home-hero-desktop-line { display: block; }
 .home-hero .home-hero-mobile-line { display: none; }
-.home-hero .home-hero-content > div:first-child p {
+.home-hero .home-hero-subtitle {
   margin-top: 32px;
   color: #1a1a1a;
   font-family: "Lexend", ui-sans-serif, system-ui, sans-serif;
@@ -953,7 +951,7 @@
   .home-hero .home-hero-content h1 {
     font-size: clamp(36px, 10.5vw, 48px);
   }
-  .home-hero .home-hero-content > div:first-child p {
+  .home-hero .home-hero-subtitle {
     display: block;
     margin-top: 18px;
     font-size: 20px;

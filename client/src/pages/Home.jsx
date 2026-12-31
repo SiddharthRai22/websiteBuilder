@@ -18,6 +18,7 @@ import AvatarMenu from "../components/AvatarMenu";
 import HomeNavbar from "../components/HomeNavbar";
 import MobileBottomNav from "../components/MobileBottomNav";
 import { ConceptGallery, HeroScatter, StudioShowcase } from "../components/HomeVisuals";
+import { readHeroIdentityCache } from "../utils/heroIdentityCache";
 
 
 
@@ -49,6 +50,7 @@ const Home = () => {
   const [openLogin, setOpenLogin] = useState(false);
   const loginTrigger = useRef(null);
   const { userData, userLoading } = useSelector((state) => state.user);
+  const [savedHeroIdentity] = useState(readHeroIdentityCache);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
   const heroSubtitle = "Dream it, describe it, launch it.";
@@ -74,6 +76,8 @@ const Home = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const firstName = userData?.name?.trim()?.split(/\s+/)[0] || "there";
+  const heroIsLoggedIn = Boolean(userData) || (userLoading && savedHeroIdentity?.wasLoggedIn === true);
+  const heroFirstName = userData ? firstName : savedHeroIdentity?.firstName || "there";
 
   const handleHomeNavClick = () => {
     if (location.pathname === "/") {
@@ -207,17 +211,12 @@ const Home = () => {
       {/* Website builder introduction */}
       <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
-        <div className={`home-hero-content relative max-w-[1280px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-busy={userLoading}>
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-          >
-            <h1 className="text-obsidian" aria-hidden={userLoading}>
-              {userData ? (
+        <div className="home-hero-content relative max-w-[1280px] mx-auto text-center">
+            <h1 className="text-obsidian">
+              {heroIsLoggedIn ? (
                 <>
                   <span>What are we building</span>
-                  <span><em>today</em>, {firstName}?</span>
+                  <span><em>today</em>, {heroFirstName}?</span>
                 </>
               ) : (
                 <>
@@ -233,7 +232,6 @@ const Home = () => {
             <p className="home-hero-subtitle mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate" aria-label={heroSubtitle}>
               <span aria-hidden="true">{typedHeroSubtitle}</span><span className="home-hero-typing-caret" aria-hidden="true" />
             </p>
-          </motion.div>
 
           {/* Hero call to action */}
           <motion.form
