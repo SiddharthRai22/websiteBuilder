@@ -73,7 +73,7 @@ export default function Pricing() {
     <div className="pricing-page">
       <HomeNavbar onOpenAuth={() => setLoginOpen(true)} />
       <nav className="pricing-nav">
-        <button className="pricing-brand" onClick={() => navigate("/")}><img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" /></button>
+        <button className="pricing-brand" onClick={() => navigate("/")}><img className="webgen-wordmark navbar-wordmark" src={webgenLogo} alt="WebGen.ai" /></button>
         {!userLoading && userData && <><div className="pricing-menu">
           <button onClick={() => navigate("/")}>Home</button>
           <button onClick={() => navigate("/projects")}>Projects</button>

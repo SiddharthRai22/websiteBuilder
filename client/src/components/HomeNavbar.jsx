@@ -29,7 +29,7 @@ export default function HomeNavbar({ onOpenAuth }) {
     <header className="home-nav shared-home-nav" aria-hidden={userLoading}>
       <div className="home-nav-inner max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <button type="button" onClick={goHome} className="flex items-center gap-2 cursor-pointer text-left">
-          <img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" />
+          <img className="webgen-wordmark navbar-wordmark" src={webgenLogo} alt="WebGen.ai" />
         </button>
 
         <nav className="shared-desktop-links hidden md:flex items-center gap-6" aria-label="Main navigation">

@@ -138,7 +138,7 @@ const Home = () => {
               onClick={() => navigate("/")}
               className="flex items-center gap-2 cursor-pointer text-left"
             >
-              <img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" />
+              <img className="webgen-wordmark navbar-wordmark" src={webgenLogo} alt="WebGen.ai" />
             </button>
 
             <nav className="hidden md:flex items-center gap-6">
