@@ -69,7 +69,12 @@
   object-fit: contain;
   flex: none;
 }
-.navbar-wordmark { height: 30px; }
+.navbar-wordmark {
+  width: auto;
+  height: 28px;
+  max-height: none;
+  transform: none;
+}
 .navbar-auth-button {
   box-sizing: border-box;
   height: 40px;
@@ -440,7 +445,7 @@
 }
 @media (max-width: 767px) {
   .webgen-wordmark { height: 28px; }
-  .navbar-wordmark { height: 24px; }
+  .navbar-wordmark { height: 22px; }
   .home-page-logged-in .home-footer {
     margin-bottom: calc(-96px - env(safe-area-inset-bottom));
   }
