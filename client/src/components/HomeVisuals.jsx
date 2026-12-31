@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Layers3, MousePointer2, PenTool, Shapes, Sparkles } from "lucide-react";
-import BrandMark from "./BrandMark";
+import webgenLogo from "../assets/logo.png";
+
+const SHOWCASE_PROMPT = "Create a travel portfolio with a warm sunset feel.";
 
 export const HeroScatter = () => (
   <div className="hero-scatter" aria-hidden="true">
@@ -11,9 +14,67 @@ export const HeroScatter = () => (
   </div>
 );
 
-export const StudioShowcase = () => (
-  <section className="showcase-rail" aria-label="Website studio preview">
+const sunsetArt = <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="showcase-sunset-sky" x2="0" y2="1"><stop stopColor="#e7b5aa"/><stop offset=".58" stopColor="#f4c79d"/><stop offset="1" stopColor="#f9e5b7"/></linearGradient></defs>
+  <rect width="1200" height="520" fill="url(#showcase-sunset-sky)"/><circle cx="840" cy="190" r="74" fill="#fbe8b4" opacity=".92"/>
+  <path d="M0 330Q190 220 390 325T790 310T1200 280V520H0Z" fill="#d99c86" opacity=".72"/><path d="M0 390Q220 295 470 385T900 360T1200 350V520H0Z" fill="#bd806e" opacity=".62"/><path d="M0 445Q270 360 530 435T980 415T1200 400V520H0Z" fill="#a96659" opacity=".36"/>
+</svg>;
+
+export const StudioShowcase = () => {
+  const railRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [step, setStep] = useState(0);
+  const [typedPrompt, setTypedPrompt] = useState("");
+  const reducedMotion = useReducedMotion();
+  const shouldReduceMotion = reducedMotion !== false;
+
+  useEffect(() => {
+    const node = railRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setTypedPrompt(SHOWCASE_PROMPT);
+      setStep(5);
+      return;
+    }
+    if (!inView) return;
+    let cancelled = false;
+    const timers = new Set();
+    const wait = (ms) => new Promise((resolve) => {
+      const timer = window.setTimeout(() => { timers.delete(timer); resolve(); }, ms);
+      timers.add(timer);
+    });
+    const play = async () => {
+      while (!cancelled) {
+        setStep(0); setTypedPrompt("");
+        for (let i = 1; i <= SHOWCASE_PROMPT.length && !cancelled; i += 1) {
+          setTypedPrompt(SHOWCASE_PROMPT.slice(0, i));
+          await wait(42);
+        }
+        if (cancelled) break;
+        setStep(1); await wait(1050);
+        setStep(2); await wait(700);
+        setStep(3); await wait(700);
+        setStep(4); await wait(1000);
+        setStep(5); await wait(3000);
+      }
+    };
+    play();
+    return () => { cancelled = true; timers.forEach(window.clearTimeout); timers.clear(); };
+  }, [inView, shouldReduceMotion]);
+
+  return (
+  <motion.section ref={railRef} className="showcase-rail" aria-label="Website studio preview" initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, ease: "easeOut" }}>
+    <header className="showcase-heading">
+      <h2>Watch your idea come <em>alive</em></h2>
+    </header>
     <div className="showcase-landscape">
+      <div className="showcase-outside-scene">{sunsetArt}</div>
       <div className="showcase-window" aria-hidden="true">
         <div className="showcase-chrome">
           <span className="window-dots"><i /><i /><i /></span>
@@ -22,16 +83,17 @@ export const StudioShowcase = () => (
         </div>
         <div className="showcase-workspace">
           <div className="showcase-chat">
-            <div className="flex items-center gap-2"><BrandMark size={23} /><span className="showcase-chat-title">Studio chat</span></div>
+            <div className="flex items-center gap-2"><img className="showcase-chat-logo" src={webgenLogo} alt="" /><span className="showcase-chat-title">Studio chat</span></div>
             <p className="showcase-chat-subtitle">Project brief</p>
-            <div className="showcase-message">Create a landscape architecture portfolio with a calm, natural aesthetic.</div>
-            <div className="showcase-reply"><Sparkles size={14} className="shrink-0" /><span>Your responsive website is ready to explore.</span></div>
+            <div className="showcase-message">{step === 1 ? "Creating..." : typedPrompt}</div>
+            <div className={`showcase-reply${step < 5 ? " is-pending" : ""}`}><Sparkles size={14} className="shrink-0" /><span>{step >= 5 ? "Your website is ready." : step === 1 ? "Creating..." : ""}</span></div>
           </div>
           <div className="showcase-preview">
             <div className="sample-site">
-              <div className="sample-nav"><strong>Fieldwork Studio</strong><span>Projects &nbsp; About &nbsp; Contact</span></div>
-              <div className="sample-hero">
-                <div className="sample-hero-copy"><small>Landscape architecture</small><strong>Spaces shaped<br />by nature.</strong></div>
+              {step >= 2 && <div className="sample-nav"><strong>Sunset Studio</strong><span>Work &nbsp; About &nbsp; Contact</span></div>}
+              <div className={`sample-hero${step < 3 ? " is-waiting" : ""}`}>
+                {sunsetArt}
+                {step >= 4 && <div className="sample-hero-copy"><small>Travel portfolio</small><strong>Find your<br />golden hour.</strong></div>}
               </div>
             </div>
           </div>
@@ -39,8 +101,9 @@ export const StudioShowcase = () => (
       </div>
     </div>
     <div className="showcase-caption"><span>WebGen Studio preview</span><span>Prompt · Edit · Publish</span></div>
-  </section>
-);
+  </motion.section>
+  );
+};
 
 const concepts = [
   { title: "Architecture portfolio", category: "Editorial · Portfolio", type: "architecture" },
@@ -109,9 +172,9 @@ const ConceptArt = ({ type }) => {
 
 export const ConceptGallery = () => (
   <section className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-16 sm:py-20">
-    <div className="mb-8">
-      <h2 className="text-[30px] sm:text-[34px] font-semibold tracking-[-0.04em] text-obsidian">Website concepts</h2>
-      <p className="mt-2 text-[16px] text-slate">A few visual directions to inspire your next prompt.</p>
+    <div className="concept-heading">
+      <h2>Website <em>concepts</em></h2>
+      <p>A few visual directions to inspire your next prompt.</p>
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {concepts.map((concept) => (

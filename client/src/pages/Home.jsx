@@ -276,9 +276,9 @@ const Home = () => {
           </section>
 
           <section className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-16 sm:py-24">
-            <div className="max-w-[640px] mb-12">
-              <h2 className="text-[36px] sm:text-[48px] font-semibold leading-[1.05] tracking-[-0.9px] sm:tracking-[-1.2px] text-obsidian">
-                Crafted for speed, built to feel human.
+            <div className="home-section-heading feature-intro">
+              <h2>
+                Crafted for speed, built to feel <em>human</em>.
               </h2>
               <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.38] text-[#666666]">
                 Go from a single sentence to a live, responsive site without
