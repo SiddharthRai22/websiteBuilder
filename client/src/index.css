@@ -128,6 +128,7 @@
   isolation: isolate;
   overflow: visible;
   box-sizing: border-box;
+  background: linear-gradient(180deg, #E3AEA6 0%, #F2BE92 52%, #FBE7B0 100%);
   min-height: calc(100vh - 64px);
   min-height: calc(100dvh - 64px);
   display: flex;
@@ -148,12 +149,12 @@
 }
 @media (min-width: 768px) {
   .home-hero::before {
-    background-image: url("./assets/hero-desktop.webp");
+    background-image: url("/assets/hero-desktop.webp");
     background-position: center top;
   }
 }
 @media (max-width: 767px) {
-  .home-hero::before { background-image: url("./assets/hero-mobile.webp"); }
+  .home-hero::before { background-image: url("/assets/hero-mobile.webp"); }
 }
 .hero-eyebrow {
   display: inline-flex;
