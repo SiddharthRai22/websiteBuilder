@@ -62,6 +62,13 @@
 .hero-warm-wash, .footer-warm-wash { background: transparent; }
 
 .brand-mark { display: block; flex: none; }
+.webgen-wordmark {
+  display: block;
+  width: auto;
+  height: 34px;
+  object-fit: contain;
+  flex: none;
+}
 .navbar-auth-button {
   box-sizing: border-box;
   height: 40px;
@@ -315,12 +322,10 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-}
-.home-footer-logo span {
-  color: #1f1612;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 .home-footer-brand p {
   max-width: 460px;
@@ -433,6 +438,7 @@
   object-position: center bottom;
 }
 @media (max-width: 767px) {
+  .webgen-wordmark { height: 28px; }
   .home-page-logged-in .home-footer {
     margin-bottom: calc(-96px - env(safe-area-inset-bottom));
   }

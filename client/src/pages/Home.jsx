@@ -13,7 +13,7 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
 import { useLocation, useNavigate } from "react-router-dom";
-import BrandMark from "../components/BrandMark";
+import webgenLogo from "../assets/logo.png";
 import AvatarMenu from "../components/AvatarMenu";
 import HomeNavbar from "../components/HomeNavbar";
 import MobileBottomNav from "../components/MobileBottomNav";
@@ -138,10 +138,7 @@ const Home = () => {
               onClick={() => navigate("/")}
               className="flex items-center gap-2 cursor-pointer text-left"
             >
-              <BrandMark size={32} />
-              <span className="text-[18px] font-semibold tracking-[-0.03em] text-obsidian">
-                WebGen.ai
-              </span>
+              <img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" />
             </button>
 
             <nav className="hidden md:flex items-center gap-6">
@@ -371,10 +368,9 @@ const Home = () => {
         <div className="home-footer-inner">
           <div className="home-footer-columns">
             <div className="home-footer-brand">
-              <div className="home-footer-logo">
-                <BrandMark size={30} />
-                <span>WebGen.ai</span>
-              </div>
+              <button type="button" className="home-footer-logo" aria-label="WebGen.ai home" onClick={() => navigate("/")}>
+                <img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" />
+              </button>
               <p>Turn ideas into responsive, production-ready websites with AI.</p>
             </div>
 

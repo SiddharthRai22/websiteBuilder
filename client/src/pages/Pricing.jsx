@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
 import useLogout from "../hooks/useLogout";
-import BrandMark from "../components/BrandMark";
+import webgenLogo from "../assets/logo.png";
 import HomeNavbar from "../components/HomeNavbar";
 import LoginModal from "../components/LoginModal";
 import CreditIcon from "../components/CreditIcon";
@@ -73,7 +73,7 @@ export default function Pricing() {
     <div className="pricing-page">
       <HomeNavbar onOpenAuth={() => setLoginOpen(true)} />
       <nav className="pricing-nav">
-        <button className="pricing-brand" onClick={() => navigate("/")}><BrandMark size={28} /> WebGen.ai</button>
+        <button className="pricing-brand" onClick={() => navigate("/")}><img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" /></button>
         {!userLoading && userData && <><div className="pricing-menu">
           <button onClick={() => navigate("/")}>Home</button>
           <button onClick={() => navigate("/projects")}>Projects</button>

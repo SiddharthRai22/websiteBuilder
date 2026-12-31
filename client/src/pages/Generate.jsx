@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
-import BrandMark from "../components/BrandMark";
+import webgenLogo from "../assets/logo.png";
 import SnailProgress from "../components/SnailProgress";
 import PromptTextarea from "../components/PromptTextarea";
 import "./Generate.css";
@@ -137,10 +137,7 @@ const Generate = () => {
             >
               <ArrowLeft size={16} />
             </button>
-            <BrandMark size={28} />
-            <span className="generate-brand-name">
-              WebGen.ai
-            </span>
+            <img className="webgen-wordmark" src={webgenLogo} alt="WebGen.ai" />
           </div>
 
           <button
