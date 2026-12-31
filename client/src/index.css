@@ -875,6 +875,18 @@
 .home-hero-content > form { width: 100%; }
 .home-hero-content.is-loading { visibility: visible; }
 .home-hero-content.is-loading h1 { visibility: hidden; }
+.home-hero-typing-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: home-hero-caret-blink 750ms steps(1, end) infinite;
+}
+@keyframes home-hero-caret-blink {
+  50% { opacity: 0; }
+}
 .home-hero .home-hero-content h1 {
   max-width: 100%;
   color: #1a1a1a;

@@ -51,6 +51,17 @@ const Home = () => {
   const { userData, userLoading } = useSelector((state) => state.user);
   const [websites, setWebsites] = useState(null);
   const [heroPrompt, setHeroPrompt] = useState("");
+  const heroSubtitle = "Dream it, describe it, launch it.";
+  const [typedHeroSubtitle, setTypedHeroSubtitle] = useState("");
+  useEffect(() => {
+    let index = 0;
+    const typingTimer = window.setInterval(() => {
+      index += 1;
+      setTypedHeroSubtitle(heroSubtitle.slice(0, index));
+      if (index >= heroSubtitle.length) window.clearInterval(typingTimer);
+    }, 32);
+    return () => window.clearInterval(typingTimer);
+  }, []);
   useEffect(() => {
     const nav = document.querySelector(".home-nav");
     if (!nav) return;
@@ -222,8 +233,8 @@ const Home = () => {
               )}
             </h1>
 
-            <p className="mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate">
-              Dream it, describe it, launch it.
+            <p className="home-hero-subtitle mt-5 max-w-[580px] mx-auto text-[16px] sm:text-[18px] font-normal leading-[1.55] text-slate" aria-label={heroSubtitle}>
+              <span aria-hidden="true">{typedHeroSubtitle}</span><span className="home-hero-typing-caret" aria-hidden="true" />
             </p>
           </motion.div>
 
