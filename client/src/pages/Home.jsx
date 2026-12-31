@@ -199,13 +199,13 @@ const Home = () => {
       {/* Website builder introduction */}
       <section className={`home-hero px-5 sm:px-8${userData ? " home-hero-logged-in" : " home-hero-logged-out"}`}>
         <HeroScatter />
-        <div className={`home-hero-content relative max-w-[1280px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-hidden={userLoading}>
+        <div className={`home-hero-content relative max-w-[1280px] mx-auto text-center${userLoading ? " is-loading" : ""}`} aria-busy={userLoading}>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
           >
-            <h1 className="text-obsidian">
+            <h1 className="text-obsidian" aria-hidden={userLoading}>
               {userData ? (
                 <>
                   <span>What are we building</span>
@@ -237,6 +237,7 @@ const Home = () => {
           >
             <button
               type="submit"
+              disabled={userLoading}
               className="home-hero-submit btn-inset-dark px-4 py-2 text-[14px] font-normal inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{userData ? "Start Building" : "Get Started"}</span>

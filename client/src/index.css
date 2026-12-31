@@ -873,7 +873,8 @@
 }
 .home-hero-content > div:first-child,
 .home-hero-content > form { width: 100%; }
-.home-hero-content.is-loading { visibility: hidden; }
+.home-hero-content.is-loading { visibility: visible; }
+.home-hero-content.is-loading h1 { visibility: hidden; }
 .home-hero .home-hero-content h1 {
   max-width: 100%;
   color: #1a1a1a;
