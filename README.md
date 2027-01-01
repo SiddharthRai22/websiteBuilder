@@ -1,4 +1,4 @@
-# 🚀 AI Website Builder – Prompt-to-Website SaaS Platform
+# 🚀 WebGen.ai — Prompt-to-Website Platform
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-v18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
@@ -8,9 +8,9 @@
 [![OpenRouter](https://img.shields.io/badge/OpenRouter-AI%20LLM-6A0DAD?style=for-the-badge)](https://openrouter.ai/)
 [![Render](https://img.shields.io/badge/Render-Live%20Hosted-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://websitebuilder-6.onrender.com/)
 
-An intelligent, full-stack **AI Website Generator & Deployment SaaS Platform** built using **React 19**, **Node.js/Express 5**, **MongoDB**, **OpenRouter AI LLM**, **Monaco Editor**, and **Stripe Payments**.
+WebGen.ai is a full-stack **AI website generator and deployment platform** built using **React 19**, **Node.js/Express 5**, **MongoDB**, **OpenRouter**, **Monaco Editor**, and **Stripe Payments**.
 
-The platform enables users to convert natural language prompts into complete, responsive, framework-free single-page websites (HTML, CSS, and JavaScript) in seconds. Features include split-screen live code editing, instant public deployment with custom slugs, token/credit-based monetization managed via Stripe Checkout and automated webhook events, and secure multi-provider authentication.
+Users can turn natural-language prompts into responsive single-page websites using HTML, CSS, and JavaScript. The app includes a live code editor and preview, project management, public deployment, credit-based generation, Stripe Checkout, and Google authentication.
 
 ---
 
@@ -23,6 +23,13 @@ The platform enables users to convert natural language prompts into complete, re
 - 🔐 **Multi-Provider Session Management**: Google OAuth authentication via Firebase Auth backed by custom JWT HTTP-only cookie sessions.
 - 📊 **Interactive Dashboard**: View credit balances, track generated project history, launch workspace editors, and manage deployment links.
 - 🎨 **Modern Responsive UI**: Built with React 19, Tailwind CSS v4, and Framer Motion (`motion`) for smooth animations and fluid micro-interactions.
+
+### Home page experience
+
+- The hero uses separate desktop and mobile sunset artwork. Responsive preload links in `client/index.html` request the matching public image before the page paints.
+- The hero heading uses a cached login flag and first name for display while the server session check runs. The cache is display-only; access and actions still depend on the server-confirmed Redux user state. Logout and failed session checks clear the cache.
+- Below the hero, the Studio preview uses a calm inline sunset scene and a front-end-only typing demo. The sequence starts when the preview enters view, pauses offscreen, and shows its finished state when reduced motion is enabled.
+- The home page also includes responsive feature and website concept sections, plus a footer with the existing landscape artwork.
 
 ---
 
